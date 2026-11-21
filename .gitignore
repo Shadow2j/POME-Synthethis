@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset (tidak di-commit; lihat README bagian Data)
+Data Kultivasi Mikroalga K1-16/
+*.csv
+
+# Keluaran & model hasil latih
+code/outputs/
+outputs/
+*.pt
+*.npz
+*.xlsx
+*.log
+
+# Lingkungan
+.venv/
+venv/
+.env
+.vscode/
+.idea/
