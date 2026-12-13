@@ -1,0 +1,73 @@
+data:
+  sensor_hourly: "Data Kultivasi Mikroalga K1-16/gabungan/GABUNGAN_sensor_jam.csv"
+  daftar: "Data Kultivasi Mikroalga K1-16/daftar_kultivasi.csv"
+  lab_dir: "Data Kultivasi Mikroalga K1-16/lab analog"
+  lab_glob: "Kultivasi {n}_Final Data.xlsx"   # n = 1..16 (K0 dikecualikan)
+  raw_paths_5s: false                          # jangan dipakai
+
+columns:
+  id: [timestamp, kultivasi, hari_ke, n_data]
+  generated:
+    - "1_cod(mg/L)"
+    - "1_do(mg/L)"
+    - "1_temp_air(C)"
+    - "1_ph"
+    - "1_tds(ppm)"
+    - "1_nh3(mg/L)"
+    - "1_bga(cells/mL)"
+    - "1_turbidity(NTU)"
+    - "od680_estimasi(AU)"
+    - "2_co2(ppm)"
+    - "2_temp(C)"
+    - "2_humidity(%)"
+  conditions:
+    - "Pump1_NaHCO3 (mL)"
+    - "Pump2_Molase (mL)"
+    - "Pump3_Microalgae (mL)"
+    - "Aerator_RU (L/s)"
+    - "Lampu (PWM%)"
+  computed:
+    - "1_toc(mg/L)"
+    - "1_bod(mg/L)"
+    - "1_tss(mg/L)"
+    - "biomassa_estimasi(g/L)"
+    - "berat_kering_estimasi(g)"
+    - "berat_basah_estimasi(g)"
+    - "1_illuminance(Lux)"
+    - "Lampu (lux)"
+  eval_only: ["2_pressure(hPa)"]
+  # CATATAN 2026-10-18: daftar `dropped` ini bersifat DOKUMENTASI (kolom yang
+  # sengaja tidak dimodelkan). Ia TIDAK dibaca kode mana pun — pembuangan terjadi
+  # lewat keep-list di src/preprocess.py:assemble_synthetic (generated + kondisi +
+  # eval_only). Akibatnya `1_irradiance(W/m2)` tidak pernah masuk frame terakit,
+  # sehingga `1_illuminance` (anak irradiance) tidak dimaterialisasi di tabel
+  # sintetis (cakupan, bukan kegagalan; diverifikasi di src/verify_relations.py).
+  dropped:
+    - "1_irradiance(W/m2)"
+    - "2_light(Lux)"
+    - "2_altitude(m)"
+    - "2_nh3_udara(ppm)"
+    - "2_o2(ppm)"
+
+splits:
+  train: [1,2,4,5,6,7,8,9,10,11,12,13,14,16]
+  ood:   [15]   # K3 dikeluarkan: kelebihan molase (jawaban tim 2 Nov), outlier
+
+windows:
+  candidates_h: [24, 72, 168]
+  primary_h: 24
+  stride: 1          # jendela bergeser; bukan sampel independen (laporkan)
+
+# KEPUTUSAN DESAIN (2026-10-17) — set target final, disengaja (bukan default):
+#   * OD680 (bukan biomassa) dijadikan target. Biomassa = 1.2487*OD680+0.0156,
+#     informasi identik; memakai OD680 lebih jujur karena tidak menyamarkan nilai
+#     hasil INTERPOLASI titik lab harian sebagai massa terukur (g/L).
+#     Provenans tiap target dideklarasikan di src/features.py:TARGET_PROVENANCE
+#     dan wajib ikut dilaporkan (lihat outputs/LAPORAN_HASIL.md).
+#   * OD680 = interpolasi PCHIP dari titik lab harian -> BUKAN pengukuran
+#     independen; jangan dilaporkan sebagai bukti kualitas generasi.
+#   * NH3 dipakai sebagai target TAMBAHAN: tidak punya pasangan di data lab,
+#     jadi tidak bisa divalidasi titik lab.
+targets_soft_sensor: ["1_cod(mg/L)", "1_do(mg/L)", "1_ph", "od680_estimasi(AU)", "1_nh3(mg/L)"]
+targets_primary: ["1_cod(mg/L)", "1_do(mg/L)", "1_ph", "od680_estimasi(AU)"]
+seeds: [0,1,2,3,4]

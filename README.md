@@ -1,137 +1,112 @@
-# Augmentasi Data Sintetis Kultivasi Mikroalga untuk RLHF
+# Monod-TimeVAE: data sintetis kultivasi mikroalga di POME
 
-Generator data sintetis deret waktu untuk kultivasi *Chlorella vulgaris* di POME (reaktor fotobioreaktor 3 L).
-Data sintetis dibuat **serupa 14 kultivasi nyata** (K1–K16 tanpa K3 dan K15) pada resolusi 15 menit, dengan
-12 fitur state dan 5 fitur aksi yang sama dengan paket RLHF. Tujuannya menambah volume data latih world model
-PETS untuk sistem rekomendasi dosis berbasis RLHF.
+Kode untuk paper *Monod-TimeVAE* (naskah JWPE, revisi 13 Des 2026). Isinya:
 
-Isi repo ini adalah program utamanya:
-- generator (TimeVAE + filter fisika);
-- evaluasi kualitas dan kegunaan data sintetis (LOCO);
-- uji efek treatment (dosis).
+- generator data sintetis deret waktu untuk kultivasi *Chlorella vulgaris* di POME:
+  - fotobioreaktor 3 L;
+  - 14 run nyata, K1–K16 tanpa K3 dan K15;
+  - resolusi 15 menit, 12 sensor + 5 aksi;
+- evaluasi generator tersebut:
+  - penyaringan hukum proses dengan model hibrida ODE/UDE (RQ1);
+  - tren kinetika COD: Monod penuh, Monod K_s tetap, dan orde-1;
+  - generator Monod-TimeVAE (tren orde-1 + residual TimeVAE + blok residual nyata 1 hari), dibandingkan dengan 5 generator lain (VAR, copula, TimeVAE polos, TimeGAN, difusi) dan dengan ablasinya;
+  - realisme: AUC pembeda, DCR, keragaman antar run, ACF;
+  - kegunaan: world model nyata+sintetis, TSTR, PETS;
+  - uji tanam efek dosis dan prediksi treatment dengan 5 model ML;
+  - event study efek dosis dan baku mutu COD 350 mg/L.
 
----
-
-## 1. Struktur Direktori
-
-```
-code/
-├── config.py                        # Skema fitur: 12 state, 5 aksi, batas aksi (salinan paket_rlhf)
-├── requirements.txt                 # Dependensi Python
-├── data/
-│   ├── data_pipeline.py             # Baca GABUNGAN_sensor_menit.csv -> resample 15 menit per kultivasi (salinan paket_rlhf)
-│   ├── physics_filter.py            # Filter fisika: buang kultivasi sintetis yg melanggar batas fisik/kimia
-│   └── bangkitkan_skala.py          # Bangkitkan ~2000 kultivasi sintetis (5 model x 31 ronde x 13 kultur)
-├── models/
-│   ├── timevae_similar.py           # TimeVAE "serupa kultur nyata": encode jendela nyata, tren per kelompok pola,
-│   │                                #   jam kalender sebagai kondisi, emulasi sensor, opsi aksi kausal (v7)
-│   └── world_model.py               # PETS: ensemble MLP probabilistik (salinan paket_rlhf)
-├── training/
-│   └── train.py                     # Pelatih ensemble PETS (salinan paket_rlhf)
-├── evaluation/
-│   ├── evaluate_kualitas_sintetis.py  # KS, Wasserstein, dinamika, korelasi antar-fitur, uji pembeda (AUC)
-│   ├── evaluate_distribusi.py       # Mean/std/skew sintetis vs nyata
-│   ├── evaluate_hafalan.py          # Uji hafalan (DCR): apakah sintetis menyalin data nyata
-│   ├── ml_loco.py                   # LOCO penuh: generator dilatih ulang per fold, RF/HGB/LR nyata vs nyata+sintetis
-│   ├── ml_general_utility.py        # Transisi (s, a) -> s', standardisasi, model ML pembanding
-│   ├── loco_distribusi.py           # Kemiripan distribusi per fold LOCO
-│   ├── pets_loco.py                 # LOCO untuk world model PETS (acak / seleksi low-confidence ala ADLC)
-│   └── evaluate_utilitas_pets.py    # Metrik utilitas PETS (RMSE delta, satuan asli)
-├── experiments/
-│   ├── uji_treatment.py             # Uji efek dosis: L1 event study di data nyata, L2 respons generator, L3 respons model
-│   ├── uji_treatment_l2.py          # Langkah 2: keluaran generator saat aksi asli / dinolkan / digandakan
-│   ├── uji_treatment_l3.py          # Langkah 3: respons world model / ML terhadap dosis
-│   ├── uji_tanam_efek.py            # Uji tanam: efek dosis buatan ditanam ke data nyata, lalu dicari model
-│   └── uji_tanam_realistis.py       # Uji tanam dgn kimia dosis realistis (9 skenario kepekaan + skenario "pome")
-└── utils/
-    └── tanpa_ecoqos.py              # Windows: matikan throttling EcoQoS utk job latar (no-op di OS lain)
-```
-
-`config.py`, `data/data_pipeline.py`, `models/world_model.py`, dan `training/train.py` disalin persis dari
-paket RLHF agar definisi fitur dan resampling sama. Jangan diubah tanpa menyinkronkan ke sana.
+Repo ini berisi **kode saja**. Dataset, keluaran (`outputs/`), model terlatih, naskah docx, dan foto tidak ikut.
 
 ---
+
+## 1. Struktur
+
+Susunan folder sama dengan folder kerja asal, sehingga path relatif di kode berlaku tanpa diubah.
+
+```
+augmentasi_rlhf/        generator, evaluasi, dan analisis (15 menit) -- pusat pekerjaan paper
+  timevae_similar.py      Monod-TimeVAE (TimeVAE + tren Monod/orde-1 + resampling residual nyata)
+  monod_tren.py, monod_tren_v2.py   pemilihan bentuk tren COD/TSS (Monod, Ks=20, orde-1, median)
+  generator_pembanding.py 5 generator pembanding di LOCO (memanggil generative_baseline/src/baselines)
+  ml_loco.py, pets_loco*.py, kualitas_*.py, uji_temporal_pembanding.py   kegunaan & realisme
+  prediksi_treatment_b.py prediksi treatment (5 model ML, ROC-AUC/PR-AUC/RMSE/MSE/MAE/R2/MAPE)
+  uji_tanam_realistis.py  uji tanam efek dosis
+  revisi_jwpe_*.py        analisis revisi JWPE (kinetika per run, event study, ablasi, keragaman 10 kanal)
+  ringkasan_8_generator_5seed.py, rakit_replikat_loco.py, kepatuhan_pola_dosis.py, ...
+  alat/                   skrip shell untuk menjalankan job panjang paralel (bash, Git Bash di Windows)
+  notebooks/              notebook EDA & contoh (keluaran sel dikosongkan; jalankan ulang untuk melihat hasil)
+  README.md               log kerja rinci per tanggal
+generative_baseline/    tahap awal (data per jam): baseline generatif, model hibrida ODE/UDE, filter hukum proses
+  src/                    lihat generative_baseline/README.md
+docs/paper/             skrip pembuat naskah, gambar, dan folder master paper
+  buat_paper_jwpe_2026-12-13.py   naskah + suplemen JWPE; semua angka dibaca dari CSV di augmentasi_rlhf/outputs
+  README_MASTER_2026-12-13.md     penjelasan paper bagian demi bagian (bahasa Indonesia)
+```
+
+Docstring di bagian atas setiap skrip menjelaskan masukan, keluaran, dan cara menjalankannya.
 
 ## 2. Data
 
-Dataset **tidak** ikut di repo. Letakkan folder dataset di root repo:
+Letakkan dataset di root repo. Dataset tidak di-commit karena sudah tercantum di `.gitignore`.
 
 ```
-mikroalga-augmentasi-rlhf/
+POME-Synthethis/
 └── Data Kultivasi Mikroalga K1-16/
-    └── gabungan/GABUNGAN_sensor_menit.csv
+    ├── gabungan/GABUNGAN_sensor_menit.csv, GABUNGAN_sensor_jam.csv, ...
+    └── lab analog/*.xlsx
 ```
 
-atau set lokasinya lewat environment variable:
-
-```powershell
-$env:DATASET_PATH = "D:\lokasi\GABUNGAN_sensor_menit.csv"
-```
-
-Kultur K3 (molase berlebih) dan K15 (data tidak lengkap) selalu dikeluarkan. K5 disisihkan untuk uji akhir
-RLHF, kecuali `TIMEVAE_PAKAI_K5=1`.
-
----
+K3 (molase berlebih) dan K15 (data tidak lengkap) selalu dikeluarkan. Untuk hasil paper, K5 diikutkan:
+set `TIMEVAE_PAKAI_K5=1`.
 
 ## 3. Instalasi
 
-```powershell
-cd code
+Butuh Python 3.10 atau lebih baru. Angka paper dibuat dengan Python 3.13 (Anaconda).
+
+```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # atau versi CUDA
 pip install -r requirements.txt
 ```
 
-Di Windows dengan Intel MKL, bila muncul galat OpenMP ganda: `$env:KMP_DUPLICATE_LIB_OK = "TRUE"`.
-
----
+Di Windows dengan Intel MKL, bila muncul galat OpenMP ganda, set `KMP_DUPLICATE_LIB_OK=TRUE`.
+Untuk teks berbahasa Indonesia di konsol Windows, set `PYTHONIOENCODING=utf-8`.
 
 ## 4. Menjalankan
 
-Semua perintah dijalankan **dari folder `code/`** sebagai modul (`python -m ...`). Keluaran ditulis ke
-`code/outputs/`, dan skrip menolak menimpa keluaran yang sudah ada.
+Skrip di `augmentasi_rlhf/` dijalankan **dari folder itu** (`python nama_skrip.py ...`). Keluarannya masuk ke
+`augmentasi_rlhf/outputs/`. Banyak skrip menolak menimpa keluaran yang sudah ada. Urutan garis besar:
 
-```powershell
-cd code
+```bash
+cd augmentasi_rlhf
+export TIMEVAE_PAKAI_K5=1 KMP_DUPLICATE_LIB_OK=TRUE PYTHONIOENCODING=utf-8
 
-# Generator
-python -m models.timevae_similar --quick              # cek cepat: 2 kultur, 2 epoch, tidak menyimpan
-python -m models.timevae_similar --epochs 200         # latih penuh + bangkitkan + rakit
-python -m data.bangkitkan_skala --seeds 0             # ~2000 kultivasi sintetis (per seed model)
+python monod_tren.py; python monod_tren_v2.py            # bentuk tren COD (Tabel kinetika)
+python ml_loco.py --tag <tag>                            # LOCO 14 fold: generator dilatih ulang per fold + world model
+python generator_pembanding.py --gen var --seed 0        # pembanding: var, copula, timevae_polos, timegan, difusi
+python rakit_replikat_loco.py --gen <g> --seeds 0 1 2 3 4
+python ringkasan_8_generator_5seed.py                    # ringkasan realisme & kegunaan 5 seed
+python prediksi_treatment_b.py                           # prediksi treatment (Tabel S8-S9)
+python revisi_jwpe_2026-12-13.py                         # kinetika per run, event study, baku mutu, label pemulihan
+python revisi_jwpe_ablation_2026-12-13.py
+python revisi_jwpe_eval_tanpa_derau_2026-12-13.py
 
-# Kualitas data sintetis
-python -m evaluation.evaluate_kualitas_sintetis
-python -m evaluation.evaluate_hafalan
-python -m evaluation.evaluate_distribusi
-
-# Kegunaan (LOCO): latih nyata vs nyata+sintetis, uji di kultur yg tidak pernah dilihat
-python -m evaluation.ml_loco --tag gen_v5
-python -m evaluation.pets_loco --gen-tag gen_v5 --tag pets_v5
-
-# Efek treatment / dosis
-python -m experiments.uji_treatment --langkah 1
-python -m experiments.uji_tanam_realistis --latih nyata --tag nyata
-python -m experiments.uji_tanam_realistis --latih sint_gen --tag sint_gen
+cd ../docs/paper
+python buat_paper_jwpe_2026-12-13.py                     # naskah + suplemen (docx)
 ```
 
-Opsi generator lewat environment variable:
+Run penuh berat: butuh berjam-jam sampai berhari-hari di CPU. Urutan paralel yang dipakai ada di `alat/*.sh`.
+Tag dan argumen persisnya ada di docstring tiap skrip dan di `augmentasi_rlhf/README.md`.
 
-| Variabel | Nilai | Arti |
-|---|---|---|
-| `TIMEVAE_AKSI` | `v5` (bawaan) / `kausal` | `kausal` = aksi hanya memengaruhi langkah sesudahnya (v7) |
-| `TIMEVAE_PAKAI_K5` | `0` (bawaan) / `1` | ikutkan K5 dalam pelatihan |
-| `POME_CORE` | path | `bioprocess_core.py` dari repo pome-safe-rlhf, hanya untuk skenario `pome` |
+`uji_tanam_realistis.py` skenario `pome` memakai `bioprocess_core.py` dari repo lain. Path-nya diatur lewat variabel
+`POME_CORE` di dalam skrip. Skenario lain tidak memerlukannya.
 
----
+## 5. Temuan utama (ringkas)
 
-## 5. Status dan Temuan Utama
+Ringkasan hasil, angka, dan batasan ada di `docs/paper/README_MASTER_2026-12-13.md`. Semua angka di naskah dihitung
+dari CSV keluaran skrip, tidak diketik manual.
 
-- Data sintetis TimeVAE mirip data nyata secara distribusi dan dinamika.
-- **Efek dosis belum terbawa.** Uji tanam menunjukkan bahwa menambah data sintetis membuat efek dosis lebih sulit
-  ditemukan dibanding memakai data nyata saja. Generator menyalin waktu dosis, tetapi tidak menjamin respons
-  dosis -> keadaan reaktor ikut tereproduksi.
-- **Di data nyata sendiri, efek dosis tidak terlihat.** Perubahan sensor setelah dosis tidak berbeda dari
-  naik-turun di jam yang sama pada hari tanpa dosis, termasuk pengenceran NH3 yang secara fisika pasti terjadi.
-  Dugaan terkuat: catatan volume pompa tidak sesuai dengan yang masuk ke reaktor, dan sebagian sinyal sensor
-  sudah diolah (diinterpolasi ke titik lab).
-- Langkah berikutnya menunggu data dari tim: volume dosis yang benar, nilai kimia larutan stok, dan penjelasan
-  pengolahan data sensor.
+## 6. Memperbarui repo ini
+
+Repo disinkronkan dari folder kerja dengan `docs/paper/sinkron_repo_pome_synthethis.py`. Skrip itu dijalankan di
+folder kerja asal; opsi `--cek` hanya menampilkan perubahan tanpa menyalin. README.md, requirements.txt, dan
+.gitignore di root repo ditulis langsung di repo ini.

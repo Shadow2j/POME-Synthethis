@@ -1,0 +1,18 @@
+# Baseline statistik (lokal, tanpa torch)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.3
+statsmodels>=0.14
+xgboost>=2.0
+joblib>=1.3
+PyYAML>=6.0
+openpyxl>=3.1
+matplotlib>=3.8
+python-pptx>=1.0
+
+# Model deep (Colab / opsional lokal): torch
+# torch>=2.0
+
+# Versi persis lingkungan yang dipakai untuk angka pada laporan: lihat
+# requirements-lock.txt (B9 rubrik: versi harus terpin).

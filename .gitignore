@@ -7,12 +7,15 @@ __pycache__/
 Data Kultivasi Mikroalga K1-16/
 *.csv
 
-# Keluaran & model hasil latih
-code/outputs/
+# Keluaran, model hasil latih, dokumen hasil
 outputs/
+augmentasi_rlhf/alat/log/
 *.pt
 *.npz
 *.xlsx
+*.docx
+*.pptx
+*.png
 *.log
 
 # Lingkungan
