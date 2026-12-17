@@ -17,7 +17,7 @@ KELUAR = os.path.join(HERE, "HASIL_EVALUASI_ML.md")
 
 NAMA = {"nyata": "Data nyata saja", "monodk": "Monod-TimeVAE", "v5k5": "Ablasi (TimeVAE bersyarat, tanpa tren)",
         "var": "VAR", "copula": "Copula", "timevae_polos": "TimeVAE polos", "timegan": "TimeGAN",
-        "difusi": "Difusi", "campur": "Campuran 50% VAR + 50% Monod-TimeVAE"}
+        "difusi": "Difusi", "campur": "Ensemble VAR + Monod-TimeVAE (50/50)"}
 URUT = ["monodk", "v5k5", "var", "copula", "timevae_polos", "timegan", "difusi", "campur"]
 MODEL = {"bayes": "Bayes", "lightgbm": "LightGBM", "linear": "Linear", "ridge": "Ridge", "xgboost": "XGBoost",
          "LinearRegression": "Regresi linear", "RandomForest": "Random forest", "HistGradientBoosting": "Gradient boosting"}
@@ -65,6 +65,8 @@ bag.append("Cara membaca:\n\n"
            "Uji Wilcoxon per fold LOCO (14 run), koreksi Holm, p < 0,05.\n"
            "- Arah metrik: RMSE, MSE, MAE, MAPE **lebih kecil = lebih baik**; R², AUC, PR-AUC **lebih besar = lebih baik**.\n"
            "- ✓ membaik signifikan, ✗ memburuk signifikan, – tidak signifikan.\n"
+           "- Ensemble VAR + Monod-TimeVAE: kedua generator dijalankan terpisah, lalu sampel sintetisnya digabung "
+           "50/50 (total sama dengan satu generator).\n"
            "- Evaluasi memakai model ML saja; PETS/RLHF tidak dievaluasi (arahan pembimbing 14 Des 2026).\n")
 
 # 1. Realisme ---------------------------------------------------------------------------------
@@ -111,8 +113,8 @@ for g in ["var", "monodk", "campur"]:
     baris.append([NAMA[g]] + sel)
 bag.append(tabel(baris, ["Generator", MODEL["LinearRegression"], MODEL["RandomForest"], MODEL["HistGradientBoosting"]]))
 cv = cp[cp.banding == "campur vs var"]
-bag.append(f"\nCampuran vs VAR saja: {int((cv.p_holm < 0.05).sum())} dari {len(cv)} sel berbeda signifikan. "
-           "Peningkatan VAR dan campuran hanya ada di model pohon; ini dibaca sebagai efek regularisasi, "
+bag.append(f"\nEnsemble vs VAR saja: {int((cv.p_holm < 0.05).sum())} dari {len(cv)} sel berbeda signifikan. "
+           "Peningkatan VAR dan ensemble hanya ada di model pohon; ini dibaca sebagai efek regularisasi, "
            "bukan model belajar respons proses.\n")
 bag.append("Sumber: `ringkasan_8_generator_5seed_2026-12-09.csv` (kolom wm/tstr), `ml_loco_campur_2026-12-07_ringkasan.csv`.\n")
 
@@ -145,7 +147,7 @@ bag.append("\nR² regresi volume dosis tetap negatif untuk semua generator, jadi
 
 # 3a. Rinci campuran
 c = B[B.banding == "campur vs nyata"]
-bag.append("### 3a. Rinci: campuran vs data nyata saja — deteksi (median AUC, nyata → campuran)\n")
+bag.append("### 3a. Rinci: ensemble vs data nyata saja — deteksi (median AUC, nyata → ensemble)\n")
 mk = ["bayes", "lightgbm", "linear", "ridge", "xgboost"]
 baris = []
 for tg in ["aerasi_mati", "alga", "lampu_mati", "molase", "nahco3", "sesi"]:
@@ -159,7 +161,7 @@ bag.append("\nKolom Bayes, Linear, Ridge di klasifikasi = Gaussian NB, regresi l
            "Target dengan sedikit fold berisi kejadian (mis. aerasi mati, 5 fold) tidak bisa mencapai signifikansi "
            "walau selisih mediannya besar.\n")
 
-bag.append("### 3b. Rinci: campuran vs data nyata saja — volume dosis (nyata → campuran)\n")
+bag.append("### 3b. Rinci: ensemble vs data nyata saja — volume dosis (nyata → ensemble)\n")
 baris = []
 for tg in ["alga", "molase", "nahco3"]:
     for m in mk:
@@ -180,8 +182,8 @@ def ringkas(t):
         x = hitung(tr, "selisih", met in LEBIH_KECIL_BAIK)
         b, k, s = b + x[0], k + x[1], s + x[2]
     return f"{b} / {k} / {s}"
-bag.append(f"Campuran vs VAR saja (baik / buruk / sama, semua metrik): {ringkas(cv)}. "
-           f"Campuran vs Monod-TimeVAE saja: {ringkas(cm)}.\n")
+bag.append(f"Ensemble vs VAR saja (baik / buruk / sama, semua metrik): {ringkas(cv)}. "
+           f"Ensemble vs Monod-TimeVAE saja: {ringkas(cm)}.\n")
 bag.append("Sumber: `prediksi_treatment_b_2026-12-06_dengan_campur_banding.csv` "
            "(di banding `a vs b`, median_a = generator pertama).\n")
 
@@ -199,7 +201,8 @@ if os.path.exists(README):
         isi_r = "\n".join([
             MULAI,
             "Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon LOCO 14 run, Holm p < 0,05). "
-            "Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik.",
+            "Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik. "
+            "Ensemble VAR + Monod-TimeVAE = kedua generator dijalankan terpisah, sampelnya digabung 50/50.",
             "", "**Realisme generator** (5 seed; AUC pembeda 0,5 = tak terbedakan dari data nyata)", "", T_REAL,
             "", "**Prediksi keadaan 15 menit berikutnya** (3 model ML × 12 sensor = 36 sel, 5 seed)", "", T_WM,
             "", "**Prediksi treatment dari sensor** (5 model ML; 60 perbandingan klasifikasi, 125 regresi; seed 0)", "", T_TP,

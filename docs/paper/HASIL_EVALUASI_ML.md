@@ -7,6 +7,7 @@ Cara membaca:
 - **Peningkatan** = model ML yang sama, dilatih data nyata + sintetis, dibanding dilatih data nyata saja. Uji Wilcoxon per fold LOCO (14 run), koreksi Holm, p < 0,05.
 - Arah metrik: RMSE, MSE, MAE, MAPE **lebih kecil = lebih baik**; R², AUC, PR-AUC **lebih besar = lebih baik**.
 - ✓ membaik signifikan, ✗ memburuk signifikan, – tidak signifikan.
+- Ensemble VAR + Monod-TimeVAE: kedua generator dijalankan terpisah, lalu sampel sintetisnya digabung 50/50 (total sama dengan satu generator).
 - Evaluasi memakai model ML saja; PETS/RLHF tidak dievaluasi (arahan pembimbing 14 Des 2026).
 
 ## 1. Realisme generator (5 seed, rata-rata)
@@ -38,7 +39,7 @@ Model: regresi linear, random forest, gradient boosting. Nilai = jumlah sel memb
 | TimeVAE polos | 2 / 10 / 24 | – | 1 / 19 / 16 |
 | TimeGAN | 0 / 14 / 22 | – | 0 / 28 / 8 |
 | Difusi | 0 / 13 / 23 | – | 0 / 29 / 7 |
-| Campuran 50% VAR + 50% Monod-TimeVAE | 16 / 0 / 20 | 7 / 0 / 29 | – |
+| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 
 Per model ML (nyata + sintetis, semua transisi):
 
@@ -46,9 +47,9 @@ Per model ML (nyata + sintetis, semua transisi):
 |---|---|---|---|
 | VAR | 0 / 0 / 12 | 7 / 0 / 5 | 9 / 0 / 3 |
 | Monod-TimeVAE | 0 / 0 / 12 | 0 / 0 / 12 | 1 / 0 / 11 |
-| Campuran 50% VAR + 50% Monod-TimeVAE | 0 / 0 / 12 | 6 / 0 / 6 | 10 / 0 / 2 |
+| Ensemble VAR + Monod-TimeVAE (50/50) | 0 / 0 / 12 | 6 / 0 / 6 | 10 / 0 / 2 |
 
-Campuran vs VAR saja: 1 dari 72 sel berbeda signifikan. Peningkatan VAR dan campuran hanya ada di model pohon; ini dibaca sebagai efek regularisasi, bukan model belajar respons proses.
+Ensemble vs VAR saja: 1 dari 72 sel berbeda signifikan. Peningkatan VAR dan ensemble hanya ada di model pohon; ini dibaca sebagai efek regularisasi, bukan model belajar respons proses.
 
 Sumber: `ringkasan_8_generator_5seed_2026-12-09.csv` (kolom wm/tstr), `ml_loco_campur_2026-12-07_ringkasan.csv`.
 
@@ -65,11 +66,11 @@ Klasifikasi (ada dosis/aksi dalam jendela t−1 jam … t+6 jam): AUC dan PR-AUC
 | TimeVAE polos | 0 / 0 / 60 | 0 / 1 / 124 |
 | TimeGAN | 0 / 0 / 60 | 0 / 0 / 125 |
 | Difusi | 0 / 0 / 60 | 39 / 0 / 86 |
-| Campuran 50% VAR + 50% Monod-TimeVAE | 1 / 0 / 59 | 38 / 0 / 87 |
+| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 
 R² regresi volume dosis tetap negatif untuk semua generator, jadi peningkatan di regresi berarti tebakan ekstrem model diredam, belum berarti model bisa memprediksi volume dosis.
 
-### 3a. Rinci: campuran vs data nyata saja — deteksi (median AUC, nyata → campuran)
+### 3a. Rinci: ensemble vs data nyata saja — deteksi (median AUC, nyata → ensemble)
 
 | Target | Bayes | LightGBM | Linear | Ridge | XGBoost |
 |---|---|---|---|---|---|
@@ -82,7 +83,7 @@ R² regresi volume dosis tetap negatif untuk semua generator, jadi peningkatan d
 
 Kolom Bayes, Linear, Ridge di klasifikasi = Gaussian NB, regresi logistik, RidgeClassifier. Target dengan sedikit fold berisi kejadian (mis. aerasi mati, 5 fold) tidak bisa mencapai signifikansi walau selisih mediannya besar.
 
-### 3b. Rinci: campuran vs data nyata saja — volume dosis (nyata → campuran)
+### 3b. Rinci: ensemble vs data nyata saja — volume dosis (nyata → ensemble)
 
 | Dosis | Model | RMSE | MAE | R² |
 |---|---|---|---|---|
@@ -104,6 +105,6 @@ Kolom Bayes, Linear, Ridge di klasifikasi = Gaussian NB, regresi logistik, Ridge
 
 Regresi durasi aerasi dan lampu: 0 dari 50 perbandingan signifikan.
 
-Campuran vs VAR saja (baik / buruk / sama, semua metrik): 0 / 4 / 181. Campuran vs Monod-TimeVAE saja: 9 / 0 / 176.
+Ensemble vs VAR saja (baik / buruk / sama, semua metrik): 0 / 4 / 181. Ensemble vs Monod-TimeVAE saja: 9 / 0 / 176.
 
 Sumber: `prediksi_treatment_b_2026-12-06_dengan_campur_banding.csv` (di banding `a vs b`, median_a = generator pertama).

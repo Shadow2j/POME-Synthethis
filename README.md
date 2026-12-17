@@ -12,7 +12,8 @@ Kode untuk paper *Monod-TimeVAE* (naskah JWPE, revisi 13 Des 2026). Isinya:
   - generator Monod-TimeVAE (tren orde-1 + residual TimeVAE + blok residual nyata 1 hari), dibandingkan dengan 5 generator lain (VAR, copula, TimeVAE polos, TimeGAN, difusi) dan dengan ablasinya;
   - realisme: AUC pembeda, DCR, keragaman antar run, ACF;
   - kegunaan, dengan model ML saja: prediksi keadaan 15 menit berikutnya (nyata+sintetis dan TSTR) dan
-    prediksi treatment dari sensor dengan 5 model ML, termasuk campuran 50% VAR + 50% Monod-TimeVAE;
+    prediksi treatment dari sensor dengan 5 model ML, termasuk ensemble VAR + Monod-TimeVAE
+    (kedua generator dijalankan terpisah, sampelnya digabung 50/50);
   - uji tanam efek dosis;
   - event study efek dosis dan baku mutu COD 350 mg/L.
 
@@ -30,7 +31,7 @@ augmentasi_rlhf/        generator, evaluasi, dan analisis (15 menit) -- pusat pe
   monod_tren.py, monod_tren_v2.py   pemilihan bentuk tren COD/TSS (Monod, Ks=20, orde-1, median)
   generator_pembanding.py 5 generator pembanding di LOCO (memanggil generative_baseline/src/baselines)
   ml_loco.py, ml_loco_campur.py, kualitas_*.py, uji_temporal_pembanding.py   kegunaan & realisme
-  prediksi_treatment_b.py prediksi treatment (5 model ML, ROC-AUC/PR-AUC/RMSE/MSE/MAE/R2/MAPE); --gen campur = 50% VAR + 50% Monod-TimeVAE
+  prediksi_treatment_b.py prediksi treatment (5 model ML, ROC-AUC/PR-AUC/RMSE/MSE/MAE/R2/MAPE); --gen campur = ensemble VAR + Monod-TimeVAE (50/50)
   pets_loco*.py           eksperimen PETS lama; tidak dipakai di paper (evaluasi ML saja sejak 14 Des 2026)
   uji_tanam_realistis.py  uji tanam efek dosis
   revisi_jwpe_*.py        analisis revisi JWPE (kinetika per run, event study, ablasi, keragaman 10 kanal)
@@ -90,8 +91,8 @@ python generator_pembanding.py --gen var --seed 0        # pembanding: var, copu
 python rakit_replikat_loco.py --gen <g> --seeds 0 1 2 3 4
 python ringkasan_8_generator_5seed.py                    # ringkasan realisme & kegunaan 5 seed
 python prediksi_treatment_b.py                           # prediksi treatment (Tabel S8-S9)
-python prediksi_treatment_b.py --gen campur --seeds 0 --tanpa-nyata --varian lengkap --tanpa-ringkasan   # campuran VAR+Monod-TimeVAE
-python ml_loco_campur.py --folds <fold...> --tag <tag>  # campuran pada prediksi keadaan berikutnya, lalu --ringkas
+python prediksi_treatment_b.py --gen campur --seeds 0 --tanpa-nyata --varian lengkap --tanpa-ringkasan   # ensemble VAR + Monod-TimeVAE
+python ml_loco_campur.py --folds <fold...> --tag <tag>  # ensemble pada prediksi keadaan berikutnya, lalu --ringkas
 python revisi_jwpe_2026-12-13.py                         # kinetika per run, event study, baku mutu, label pemulihan
 python revisi_jwpe_ablation_2026-12-13.py
 python revisi_jwpe_eval_tanpa_derau_2026-12-13.py
@@ -113,7 +114,7 @@ Tabel di bawah dibuat otomatis oleh `docs/paper/buat_hasil_evaluasi_ml.py` dari 
 Evaluasi memakai model ML saja; PETS/RLHF tidak dievaluasi di paper.
 
 <!-- HASIL:mulai -->
-Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon LOCO 14 run, Holm p < 0,05). Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik.
+Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon LOCO 14 run, Holm p < 0,05). Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik. Ensemble VAR + Monod-TimeVAE = kedua generator dijalankan terpisah, sampelnya digabung 50/50.
 
 **Realisme generator** (5 seed; AUC pembeda 0,5 = tak terbedakan dari data nyata)
 
@@ -138,7 +139,7 @@ Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon 
 | TimeVAE polos | 2 / 10 / 24 | – | 1 / 19 / 16 |
 | TimeGAN | 0 / 14 / 22 | – | 0 / 28 / 8 |
 | Difusi | 0 / 13 / 23 | – | 0 / 29 / 7 |
-| Campuran 50% VAR + 50% Monod-TimeVAE | 16 / 0 / 20 | 7 / 0 / 29 | – |
+| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 
 **Prediksi treatment dari sensor** (5 model ML; 60 perbandingan klasifikasi, 125 regresi; seed 0)
 
@@ -151,7 +152,7 @@ Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon 
 | TimeVAE polos | 0 / 0 / 60 | 0 / 1 / 124 |
 | TimeGAN | 0 / 0 / 60 | 0 / 0 / 125 |
 | Difusi | 0 / 0 / 60 | 39 / 0 / 86 |
-| Campuran 50% VAR + 50% Monod-TimeVAE | 1 / 0 / 59 | 38 / 0 / 87 |
+| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 
 R² prediksi volume dosis tetap negatif untuk semua generator. Rincian per model dan target: [`docs/paper/HASIL_EVALUASI_ML.md`](docs/paper/HASIL_EVALUASI_ML.md).
 <!-- HASIL:selesai -->
