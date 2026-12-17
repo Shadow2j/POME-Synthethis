@@ -18,7 +18,7 @@ KELUAR = os.path.join(HERE, "HASIL_EVALUASI_ML.md")
 NAMA = {"nyata": "Data nyata saja", "monodk": "Monod-TimeVAE", "v5k5": "Ablasi (TimeVAE bersyarat, tanpa tren)",
         "var": "VAR", "copula": "Copula", "timevae_polos": "TimeVAE polos", "timegan": "TimeGAN",
         "difusi": "Difusi", "campur": "Ensemble VAR + Monod-TimeVAE (50/50)"}
-URUT = ["monodk", "v5k5", "var", "copula", "timevae_polos", "timegan", "difusi", "campur"]
+URUT = ["campur", "monodk", "var", "v5k5", "copula", "timevae_polos", "timegan", "difusi"]   # ensemble (sistem utama) di atas
 MODEL = {"bayes": "Bayes", "lightgbm": "LightGBM", "linear": "Linear", "ridge": "Ridge", "xgboost": "XGBoost",
          "LinearRegression": "Regresi linear", "RandomForest": "Random forest", "HistGradientBoosting": "Gradient boosting"}
 TARGET = {"aerasi_mati": "Aerasi mati", "alga": "Alga", "lampu_mati": "Lampu mati", "molase": "Molase",
@@ -57,7 +57,7 @@ def tanda(r):
 
 
 bag = []
-bag.append("# Hasil evaluasi ML data sintetis\n")
+bag.append("# Hasil evaluasi ML: ensemble VAR + Monod-TimeVAE dan generator pembanding\n")
 bag.append("Dibuat otomatis oleh `docs/paper/buat_hasil_evaluasi_ml.py` dari CSV di `augmentasi_rlhf/outputs/`. "
            "Jangan diedit manual.\n")
 bag.append("Cara membaca:\n\n"

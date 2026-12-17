@@ -1,4 +1,4 @@
-# Hasil evaluasi ML data sintetis
+# Hasil evaluasi ML: ensemble VAR + Monod-TimeVAE dan generator pembanding
 
 Dibuat otomatis oleh `docs/paper/buat_hasil_evaluasi_ml.py` dari CSV di `augmentasi_rlhf/outputs/`. Jangan diedit manual.
 
@@ -17,8 +17,8 @@ AUC pembeda: 0,5 = tidak bisa dibedakan dari data nyata, 1,0 = mudah dibedakan. 
 | Generator | AUC pembeda | Rasio DCR | Jarak ACF | Beda temporal bermakna | Keragaman 12 sensor |
 |---|---|---|---|---|---|
 | Monod-TimeVAE | 0.60 | 10.1 | 0.18 | 10.2 | 90% |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 0.58 | 8.5 | 0.16 | 14.6 | 90% |
 | VAR | 0.94 | 18.4 | 0.20 | 27.4 | 81% |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 0.58 | 8.5 | 0.16 | 14.6 | 90% |
 | Copula | 0.88 | 17.7 | 0.22 | 31.8 | 62% |
 | TimeVAE polos | 1.00 | 8.2 | 0.33 | 31.6 | 68% |
 | TimeGAN | 0.99 | 13.1 | 0.38 | 39.4 | 61% |
@@ -32,14 +32,14 @@ Model: regresi linear, random forest, gradient boosting. Nilai = jumlah sel memb
 
 | Generator | Nyata + sintetis (semua transisi) | Nyata + sintetis (6 jam setelah dosis) | Sintetis saja (TSTR) |
 |---|---|---|---|
+| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 | Monod-TimeVAE | 1 / 0 / 35 | – | 0 / 2 / 34 |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 1 / 0 / 35 | – | 1 / 2 / 33 |
 | VAR | 16 / 0 / 20 | – | 15 / 2 / 19 |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 1 / 0 / 35 | – | 1 / 2 / 33 |
 | Copula | 7 / 1 / 28 | – | 3 / 3 / 30 |
 | TimeVAE polos | 2 / 10 / 24 | – | 1 / 19 / 16 |
 | TimeGAN | 0 / 14 / 22 | – | 0 / 28 / 8 |
 | Difusi | 0 / 13 / 23 | – | 0 / 29 / 7 |
-| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 
 Per model ML (nyata + sintetis, semua transisi):
 
@@ -59,14 +59,14 @@ Klasifikasi (ada dosis/aksi dalam jendela t−1 jam … t+6 jam): AUC dan PR-AUC
 
 | Generator | Klasifikasi (baik / buruk / sama) | Regresi (baik / buruk / sama) |
 |---|---|---|
+| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 | Monod-TimeVAE | 0 / 1 / 59 | 10 / 0 / 115 |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 0 / 1 / 59 | 7 / 0 / 118 |
 | VAR | 0 / 0 / 60 | 38 / 0 / 87 |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 0 / 1 / 59 | 7 / 0 / 118 |
 | Copula | 2 / 0 / 58 | 69 / 0 / 56 |
 | TimeVAE polos | 0 / 0 / 60 | 0 / 1 / 124 |
 | TimeGAN | 0 / 0 / 60 | 0 / 0 / 125 |
 | Difusi | 0 / 0 / 60 | 39 / 0 / 86 |
-| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 
 R² regresi volume dosis tetap negatif untuk semua generator, jadi peningkatan di regresi berarti tebakan ekstrem model diredam, belum berarti model bisa memprediksi volume dosis.
 

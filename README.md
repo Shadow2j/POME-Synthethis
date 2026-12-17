@@ -1,6 +1,12 @@
-# Monod-TimeVAE: data sintetis kultivasi mikroalga di POME
+# Ensemble VAR + Monod-TimeVAE: data sintetis kultivasi mikroalga di POME
 
-Kode untuk paper *Monod-TimeVAE* (naskah JWPE, revisi 13 Des 2026). Isinya:
+Kode untuk naskah JWPE (revisi 13 Des 2026). Sistem augmentasi data yang dipakai adalah **ensemble VAR + Monod-TimeVAE**:
+kedua generator dijalankan terpisah, lalu sampel sintetisnya digabung 50/50 sebelum diberikan ke model ML.
+
+- VAR: VAR(2) ber-ridge dengan aksi sebagai eksogen.
+- Monod-TimeVAE: tren COD orde-1 (Monod) + residual TimeVAE + blok residual nyata 1 hari.
+
+Isinya:
 
 - generator data sintetis deret waktu untuk kultivasi *Chlorella vulgaris* di POME:
   - fotobioreaktor 3 L;
@@ -9,11 +15,11 @@ Kode untuk paper *Monod-TimeVAE* (naskah JWPE, revisi 13 Des 2026). Isinya:
 - evaluasi generator tersebut:
   - penyaringan hukum proses dengan model hibrida ODE/UDE (RQ1);
   - tren kinetika COD: Monod penuh, Monod K_s tetap, dan orde-1;
-  - generator Monod-TimeVAE (tren orde-1 + residual TimeVAE + blok residual nyata 1 hari), dibandingkan dengan 5 generator lain (VAR, copula, TimeVAE polos, TimeGAN, difusi) dan dengan ablasinya;
+  - ensemble VAR + Monod-TimeVAE dan masing-masing komponennya, dibandingkan dengan generator lain (copula, TimeVAE polos,
+    TimeGAN, difusi) dan dengan ablasi Monod-TimeVAE;
   - realisme: AUC pembeda, DCR, keragaman antar run, ACF;
   - kegunaan, dengan model ML saja: prediksi keadaan 15 menit berikutnya (nyata+sintetis dan TSTR) dan
-    prediksi treatment dari sensor dengan 5 model ML, termasuk ensemble VAR + Monod-TimeVAE
-    (kedua generator dijalankan terpisah, sampelnya digabung 50/50);
+    prediksi treatment dari sensor dengan 5 model ML;
   - uji tanam efek dosis;
   - event study efek dosis dan baku mutu COD 350 mg/L.
 
@@ -121,8 +127,8 @@ Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon 
 | Generator | AUC pembeda | Rasio DCR | Jarak ACF | Beda temporal bermakna | Keragaman 12 sensor |
 |---|---|---|---|---|---|
 | Monod-TimeVAE | 0.60 | 10.1 | 0.18 | 10.2 | 90% |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 0.58 | 8.5 | 0.16 | 14.6 | 90% |
 | VAR | 0.94 | 18.4 | 0.20 | 27.4 | 81% |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 0.58 | 8.5 | 0.16 | 14.6 | 90% |
 | Copula | 0.88 | 17.7 | 0.22 | 31.8 | 62% |
 | TimeVAE polos | 1.00 | 8.2 | 0.33 | 31.6 | 68% |
 | TimeGAN | 0.99 | 13.1 | 0.38 | 39.4 | 61% |
@@ -132,27 +138,27 @@ Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon 
 
 | Generator | Nyata + sintetis (semua transisi) | Nyata + sintetis (6 jam setelah dosis) | Sintetis saja (TSTR) |
 |---|---|---|---|
+| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 | Monod-TimeVAE | 1 / 0 / 35 | – | 0 / 2 / 34 |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 1 / 0 / 35 | – | 1 / 2 / 33 |
 | VAR | 16 / 0 / 20 | – | 15 / 2 / 19 |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 1 / 0 / 35 | – | 1 / 2 / 33 |
 | Copula | 7 / 1 / 28 | – | 3 / 3 / 30 |
 | TimeVAE polos | 2 / 10 / 24 | – | 1 / 19 / 16 |
 | TimeGAN | 0 / 14 / 22 | – | 0 / 28 / 8 |
 | Difusi | 0 / 13 / 23 | – | 0 / 29 / 7 |
-| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
 
 **Prediksi treatment dari sensor** (5 model ML; 60 perbandingan klasifikasi, 125 regresi; seed 0)
 
 | Generator | Klasifikasi (baik / buruk / sama) | Regresi (baik / buruk / sama) |
 |---|---|---|
+| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 | Monod-TimeVAE | 0 / 1 / 59 | 10 / 0 / 115 |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 0 / 1 / 59 | 7 / 0 / 118 |
 | VAR | 0 / 0 / 60 | 38 / 0 / 87 |
+| Ablasi (TimeVAE bersyarat, tanpa tren) | 0 / 1 / 59 | 7 / 0 / 118 |
 | Copula | 2 / 0 / 58 | 69 / 0 / 56 |
 | TimeVAE polos | 0 / 0 / 60 | 0 / 1 / 124 |
 | TimeGAN | 0 / 0 / 60 | 0 / 0 / 125 |
 | Difusi | 0 / 0 / 60 | 39 / 0 / 86 |
-| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 
 R² prediksi volume dosis tetap negatif untuk semua generator. Rincian per model dan target: [`docs/paper/HASIL_EVALUASI_ML.md`](docs/paper/HASIL_EVALUASI_ML.md).
 <!-- HASIL:selesai -->
