@@ -22,7 +22,7 @@ POLA = [
     "augmentasi_rlhf/notebooks/*.py", "augmentasi_rlhf/notebooks/*.ipynb",
     "generative_baseline/*.py", "generative_baseline/src/**/*.py", "generative_baseline/config.yaml",
     "generative_baseline/README.md", "generative_baseline/requirements.txt", "generative_baseline/requirements-lock.txt",
-    "docs/paper/*.py", "docs/paper/README_MASTER_2026-12-13.md",
+    "docs/paper/*.py", "docs/paper/README_MASTER_2026-12-13.md", "docs/paper/HASIL_EVALUASI_ML.md",
 ]
 
 
