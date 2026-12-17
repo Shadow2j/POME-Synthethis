@@ -199,18 +199,22 @@ A["NON_HI"] = f"{pm[pm.label == 'non-recovering'].rasio_pulih.max():.2f}"
 rl = csv(R, "run_lolos.csv").set_index("gen")
 A["REJ_V5"] = f"{rl.loc['v5k5', 'persen_run_ditolak']:.1f}"
 
-# PETS
-pets = csv(O, "pets_loco_campur_2026-12-08_ringkasan.csv")
-def cnt(b, j):
-    t = pets[(pets.banding == b) & (pets.jendela == j)]
-    s = t.p_holm < 0.05
-    return f"{int((s & (t.median_selisih_persen < 0)).sum())}/{int((s & (t.median_selisih_persen > 0)).sum())}/{int((~s).sum())}"
-nz = pets[(pets.banding == "nyata vs nol") & (pets.jendela == "semua")]
-A["PETS_WORSE0"] = str(int(((nz.p_holm < 0.05) & (nz.median_selisih_persen > 0)).sum()))
-mk = pets[(pets.banding == "monodk vs nyata") & (pets.jendela == "semua")]
-mkw = mk[(mk.p_holm < 0.05) & (mk.median_selisih_persen > 0)]
-A["PETS_MK_WORSE"] = ", ".join(f"{'air temperature' if f == 'air_temp' else f} (+{v:.1f}%)"
-                               for f, v in zip(mkw.fitur, mkw.median_selisih_persen))
+# VAR pada model tabular (pembimbing 14 Des: evaluasi ML saja, tanpa PETS/RLHF)
+va = csv(O, "ml_loco_antar_seed_gen_var.csv")
+A["VAR_LR_SIG"] = str(int(va[va.model == "LinearRegression"].n_seed_membaik_sig.sum()))
+# campuran 50 % VAR + 50 % Monod-TimeVAE (ml_loco_campur.py, 5 seed)
+cp = csv(O, "ml_loco_campur_2026-12-07_ringkasan.csv")
+def _n(b, j, tanda):
+    t = cp[(cp.banding == b) & (cp.jendela == j)]
+    return int(((t.p_holm < 0.05) & (np.sign(t.median_selisih_persen) == tanda)).sum())
+A["MIX_UP"] = str(_n("campur vs nyata", "semua", -1))
+A["MIX_DN"] = str(_n("campur vs nyata", "semua", 1))
+A["MIX_UP6"] = str(_n("campur vs nyata", "dosis_0_6j", -1))
+_cv = cp[cp.banding == "campur vs var"]
+A["MIX_VS_VAR"] = str(int((_cv.p_holm < 0.05).sum()))
+A["MIX_VS_VAR_N"] = str(len(_cv))
+_cl = cp[(cp.banding == "campur vs nyata") & (cp.model == "LinearRegression")]
+A["MIX_LR"] = str(int(((_cl.p_holm < 0.05) & (_cl.median_selisih_persen < 0)).sum()))
 
 # uji tanam (planted effect), sama dgn buat_paper_lengkap_2026-12-11.py
 for lengan, kunci in [("nyata", "NYATA"), ("sint_gen", "GEN"), ("sint_polos", "POLOS")]:
@@ -270,7 +274,7 @@ ABSTRAK = (
     "disagree with laboratory sheets. As a prior in a conditional time-series variational autoencoder, the "
     "first-order trend gave synthetic runs that a classifier separated from real ones with an AUC of {AUC_M} (0.88–1.00 "
     "for five standard generators), no better than the model without the prior; this realism came from resampled real "
-    "residuals (AUC {NN_AUC} without them), and the synthetic data did not improve a world model after dosing. A placebo-matched event study and local projections bounded the 6-h COD response to "
+    "residuals (AUC {NN_AUC} without them), and the synthetic data did not improve state or dose prediction. A placebo-matched event study and local projections bounded the 6-h COD response to "
     "molasses below {LP_MOLCOD_HI} mg/L; {PCT_LAIN}% of doses were followed by another within 6 h. Dosing-response "
     "learning requires designed experiments with isolated doses, verified volumes and validated sensors."
 )
@@ -300,9 +304,8 @@ BAGIAN: list[tuple[str, str]] = [
           "production on wastewater [singh], and supported algal treatment of pharmaceutical wastewater [phukan]. At the "
           "facility studied here, an earlier study predicted lamp intensity and aeration from hourly sensor data with "
           "R² of 0.99 and 0.96 [mirda]. A dosing recommender needs more than such regressions: it needs a model of how "
-          "the reactor responds to a candidate dose on a run it has not seen, for instance a probabilistic ensemble "
-          "world model with trajectory sampling (PETS) [chua], which could later be refined with operator preferences "
-          "[christiano]."),
+          "the reactor responds to a candidate dose on a run it has not seen, which machine-learning models can learn only "
+          "if the data contain that response."),
     ("P", "The data are the bottleneck. After two runs are set aside (Section 2.1), 14 runs of 14–25 days remain. Doses are "
           "sparse: in the median run only {DOSE_MED}% of the 15-min intervals contain one (0–{DOSE_MAX}% across runs). "
           "Synthetic data have helped soft sensors in small-data settings [paepae, reggan, garcia, adlc], but for dosing "
@@ -326,7 +329,7 @@ BAGIAN: list[tuple[str, str]] = [
           "supported by the logs of 14 POME runs, which are contradicted, and which cannot be tested with these data? "
           "(RQ2) What COD removal kinetics and effluent quality do the runs achieve, and does an identifiable kinetic "
           "trend make synthetic runs more realistic than six alternative generators? (RQ3) Do the logs hold a dose "
-          "signal that synthetic data or a world model could learn, and if not, what experiment would provide one?"),
+          "signal that synthetic data or machine-learning models could learn, and if not, what experiment would provide one?"),
     ("P", "The paper makes three contributions:"),
     ("B", "(1) A reusable screening protocol that classifies ten candidate laws as supported, consistent in direction "
           "only, not supported, or not testable, against a common criterion, and separates failures of a law from "
@@ -459,9 +462,8 @@ BAGIAN: list[tuple[str, str]] = [
           "attainable p is 0.0625, so the number of seeds favouring each model is also reported)."),
     ("P", "Usefulness was tested on predicting the next 15-min change of the 12 states on held-out runs with linear, "
           "random-forest and histogram gradient-boosting models (36 model–sensor cells), training on real data plus "
-          "synthetic data (1:1) or on synthetic data alone (TSTR). A PETS world model [chua] of five networks was "
-          "trained on real data alone or with VAR, Monod-TimeVAE or a 50/50 mix, and scored by RMSE on all transitions "
-          "and on the 6 h after a dose, relative to real-only training and to a no-change prediction. Treatment "
+          "synthetic data (1:1, also as a 50/50 mix of VAR and Monod-TimeVAE) or on synthetic data alone (TSTR), "
+          "scored on all transitions and on the 6 h after a dose. Treatment "
           "prediction inverts the task: from the 12 states 1 h before to 6 h after a 15-min bin (actions excluded), "
           "five standard models with default settings (linear, ridge, Bayesian ridge, XGBoost and LightGBM regression; "
           "logistic, ridge, Gaussian naive Bayes, XGBoost and LightGBM classification) predicted whether NaHCO₃, algae, "
@@ -586,18 +588,21 @@ BAGIAN: list[tuple[str, str]] = [
           "reported in Table S4 for completeness only."),
     ("FIG", "F3"),
     ("TAB", "T5"),
-    ("H2", "3.5. Effect on world models and dose recognition"),
-    ("P", "Monod-TimeVAE left the tabular world models almost unchanged: 1 of 36 cells improved and none got worse; "
+    ("H2", "3.5. Effect on next-state and dose prediction"),
+    ("P", "Monod-TimeVAE left the next-state models almost unchanged: 1 of 36 cells improved and none got worse; "
           "trained on its synthetic data alone, the models matched real-data training in 34 cells and were worse in 2, "
           "whereas plain TimeVAE, TimeGAN and diffusion were worse in 19–29 cells. VAR, the easiest generator to detect, "
-          "improved 16 cells, but its gains include air temperature and humidity, which no dose can influence; we read "
-          "them as regularization rather than learned process behaviour, and they disappeared in the PETS model."),
-    ("P", "In PETS (Table 7), VAR improved one sensor over all transitions (TDS, −0.4%) and none in the 6 h after a dose. "
-          "Monod-TimeVAE improved nothing and slightly degraded {PETS_MK_WORSE}; the 50/50 mix made no difference. The "
-          "baseline itself is weak: trained on real data alone, PETS was worse than a no-change prediction on "
-          "{PETS_WORSE0} of 12 sensors, and its errors were within 3% of no-change on all sensors, so most 15-min "
-          "changes are noise at this resolution and augmentation tests on this world model are not very informative. "
-          "Dose prediction from the sensors was near chance (Tables S8 and S9): across the five models, dosing "
+          "improved 16 cells relative to the same model trained on real data alone, all of them random-forest or "
+          "gradient-boosting models; linear regression improved in no sensor and no seed ({VAR_LR_SIG} significant "
+          "seed–sensor results). The gains also include air temperature and humidity, "
+          "which no dose can influence. We therefore read them as regularization: the smooth linear VAR samples keep "
+          "tree models, which cannot extrapolate, from overfitting run-specific levels in 14 runs that differ "
+          "widely. They do not reflect learned process behaviour. A 50/50 mix of VAR "
+          "and Monod-TimeVAE also improved {MIX_UP} cells over all transitions ({MIX_UP6} in the 6 h after a dose), "
+          "worsened {MIX_DN}, improved {MIX_LR} linear-regression cells, and differed from VAR alone in "
+          "{MIX_VS_VAR} of {MIX_VS_VAR_N} cells: half of the VAR samples gave the whole gain, and Monod-TimeVAE kept "
+          "realism without adding accuracy."),
+    ("P", "Dose prediction from the sensors was near chance (Tables S8 and S9): across the five models, dosing "
           "sessions were detected with a median ROC-AUC of {DET_REAL} from real data and {DET_MTV} with Monod-TimeVAE "
           "added, the four dose targets gave {TP_AUC_LO}–{TP_AUC_HI} (aeration or lamp off: {TP_SW_LO}–{TP_SW_HI}), a "
           "zero or median guess was at least as "
@@ -605,7 +610,6 @@ BAGIAN: list[tuple[str, str]] = [
           "{TP_NCMP} paired comparisons of Monod-TimeVAE with real-only training were significant after Holm "
           "correction ({TP_NSIG_UP} better, {TP_NSIG_DN} worse), all for {TP_SIG_MOD} regression of volumes or aeration, "
           "whose R² stayed below zero."),
-    ("TAB", "T7"),
     ("H2", "3.6. Dose effects in the real logs"),
     ("P", "The logs contain {N_SESI} dose sessions ({N_NAH} NaHCO₃, {N_MOL} molasses, {N_ALG} algae), but doses are often "
           "given together, so they collapse into {N_EVENT} distinct events; {CODOSE}% of molasses sessions start in the "
@@ -657,8 +661,8 @@ BAGIAN: list[tuple[str, str]] = [
           "are uncertain and several channels follow daily laboratory points. Physics guidance has to be selective: "
           "imposing the dosing mass balance or the DO–aeration balance on the synthetic runs would have made them look "
           "less like this reactor, and the VAR result shows that tabular scores can improve for reasons unrelated to "
-          "dosing, so synthetic data for control should be judged on the world model and on placebo-checked dose "
-          "responses."),
+          "dosing, so synthetic data for dosing should be judged on the downstream prediction task and on placebo-checked "
+          "dose responses."),
     ("P", "For operation, the logs support a simple monitoring rule: COD in this diluted POME follows first-order "
           "decay with k ≈ {K_MED} d⁻¹, so a run that has not fallen below 350 mg/L by about day 8 deviates from the "
           "typical trajectory and warrants inspection. For dose-response learning, the logs suggest a design: (i) one "
@@ -677,8 +681,9 @@ BAGIAN: list[tuple[str, str]] = [
           "The source and dilution of the POME, the probe models and their calibration, and the electrical ratings of "
           "lamp and aerator were not documented [TBC]. The recovery label coincides with the cohort and leaks outcome "
           "information into the held-out trend comparison (Section 2.3). The paired comparison of generators has only "
-          "five seeds, and the no-resampling ablation was run for one seed. The kinetic trend covers COD only, and no "
-          "dosing controller was trained."),
+          "five seeds, and the no-resampling ablation was run for one seed. The kinetic trend covers COD only. Usefulness was tested with "
+          "standard machine-learning models only; no dosing controller or reinforcement-learning world model was "
+          "trained, which is left for when designed dosing data are available."),
 
     ("H1", "4. Conclusions"),
     ("P", "Screening ten process laws against 14 microalgae–POME photobioreactor runs left one usable law: COD declines "
@@ -687,7 +692,7 @@ BAGIAN: list[tuple[str, str]] = [
           "treatment. The coupled laws could not be tested because several channels follow daily laboratory values and "
           "dose volumes are uncertain. As a prior, the first-order trend gave synthetic runs that were hard to tell from real ones, but "
           "statistically equivalent to the same generator without it and realistic only because real residuals were "
-          "resampled; neither improved the world model after dosing, because the "
+          "resampled; neither improved next-state or dose prediction, because the "
           "real dose effects are small, overlapping and below the minimum detectable effects of this campaign. The "
           "protocol used here—screen the laws, build the generator only on what survives, and bound the dose effects "
           "with placebo-matched and regression-adjusted event studies—can be reused by other laboratories before they "
@@ -935,26 +940,6 @@ def tabel() -> dict[str, tuple[str, list[str], list[list[str]], str]]:
                ["Metric", "Monod-TimeVAE (mean ± SD, 5 seeds)", "Ablation: no kinetic trend", "Seeds Monod higher",
                 "Exact Wilcoxon p", "Ablation: no residual resampling (seed 0)"], rows,
                "With 5 seeds the smallest attainable two-sided p is 0.0625.")
-    pr = []
-    nz2 = pets[(pets.banding == "nyata vs nol") & (pets.jendela == "semua")].set_index("fitur")
-    mk2 = pets[(pets.banding == "monodk vs nyata") & (pets.jendela == "semua")].set_index("fitur")
-    vr2 = pets[(pets.banding == "var vs nyata") & (pets.jendela == "semua")].set_index("fitur")
-    nmf = {"cod": "COD", "bod": "BOD", "toc": "TOC", "tss": "TSS", "ph": "pH", "do": "DO", "tds": "TDS", "nh3": "NH₃",
-           "water_temp": "Water temp.", "air_temp": "Air temp.", "humidity": "Humidity", "solar_radiation": "In-water light"}
-    star = lambda p: "*" if p < 0.05 else ""  # noqa: E731
-    for f, n_ in nmf.items():
-        a, b = nz2.loc[f], mk2.loc[f]; v = vr2.loc[f]
-        pr.append([n_, f"{a.median_rmse_a:.3g}", f"{a.median_selisih_persen:+.1f}{star(a.p_holm)}",
-                   f"{v.median_selisih_persen:+.1f}{star(v.p_holm)}", f"{b.median_selisih_persen:+.1f}{star(b.p_holm)}"])
-    pr.append(["Count better/worse/ns (all transitions)", "", cnt("nyata vs nol", "semua").replace("/", "/", 2) + " vs no-change",
-               cnt("var vs nyata", "semua"), cnt("monodk vs nyata", "semua")])
-    pr.append(["Count better/worse/ns (0–6 h after dose)", "", cnt("nyata vs nol", "dosis_0_6j") + " vs no-change",
-               cnt("var vs nyata", "dosis_0_6j"), cnt("monodk vs nyata", "dosis_0_6j")])
-    T["T7"] = ("Table 7. PETS world-model evaluation on held-out runs (14 folds × 5 seeds).",
-               ["Sensor", "RMSE, real only (sensor units)", "Real only vs no-change (%)", "Real + VAR vs real (%)",
-                "Real + Monod-TimeVAE vs real (%)"], pr,
-               "Median change in RMSE over folds; * Holm p < 0.05 (positive = worse). The 50/50 mix differed from real "
-               "only in 0 of 12 sensors.")
     rows = []
     kurva = csv(EDA, "efek_dosis_kurva_per_kultur.csv")
     lpi = lp[lp.horizon_jam == 6].set_index(["dosis", "sensor"])
@@ -1036,7 +1021,7 @@ def figures():
         "F3": (os.path.join(FIG, "fig1_generator_benchmark.png"),
                "Fig. 3. Five-seed LOCO comparison of seven generators: (a) discriminator ROC-AUC against temporal ACF "
                "distance (marker area proportional to diversity over 12 channels); (b) outcomes of the augmented "
-               "tabular world models over 36 model–sensor cells (Holm p < 0.05)."),
+               "next-state models over 36 model–sensor cells (Holm p < 0.05)."),
         "F4": (os.path.join(FIG, "fig3_event_study_heatmap.png"),
                "Fig. 4. Placebo-matched standardized dose effects for 12 sensors at four horizons. Bold boxes mark the "
                "six physically expected pairs; * Holm p < 0.05 (algae → TDS at 1 h only). Water temperature and TDS rise "
@@ -1051,8 +1036,8 @@ def figures():
 
 # ------------------------------------------------------------------------------------------------ dokumen
 # JWPE menerima maksimal 10 gambar + tabel: empat dipindah ke Suplemen, sisanya dinomori ulang.
-NOMOR_BARU = {"Table 4": "Table S5", "Table 5": "Table 4", "Table 6": "Table S6", "Table 7": "Table 5",
-              "Table 8": "Table 6", "Table 9": "Table S7", "Fig. 5": "Fig. S1"}
+NOMOR_BARU = {"Table 4": "Table S5", "Table 5": "Table 4", "Table 6": "Table S6",
+              "Table 8": "Table 5", "Table 9": "Table S7", "Fig. 5": "Fig. S1"}
 KE_SUPLEMEN = ["T4", "T6", "T9"]
 
 

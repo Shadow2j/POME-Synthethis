@@ -32,6 +32,7 @@ banding,roc}.csv (+ _log.txt)
     # Monod-TimeVAE (langkah 4, 6 Des): hanya lengan monod, lalu gabung dgn run utama -> banding monod vs nyata/v5k5/v8
     python prediksi_treatment_b.py --gen monod --tanpa-nyata --folds ... --tag monod_bagianN --tanpa-ringkasan
     python prediksi_treatment_b.py --gabung bagian1 bagian2 bagian3 bagian4 monod_bagian1 ... --tag dengan_monod
+    # campuran 50 % VAR + 50 % Monod-TimeVAE (15 Des): --gen campur --seeds 0 --tanpa-nyata --varian lengkap --tag campur_bagianN
     # cadangan v8 + filter Monod (bila Monod-TimeVAE kurang bagus): sama, --gen v8fm --tag v8fm_bagianN
 """
 from __future__ import annotations
@@ -66,7 +67,7 @@ REGR = {"nahco3": "nahco3_dose", "alga": "algae_dose", "molase": "molasses_dose"
 AKSI = list(dict.fromkeys(REGR.values()))
 GEN = ["v5k5", "v8"]
 PEMBANDING = ["var", "copula", "timevae_polos", "timegan", "difusi"]   # 7 Des: generator_pembanding.py, cache loco_gen_gen_<g>
-GEN_SEMUA = GEN + ["monod", "v8fm", "monodk"] + PEMBANDING   # monodk = Monod-TimeVAE + k dipotong (TIMEVAE_TREN_KLIP=1, 7 Des)   # monod = Monod-TimeVAE langkah 4 (TIMEVAE_TREN=orde1, cache loco_gen_gen_monod[_sS])
+GEN_SEMUA = GEN + ["monod", "v8fm", "monodk", "campur"] + PEMBANDING   # monodk = Monod-TimeVAE + k dipotong (TIMEVAE_TREN_KLIP=1, 7 Des)   # monod = Monod-TimeVAE langkah 4 (TIMEVAE_TREN=orde1, cache loco_gen_gen_monod[_sS])
 # v8fm = cache v8 + filter fisika Monod (filter_monod.py; pita dari kultur nyata latih fold itu) -- cadangan 6 Des
 SEEDS = [0, 1, 2, 3, 4]
 # varian fitur: (fitur state dipakai, akhiran kolom dipakai). sebelum_saja = KONTROL perancu: hanya s[t-1] & s[t-4]-s[t-1]
@@ -123,6 +124,14 @@ def muat_nyata() -> dict:
 
 
 def muat_sintetis(gen: str, seed: int, fold: int) -> tuple[np.ndarray, np.ndarray, list]:
+    if gen == "campur":   # 15 Des: 50 % VAR + 50 % Monod-TimeVAE (spt ml_loco_campur.py), total ~ satu generator
+        Xv, Yv, av = muat_sintetis("var", seed, fold)
+        Xm, Ym, am = muat_sintetis("monodk", seed, fold)
+        rng = np.random.default_rng(1000 * seed + fold)
+        n = (len(Xv) + len(Xm)) // 4                  # separuh dari rata2 ukuran -> tiap generator
+        iv = rng.choice(len(Xv), min(n, len(Xv)), replace=False)
+        im = rng.choice(len(Xm), min(n, len(Xm)), replace=False)
+        return np.vstack([Xv[iv], Xm[im]]), np.vstack([Yv[iv], Ym[im]]), sorted(set(av) | set(am))
     folder = f"loco_gen_gen_{'v8' if gen == 'v8fm' else gen}" + ("" if seed == 0 else f"_s{seed}")
     t = pd.read_csv(os.path.join("outputs", folder, f"synth_transitions_fold{fold}.csv"))
     t = t[t.run_id.str.endswith("_v0")]
@@ -280,7 +289,8 @@ def banding(g):
     piv_kunci = ["fold_uji", "varian", "tugas", "target", "model"]
     for a, b in ([("v5k5", "nyata"), ("v8", "nyata"), ("v8", "v5k5"), ("monod", "nyata"), ("monod", "v5k5"),
                  ("monod", "v8"), ("v8fm", "nyata"), ("v8fm", "v8"), ("v8fm", "monod"),
-                 ("monodk", "nyata"), ("monodk", "monod"), ("monodk", "v8")]
+                 ("monodk", "nyata"), ("monodk", "monod"), ("monodk", "v8"),
+                  ("campur", "nyata"), ("campur", "var"), ("campur", "monodk")]
                  + [(p, q) for p in PEMBANDING for q in ("nyata", "monodk")]):
         A = g[g.generator == a].set_index(piv_kunci)
         B = g[g.generator == b].set_index(piv_kunci)
@@ -360,6 +370,9 @@ def main(argv=None):
                     help="lewati lengan nyata (sudah ada di run lain; mis. --gen monod lalu --gabung dgn bagian1..4)")
     ap.add_argument("--seed-saja", type=int, default=None, help="7 Des, dgn --gabung: hanya seed generator ini")
     args = ap.parse_args(argv)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "literatur_2026-11-15"))
+    from tanpa_ecoqos import matikan   # job latar di PC lab dikurung E-core tanpa ini
+    matikan()
     awal = os.path.join("outputs", f"prediksi_treatment_b_{TANGGAL}" + (f"_{args.tag}" if args.tag else ""))
     if args.gabung:
         if os.path.exists(f"{awal}_ringkasan.csv"):

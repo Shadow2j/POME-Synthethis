@@ -88,8 +88,8 @@ Tiap bagian berisi: **isinya apa**, **angka kunci**, **cara mengatakannya**, dan
 | 2–4 | §1 Pendahuluan: masalah dan celah | Paragraf §1.4 (RQ1–RQ3) |
 | 4–7 | §2 Metode: data, provenans, cara menyaring hukum | Tabel 1, Tabel 2 |
 | 7–10 | §3.1–3.3 Kinetika COD dan hukum yang lolos | Gambar 1, Gambar 2, Tabel 3 |
-| 10–13 | §3.4–3.5 Data sintetis dan world model | Gambar 3, Tabel 4, Tabel 5 |
-| 13–16 | §3.6–3.7 Efek dosis | Gambar 4, Tabel 6 |
+| 10–13 | §3.4–3.5 Data sintetis dan prediksi ML | Gambar 3, Tabel 4 |
+| 13–16 | §3.6–3.7 Efek dosis | Gambar 4, Tabel 5 |
 | 16–18 | §3.8–3.9 Implikasi, rancangan percobaan, keterbatasan | Paragraf §3.8 |
 | 18–20 | §4 Kesimpulan | Paragraf kesimpulan |
 
@@ -120,7 +120,7 @@ kultur tampak lemah, tetapi **kapan dan berapa banyak masih berdasarkan pengalam
 **§1.2 Sensor dan rekomendasi dosis.** Sensor murah memungkinkan pemantauan terus-menerus. Penelitian sebelumnya di
 fasilitas yang sama memprediksi intensitas lampu dan aerasi dari data sensor per jam (R² 0,99 dan 0,96). Tetapi untuk
 **merekomendasikan dosis**, regresi saja tidak cukup: kita butuh model yang tahu bagaimana reaktor **merespons** dosis
-pada run yang belum pernah dilihat (world model, misalnya PETS).
+pada run yang belum pernah dilihat, dan model ML hanya bisa mempelajarinya kalau respons itu ada di data.
 
 **Masalahnya: data sedikit.** Hanya 14 run (14–25 hari). Dosis jarang: pada run median, hanya **2,0%** interval 15 menit
 yang berisi dosis (0–19% antar run). Data sintetis pernah membantu soft sensor, tetapi untuk dosis hanya berguna kalau
@@ -139,7 +139,7 @@ data: beberapa model berbeda sering cocok sama baiknya.
 - **RQ1:** Hukum proses mana yang didukung, dibantah, atau tidak bisa diuji oleh log 14 run?
 - **RQ2:** Berapa kinetika penyisihan COD dan mutu efluennya, dan apakah tren kinetik membuat data sintetis lebih realistis
   dibanding enam generator lain?
-- **RQ3:** Apakah log berisi sinyal dosis yang bisa dipelajari data sintetis atau world model? Kalau tidak, percobaan apa
+- **RQ3:** Apakah log berisi sinyal dosis yang bisa dipelajari data sintetis atau model ML? Kalau tidak, percobaan apa
   yang dibutuhkan?
 
 **Pertanyaan yang mungkin muncul:** *"Kenapa tidak langsung membuat sistem rekomendasi dosis?"* → "Karena kami harus tahu
@@ -266,7 +266,7 @@ hanya dengan 13 run latih. Audit otomatis memastikan tidak ada baris run uji yan
 - **(d) Struktur waktu:** autokorelasi dan Ljung–Box, 60 uji.
 - **(e)** Perbandingan Monod-TimeVAE vs ablasi per seed (Wilcoxon, n = 5).
 
-Kegunaan diuji dengan memprediksi perubahan 15 menit berikutnya (36 sel model × sensor) dan dengan world model **PETS**.
+Kegunaan diuji dengan memprediksi perubahan 15 menit berikutnya (36 sel model × sensor: regresi linear, random forest, gradient boosting).
 **Prediksi treatment** membalik tugasnya: dari sensor, tebak dosis apa yang baru diberikan, memakai 5 model ML standar
 dengan metrik RMSE, MSE, MAE, R², MAPE, ROC-AUC, dan PR-AUC. Rinciannya ada di §3.5 di bawah dan Tabel S8–S9.
 **Uji efek tanam (planted effect):** efek dosis buatan yang diketahui ukurannya ditanam ke data nyata, lalu dicek apakah
@@ -350,8 +350,9 @@ kinetik karena tidak ada model yang mengalahkan median.
 - **DCR 10,1×** → tidak menyalin baris data asli.
 
 **Tetapi (penting, jujur):**
-- **Dibanding ablasi tanpa fisika, tidak ada perbedaan bermakna** (Tabel S6): AUC 0,58 vs 0,60 (p = 0,31), jarak ACF lebih
-  rendah untuk ablasi di 5/5 seed (p = 0,062), penyimpangan waktu 10,2 vs 14,6 (p = 0,125). Monod-TimeVAE **setara secara
+- **Dibanding ablasi tanpa fisika, tidak ada perbedaan bermakna** (Tabel S6; angka ditulis Monod-TimeVAE vs ablasi): AUC 0,60 vs 0,58
+  (p = 0,31; ablasi sedikit lebih sulit dibedakan), jarak ACF lebih rendah untuk ablasi di 5/5 seed (p = 0,062),
+  penyimpangan waktu 10,2 vs 14,6 (p = 0,125; Monod-TimeVAE lebih sedikit). Monod-TimeVAE **setara secara
   statistik** dengan ablasinya.
 - **Realisme berasal dari potongan residual nyata:** tanpa resampling, AUC Monod-TimeVAE menjadi **1,00** (sama mudah
   dibedakan seperti TimeVAE biasa). Decoder menghasilkan struktur lambat (tren, level), sedangkan tekstur sub-harian
@@ -365,17 +366,23 @@ kinetik karena tidak ada model yang mengalahkan median.
 tidak ada baris yang disalin. Tetapi karena yang dipakai potongan 1 hari, kami menyatakan secara terbuka bahwa AUC rendah
 adalah sifat residual nyata, bukan kemampuan generator."
 
-**§3.5 Efek pada world model (Tabel 5).**
+**§3.5 Efek pada prediksi keadaan berikutnya dan prediksi dosis.**
 - Model tabular: Monod-TimeVAE memperbaiki **1 dari 36 sel**, tidak memperburuk satu pun. Dilatih dengan data sintetis
   saja, setara data nyata di 34 sel. TimeVAE biasa, TimeGAN, diffusion lebih buruk di 19–29 sel.
-- VAR memperbaiki 16 sel, tetapi termasuk suhu udara dan kelembapan yang tidak mungkin dipengaruhi dosis → itu efek
-  regularisasi, bukan belajar proses, dan hilang di PETS.
-- **PETS:** VAR memperbaiki satu sensor (TDS −0,4%) dan **tidak ada** dalam 6 jam setelah dosis. Monod-TimeVAE tidak
-  memperbaiki apa pun dan sedikit memperburuk suhu udara (+2,5%) dan kelembapan (+1,9%).
-- **Baseline-nya sendiri lemah:** PETS dengan data nyata lebih buruk daripada tebakan "tidak berubah" di 4 dari 12 sensor,
-  dan galatnya dalam 3% dari tebakan itu di semua sensor. Artinya kebanyakan perubahan 15 menit adalah derau.
+- VAR memperbaiki 16 sel, **semuanya random forest atau gradient boosting**; regresi linear tidak membaik di sensor
+  dan seed mana pun. Peningkatan diukur terhadap model yang sama yang dilatih data nyata saja (bukan antar-model, bukan
+  terhadap tebakan "tidak berubah"; keputusan 15 Des, opsi 2). Contoh: gradient boosting NH₃ −24%, random forest
+  radiasi −22%. Perbaikan juga muncul di suhu udara dan kelembapan yang tidak mungkin dipengaruhi dosis → regularisasi
+  (sampel VAR yang halus mencegah model pohon overfit ke level khas tiap run). Bukan belajar proses.
+  Sumber: `ml_loco_antar_seed_gen_var.csv`, `ml_loco_per_fold_gen_var_5seed.csv`.
+- **Campuran 50% VAR + 50% Monod-TimeVAE:** juga memperbaiki 16 sel (7 di 6 jam setelah dosis), 0 memburuk, 0 sel
+  regresi linear, dan hanya beda dari VAR saja di 1 dari 72 sel. Jadi ada peningkatan, tetapi sama dengan VAR: setengah
+  porsi VAR sudah memberi seluruh keuntungannya, Monod-TimeVAE menjaga realisme tanpa menambah akurasi.
+  Sumber: `ml_loco_campur_2026-12-07_ringkasan.csv` (skrip `ml_loco_campur.py`).
+- **Evaluasi PETS/RLHF tidak dimasukkan** (arahan pembimbing 14 Des: cukup ML agar cakupan tidak terlalu luas). Hasil
+  PETS lama tetap ada di `pets_loco_campur_2026-12-08_ringkasan.csv`, tetapi tidak dipakai di paper.
 - **Prediksi treatment dengan 5 model ML (Tabel S8–S9)** — ini yang diminta pembimbing 6 Des. Tugasnya kebalikan dari
-  world model: dari sensor 1 jam sebelum sampai 6 jam sesudah suatu titik 15 menit (tanpa kolom aksi), tebak dosis apa
+  prediksi keadaan berikutnya: dari sensor 1 jam sebelum sampai 6 jam sesudah suatu titik 15 menit (tanpa kolom aksi), tebak dosis apa
   yang baru diberikan.
   - **Model:** regresi Linear, Ridge, Bayesian Ridge, XGBoost, LightGBM; padanan klasifikasinya Logistic, Ridge
     Classifier, Gaussian NB, XGBoost, LightGBM. Parameter bawaan. LOCO 14 fold; data nyata saja vs + Monod-TimeVAE
@@ -397,7 +404,7 @@ adalah sifat residual nyata, bukan kemampuan generator."
 > dosis. Penyebabnya bukan generatornya, tetapi datanya sendiri hampir tidak mengandung efek dosis, seperti ditunjukkan
 > bagian berikutnya."
 
-**§3.6 Efek dosis di data nyata (Gambar 4, Tabel 6) — jawaban RQ3.**
+**§3.6 Efek dosis di data nyata (Gambar 4, Tabel 5) — jawaban RQ3.**
 - **1.382 sesi dosis** (615 NaHCO₃, 532 molase, 235 alga), tetapi sering bersamaan, jadi hanya **793 kejadian berbeda**.
   **75%** sesi molase dimulai bersamaan dengan NaHCO₃. Empat run (K10, K11, K12, K14) memegang **74%** sesi.
 - Hanya 538 sesi punya plasebo yang cocok, dan **79%** di antaranya disusul dosis lain dalam 6 jam.
@@ -459,7 +466,7 @@ hanya untuk COD; tidak ada kontroler dosis yang dilatih.
    mencapai baku mutu 350 mg/L di 13 dari 14 run sekitar hari ke-8. TSS dan pH masih perlu pengolahan.
 2. Hukum yang saling terkait tidak bisa diuji karena beberapa kanal mengikuti nilai lab harian dan volume dosis tidak pasti.
 3. Sebagai prior, tren orde-1 menghasilkan data sintetis yang sulit dibedakan dari data asli, tetapi **setara** dengan
-   generator tanpa tren dan realistis karena residual nyata. Keduanya tidak memperbaiki world model setelah dosis, karena
+   generator tanpa tren dan realistis karena residual nyata. Keduanya tidak memperbaiki prediksi keadaan atau dosis, karena
    efek dosis nyata kecil, bertumpuk, dan di bawah MDE.
 4. **Protokol yang bisa dipakai lab lain:** saring hukumnya dulu → bangun generator hanya dari yang lolos → batasi efek dosis
    dengan event study berplasebo dan regresi.
@@ -477,11 +484,10 @@ hanya untuk COD; tidak ada kontroler dosis yang dilatih.
 | Gambar 1 | COD harian 14 run + strip dosis | K11/K14 (banyak dosis) vs K2 (hampir tanpa dosis): pola sama |
 | Gambar 2 | (a) k per run dengan CI; (b) penyisihan vs hari mencapai baku mutu | Garis putus = median 0,29; kebanyakan run memenuhi sekitar hari ke-8 |
 | Tabel 3 | k, waktu paruh, R², penyisihan, margin baku mutu per run | K5 satu-satunya yang tidak pernah memenuhi |
-| Gambar 3 | (a) AUC vs jarak ACF tujuh generator; (b) hasil world model | Monod-TimeVAE dan ablasi paling dekat ke AUC 0,5 dan jauh dari lima generator standar |
+| Gambar 3 | (a) AUC vs jarak ACF tujuh generator; (b) hasil model ML prediksi keadaan berikutnya | Monod-TimeVAE dan ablasi paling dekat ke AUC 0,5 dan jauh dari lima generator standar |
 | Tabel 4 | Perbandingan tujuh generator, rata-rata 5 seed | Kolom AUC dan penyimpangan waktu |
-| Tabel 5 | PETS: perubahan RMSE per sensor | Hampir semua ±0%; tanda * hanya di suhu udara/kelembapan |
 | Gambar 4 | Efek dosis terstandar 12 sensor × 4 horizon | Kotak tebal = pasangan yang diharapkan fisika; tidak ada * |
-| Tabel 6 | Efek pada enam pasangan yang diharapkan, 6 jam | Molase → COD: +7,9 mg/L, CI sampai 17,8, MDE 14 |
+| Tabel 5 | Efek pada enam pasangan yang diharapkan, 6 jam | Molase → COD: +7,9 mg/L, CI sampai 17,8, MDE 14 |
 
 Tabel S1–S9 dan Gambar S1 ada di `06_paper/JWPE_Supplementary_2026-12-13.docx`.
 
@@ -537,7 +543,8 @@ dosis dalam hitungan jam pada COD/DO.
 
 ### 4.1 Untuk apa?
 Data nyata hanya 14 run, terlalu sedikit untuk melatih AI. Tujuan awal proyek adalah memperbanyak data untuk *world model*
-(PETS) dalam sistem rekomendasi dosis berbasis RLHF. Karena itu kami membuat data tiruan dan mengujinya.
+(PETS) dalam sistem rekomendasi dosis berbasis RLHF. Atas arahan pembimbing (14 Des), paper hanya mengevaluasi
+dengan model ML standar; evaluasi PETS/RLHF tidak dimasukkan.
 
 ### 4.2 Generator yang dibandingkan
 | Folder | Nama di paper | Cara kerja singkat |
@@ -568,7 +575,6 @@ Data nyata hanya 14 run, terlalu sedikit untuk melatih AI. Tujuan awal proyek ad
   - **DCR:** jarak ke data latih terdekat; > 1 berarti tidak menyalin data latih.
   - **Jarak ACF dan deviasi temporal:** seberapa mirip pola waktunya.
   - **TSTR / augmentasi:** apakah model yang dilatih dengan data sintetis tetap bagus di data nyata.
-  - **PETS:** apakah world model lebih akurat bila ditambah data sintetis.
 
 ---
 
@@ -586,7 +592,7 @@ Bagian ini menjawab pertanyaan "kenapa begitu?". Urutannya mengikuti cerita pape
 | 6 | Fisika hanya mengatur **tren COD**; pola lain dipelajari TimeVAE | Hanya hukum COD yang lolos skrining. Memaksakan hukum lain yang tidak didukung data justru membuat data tiruan salah |
 | 7 | Potongan residual nyata 1 hari ditambahkan ke data sintetis | Agar tekstur sub-harian realistis. Uji ablasi menunjukkan **realisme memang berasal dari sini** (tanpa itu AUC 1,00), dan ini ditulis terang di paper |
 | 8 | Dibandingkan dengan **6 generator lain** + 2 ablasi | Arahan pembimbing 6 Des (5 generator pembanding) dan saran reviewer (ablasi) |
-| 9 | Uji kegunaan utama = **world model PETS** | Tujuan proyek adalah RLHF rekomendasi dosis; yang penting apakah data sintetis membuat prediksi setelah dosis lebih baik |
+| 9 | Uji kegunaan = **model ML standar** (prediksi keadaan berikutnya + prediksi treatment) | Arahan pembimbing 14 Des: cukup ML agar cakupan tidak terlalu luas; PETS/RLHF tidak dimasukkan |
 | 10 | **Event study** dengan pembanding plasebo | Untuk menjawab "kenapa data sintetis tidak membantu?". Kami memeriksa apakah efek dosis memang ada di data nyata |
 | 11 | Hasil "tidak signifikan" diubah menjadi **batas atas** + **MDE** | Saran reviewer. "Tidak signifikan" saja lemah; batas atas (< 18 mg/L) dan efek minimum yang bisa dideteksi (MDE) lebih informatif |
 | 12 | **Uji efek tanam** (*planted effect*) | Membuktikan metode kami bisa mendeteksi efek kalau efeknya ada: efek buatan ditanam ke data, lalu dicari. Data sintetis tanpa efek justru mengencerkan efek (30 → 20 terdeteksi) |
@@ -609,7 +615,7 @@ Bagian ini menjawab pertanyaan "kenapa begitu?". Urutannya mengikuti cerita pape
 | AUC Monod-TimeVAE | 0,60 (generator standar 0,88–1,00) | `ringkasan_8_generator_5seed_2026-12-09.csv` |
 | Monod-TimeVAE vs ablasi | AUC 0,600 vs 0,578; p = 0,31 → setara | `revisi_jwpe_2026-12-13/ablation_berpasangan.csv` |
 | Tanpa resampling residual | AUC 1,00; ACF 0,36; deviasi 37/60 | `revisi_jwpe_2026-12-13/ablation_tanpa_derau.csv` |
-| PETS | 0/12 sensor membaik pada 6 jam setelah dosis | `pets_loco_campur_2026-12-08_ringkasan.csv` |
+| VAR pada model ML | 16 sel membaik, semuanya model pohon; regresi linear 0 | `ml_loco_antar_seed_gen_var.csv` |
 | Sesi dosis | 1.382 sesi → 793 kejadian → 538 berpasangan plasebo; 79% disusul dosis lain dalam 6 jam | `eda_pola_dosis_2026-12-09/` |
 | Event study | 1 dari 144 uji bermakna (alga → TDS 1 jam) | `eda_pola_dosis_2026-12-09/efek_dosis_ringkasan.csv` |
 | Local projection molase → COD 6 jam | +7,9 mg/L (CI −1,9 s/d 17,8); MDE 14 mg/L | `revisi_jwpe_2026-12-13/es_lp.csv` |
@@ -673,9 +679,9 @@ Tabel lengkap per komentar ada di `06_paper/Respon_Review_JWPE_2026-12-13.md`. R
 
 ### 7b. Penyesuaian dengan Guide for Authors JWPE (14 Des 2026)
 
-- **Maksimal 10 gambar + tabel.** Naskah utama kini 6 tabel + 4 gambar. Mutu efluen pindah ke Tabel S5, ablation ke
+- **Maksimal 10 gambar + tabel.** Naskah utama kini 5 tabel + 4 gambar. Mutu efluen pindah ke Tabel S5, ablation ke
   Tabel S6, uji efek tanam ke Tabel S7, dan efek per run ke Gambar S1. Tabel lain dinomori ulang: perbandingan generator
-  = Tabel 4, PETS = Tabel 5, efek dosis = Tabel 6.
+  = Tabel 4, efek dosis = Tabel 5. Tabel PETS dihapus (arahan pembimbing 14 Des: evaluasi ML saja).
 - **Highlights dan gambar** disiapkan sebagai berkas terpisah (lihat bagian 1).
 - **Daftar pustaka:** 9 rujukan "et al." dilengkapi semua nama penulisnya dari metadata DOI.
 - **Pendanaan** diisi kalimat baku "tidak menerima hibah khusus". Ganti kalau ada hibah.
@@ -701,7 +707,7 @@ sempit, tampilkan kalau ditanya soal efek dosis.
 | 7 | Baku mutu | "COD memenuhi di 13 dari 14 run sekitar hari ke-8. TSS tinggi karena alganya sendiri, pH tinggi karena fotosintesis dan soda kue, jadi perlu panen biomassa dan koreksi pH" |
 | 8 | 7 generator | "Monod-TimeVAE paling sulit dibedakan dari data nyata, AUC 0,60, sedangkan yang lain 0,88–1,00" |
 | 9 | Dari mana realisme? | **Slide kunci.** "Tetapi tanpa tren fisika hasilnya sama (p = 0,31). Dan tanpa potongan residual nyata, AUC menjadi 1,00. Jadi realisme berasal dari data nyata yang dipinjam. Ini kami tulis jujur" |
-| 10 | PETS | "Data sintetis tidak membantu world model. Bahkan model data nyata hampir sama dengan tebakan 'tidak berubah', jadi perubahan per 15 menit sebagian besar derau" |
+| 10 | Prediksi ML | "Monod-TimeVAE tidak mengubah model ML (1 dari 36 sel). VAR, juga campuran VAR + Monod-TimeVAE, meningkatkan 16 sel dibanding model yang sama dengan data nyata saja (mis. NH₃ −24%), semuanya model pohon; termasuk suhu udara/kelembapan, jadi kami baca sebagai regularisasi. Prediksi dosis dari sensor sekitar tebakan acak" |
 | 11 | Efek dosis | "79% dosis disusul dosis lain dalam 6 jam. Dengan local projection kami bisa bilang efek molase ke COD < 18 mg/L: menolak angka log pompa (+343) tapi cocok dengan lembar lab (+7). K3 membuktikan sensor bisa menangkap dosis besar" |
 | 12 | EDA rinci: peta dosis | "Ada 1.382 sesi dosis. Lebih dari separuh waktu dosis berisi dua atau tiga jenis sekaligus, dan hanya 13% sesi yang tidak diganggu dosis lain dalam 6 jam, hampir semua di run awal" |
 | 13 | Inventaris dan kecocokan volume | "Volume per sesi kecil, median di bawah 1 mL untuk NaHCO₃ dan molase. Di hari-hari lab, log pompa mencatat molase 1.464 mL padahal lembar lab 378 mL; hanya K4 yang cocok" |
@@ -715,7 +721,7 @@ sempit, tampilkan kalau ditanya soal efek dosis.
 
 ## 9. Pertanyaan yang mungkin muncul dan jawabannya
 
-**T: Kalau generatornya tidak lebih baik dari ablasi dan tidak membantu PETS, apa gunanya Monod-TimeVAE?**
+**T: Kalau generatornya tidak lebih baik dari ablasi dan tidak membantu prediksi ML, apa gunanya Monod-TimeVAE?**
 J: Kontribusi paper bukan "generator terbaik", tetapi menunjukkan **batas** pendekatan physics-guided pada data sensor
 murah. Monod-TimeVAE tetap menghasilkan data yang paling realistis dan beragam, tidak menyalin data latih (DCR 10×), dan
 tidak mengarang efek dosis palsu. Hasil negatif ini berguna bagi peneliti lain karena menghemat percobaan yang sia-sia.
