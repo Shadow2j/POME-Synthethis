@@ -1,10 +1,10 @@
-# Ensemble VAR + Monod-TimeVAE: data sintetis kultivasi mikroalga di POME
+# Ensemble Copula + TimeVAE Orde-1: data sintetis kultivasi mikroalga di POME
 
-Kode untuk naskah JWPE (revisi 13 Des 2026). Sistem augmentasi data yang dipakai adalah **ensemble VAR + Monod-TimeVAE**:
+Kode untuk naskah JWPE. Sistem augmentasi data yang dipakai adalah **Ensemble Copula + TimeVAE Orde-1**:
 kedua generator dijalankan terpisah, lalu sampel sintetisnya digabung 50/50 sebelum diberikan ke model ML.
 
-- VAR: VAR(2) ber-ridge dengan aksi sebagai eksogen.
-- Monod-TimeVAE: tren COD orde-1 (Monod) + residual TimeVAE + blok residual nyata 1 hari.
+- Copula: Gaussian copula pada transisi/distribusi multivariat sensor dan aksi.
+- TimeVAE Orde-1: tren COD peluruhan orde-1 (batas orde-1 kinetika Monod, dengan fraksi inert) + residual TimeVAE + blok residual nyata 1 hari.
 
 Isinya:
 
@@ -14,12 +14,11 @@ Isinya:
   - resolusi 15 menit, 12 sensor + 5 aksi;
 - evaluasi generator tersebut:
   - penyaringan hukum proses dengan model hibrida ODE/UDE (RQ1);
-  - tren kinetika COD: Monod penuh, Monod K_s tetap, dan orde-1;
-  - ensemble VAR + Monod-TimeVAE dan masing-masing komponennya, dibandingkan dengan generator lain (copula, TimeVAE polos,
-    TimeGAN, difusi) dan dengan ablasi Monod-TimeVAE;
-  - realisme: AUC pembeda, DCR, keragaman antar run, ACF;
-  - kegunaan, dengan model ML saja: prediksi keadaan 15 menit berikutnya (nyata+sintetis dan TSTR) dan
-    prediksi treatment dari sensor dengan 5 model ML;
+  - seleksi tren kinetika COD: Monod penuh, Monod K_s tetap, dan peluruhan orde-1;
+  - Ensemble Copula + TimeVAE Orde-1 dan masing-masing komponennya, dibandingkan dengan generator lain (VAR, Ensemble VAR + TimeVAE Orde-1, TimeVAE polos,
+    TimeGAN, difusi) dan dengan ablasi TimeVAE tanpa tren;
+  - realisme (5 seed): AUC pembeda, DCR, jarak ACF, beda temporal bermakna, dan keragaman 12 sensor;
+  - kegunaan, dengan model ML saja: prediksi treatment dari sensor dengan 5 model ML (LOCO 14 run, klasifikasi & regresi);
   - uji tanam efek dosis;
   - event study efek dosis dan baku mutu COD 350 mg/L.
 
@@ -33,11 +32,11 @@ Susunan folder sama dengan folder kerja asal, sehingga path relatif di kode berl
 
 ```
 augmentasi_rlhf/        generator, evaluasi, dan analisis (15 menit) -- pusat pekerjaan paper
-  timevae_similar.py      Monod-TimeVAE (TimeVAE + tren Monod/orde-1 + resampling residual nyata)
+  timevae_similar.py      TimeVAE Orde-1 (TimeVAE + tren COD orde-1 + resampling residual nyata)
   monod_tren.py, monod_tren_v2.py   pemilihan bentuk tren COD/TSS (Monod, Ks=20, orde-1, median)
   generator_pembanding.py 5 generator pembanding di LOCO (memanggil generative_baseline/src/baselines)
-  ml_loco.py, ml_loco_campur.py, kualitas_*.py, uji_temporal_pembanding.py   kegunaan & realisme
-  prediksi_treatment_b.py prediksi treatment (5 model ML, ROC-AUC/PR-AUC/RMSE/MSE/MAE/R2/MAPE); --gen campur = ensemble VAR + Monod-TimeVAE (50/50)
+  realisme_ensemble.py, kualitas_*.py, uji_temporal_pembanding.py   evaluasi realisme 5 seed (ensemble & pembanding)
+  prediksi_treatment_b.py prediksi treatment (5 model ML, ROC-AUC/PR-AUC/RMSE/MSE/MAE/R2/MAPE); --gen campur_copula = Ensemble Copula + TimeVAE Orde-1 (50/50)
   pets_loco*.py           eksperimen PETS lama; tidak dipakai di paper (evaluasi ML saja sejak 14 Des 2026)
   uji_tanam_realistis.py  uji tanam efek dosis
   revisi_jwpe_*.py        analisis revisi JWPE (kinetika per run, event study, ablasi, keragaman 10 kanal)
@@ -97,8 +96,8 @@ python generator_pembanding.py --gen var --seed 0        # pembanding: var, copu
 python rakit_replikat_loco.py --gen <g> --seeds 0 1 2 3 4
 python ringkasan_8_generator_5seed.py                    # ringkasan realisme & kegunaan 5 seed
 python prediksi_treatment_b.py                           # prediksi treatment (Tabel S8-S9)
-python prediksi_treatment_b.py --gen campur --seeds 0 --tanpa-nyata --varian lengkap --tanpa-ringkasan   # ensemble VAR + Monod-TimeVAE
-python ml_loco_campur.py --folds <fold...> --tag <tag>  # ensemble pada prediksi keadaan berikutnya, lalu --ringkas
+python prediksi_treatment_b.py --gen campur_copula --seeds 0 --tanpa-nyata --varian lengkap --tanpa-ringkasan   # Ensemble Copula + TimeVAE Orde-1
+python realisme_ensemble.py                              # uji realisme 5 seed Ensemble Copula + TimeVAE Orde-1
 python revisi_jwpe_2026-12-13.py                         # kinetika per run, event study, baku mutu, label pemulihan
 python revisi_jwpe_ablation_2026-12-13.py
 python revisi_jwpe_eval_tanpa_derau_2026-12-13.py
@@ -120,47 +119,36 @@ Tabel di bawah dibuat otomatis oleh `docs/paper/buat_hasil_evaluasi_ml.py` dari 
 Evaluasi memakai model ML saja; PETS/RLHF tidak dievaluasi di paper.
 
 <!-- HASIL:mulai -->
-Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon LOCO 14 run, Holm p < 0,05). Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik. Ensemble VAR + Monod-TimeVAE = kedua generator dijalankan terpisah, sampelnya digabung 50/50.
+Peningkatan = model ML yang sama, nyata + sintetis vs data nyata saja (Wilcoxon LOCO 14 run, Holm p < 0,05). Sel = baik / buruk / sama. RMSE/MAE lebih kecil dan R²/AUC lebih besar = lebih baik. Ensemble Copula + TimeVAE Orde-1 = kedua generator dijalankan terpisah, sampelnya digabung 50/50.
 
 **Realisme generator** (5 seed; AUC pembeda 0,5 = tak terbedakan dari data nyata)
 
 | Generator | AUC pembeda | Rasio DCR | Jarak ACF | Beda temporal bermakna | Keragaman 12 sensor |
 |---|---|---|---|---|---|
-| Monod-TimeVAE | 0.60 | 10.1 | 0.18 | 10.2 | 90% |
+| Ensemble Copula + TimeVAE Orde-1 (50/50) | 0.62 | 14.0 | 0.19 | 15.8 | 77% |
+| TimeVAE Orde-1 | 0.60 | 10.1 | 0.18 | 10.2 | 90% |
+| Copula | 0.88 | 17.7 | 0.22 | 31.8 | 62% |
 | VAR | 0.94 | 18.4 | 0.20 | 27.4 | 81% |
 | Ablasi (TimeVAE bersyarat, tanpa tren) | 0.58 | 8.5 | 0.16 | 14.6 | 90% |
-| Copula | 0.88 | 17.7 | 0.22 | 31.8 | 62% |
 | TimeVAE polos | 1.00 | 8.2 | 0.33 | 31.6 | 68% |
 | TimeGAN | 0.99 | 13.1 | 0.38 | 39.4 | 61% |
 | Difusi | 1.00 | 12.8 | 0.28 | 28.8 | 18% |
-
-**Prediksi keadaan 15 menit berikutnya** (3 model ML × 12 sensor = 36 sel, 5 seed)
-
-| Generator | Nyata + sintetis (semua transisi) | Nyata + sintetis (6 jam setelah dosis) | Sintetis saja (TSTR) |
-|---|---|---|---|
-| Ensemble VAR + Monod-TimeVAE (50/50) | 16 / 0 / 20 | 7 / 0 / 29 | – |
-| Monod-TimeVAE | 1 / 0 / 35 | – | 0 / 2 / 34 |
-| VAR | 16 / 0 / 20 | – | 15 / 2 / 19 |
-| Ablasi (TimeVAE bersyarat, tanpa tren) | 1 / 0 / 35 | – | 1 / 2 / 33 |
-| Copula | 7 / 1 / 28 | – | 3 / 3 / 30 |
-| TimeVAE polos | 2 / 10 / 24 | – | 1 / 19 / 16 |
-| TimeGAN | 0 / 14 / 22 | – | 0 / 28 / 8 |
-| Difusi | 0 / 13 / 23 | – | 0 / 29 / 7 |
 
 **Prediksi treatment dari sensor** (5 model ML; 60 perbandingan klasifikasi, 125 regresi; seed 0)
 
 | Generator | Klasifikasi (baik / buruk / sama) | Regresi (baik / buruk / sama) |
 |---|---|---|
-| Ensemble VAR + Monod-TimeVAE (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
-| Monod-TimeVAE | 0 / 1 / 59 | 10 / 0 / 115 |
+| Ensemble Copula + TimeVAE Orde-1 (50/50) | 1 / 0 / 59 | 66 / 0 / 59 |
+| TimeVAE Orde-1 | 0 / 1 / 59 | 10 / 0 / 115 |
+| Copula | 2 / 0 / 58 | 69 / 0 / 56 |
+| Ensemble VAR + TimeVAE Orde-1 (50/50) | 1 / 0 / 59 | 38 / 0 / 87 |
 | VAR | 0 / 0 / 60 | 38 / 0 / 87 |
 | Ablasi (TimeVAE bersyarat, tanpa tren) | 0 / 1 / 59 | 7 / 0 / 118 |
-| Copula | 2 / 0 / 58 | 69 / 0 / 56 |
 | TimeVAE polos | 0 / 0 / 60 | 0 / 1 / 124 |
 | TimeGAN | 0 / 0 / 60 | 0 / 0 / 125 |
 | Difusi | 0 / 0 / 60 | 39 / 0 / 86 |
 
-R² prediksi volume dosis tetap negatif untuk semua generator. Rincian per model dan target: [`docs/paper/HASIL_EVALUASI_ML.md`](docs/paper/HASIL_EVALUASI_ML.md).
+R² prediksi volume dosis tetap negatif untuk semua generator (peningkatan regresi mencerminkan efek peredaman/regularisasi). Copula saja unggul tipis di jumlah sel regresi (69 vs 66) dari data yang kurang realistis (AUC 0,88; keragaman 62%), sedangkan Ensemble Copula + TimeVAE Orde-1 mempertahankan hampir seluruh peningkatan regresi sekaligus memulihkan realisme mendekati TimeVAE Orde-1 (AUC 0,62; keragaman 77%). Rincian per model dan target: [`docs/paper/HASIL_EVALUASI_ML.md`](docs/paper/HASIL_EVALUASI_ML.md).
 <!-- HASIL:selesai -->
 
 ## 6. Memperbarui repo ini

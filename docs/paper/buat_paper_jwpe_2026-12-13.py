@@ -128,12 +128,24 @@ A["N_SIG"], A["N_TEST"] = str(len(sig)), str(len(uji))
 s1 = sig.iloc[0]
 A["SIG1"] = (f"algae → TDS at {int(s1.horizon_jam)} h (+{s1.median_efek:.1f} mg/L, standardized effect "
              f"{s1.efek_baku:.2f}, Holm-adjusted p = {s1.p_holm:.3f})")
-TP = csv(O, "prediksi_treatment_b_2026-12-06_dengan_monodk_ringkasan.csv")
-TP = TP[(TP.varian == "lengkap") & TP.generator.isin(["nyata", "monodk"])]
+# realisme 5 seed ensemble Copula + First-Order TimeVAE (19 Des 2026)
+rc_ens = csv(O, "realisme_campur_copula_5seed_2026-12-19.csv").set_index("generator").loc["campur_copula"]
+A["ENS_AUC"] = f"{rc_ens.auc_pembeda:.2f}"
+A["ENS_AUC_LO"], A["ENS_AUC_HI"] = f"{rc_ens.auc_pembeda_min:.2f}", f"{rc_ens.auc_pembeda_maks:.2f}"
+A["ENS_DCR"] = f"{rc_ens.dcr_rasio:.1f}"
+A["ENS_ACF"] = f"{rc_ens.jarak_acf:.2f}"
+A["ENS_D60"] = f"{rc_ens.temporal_beda_bermakna:.1f}"
+A["ENS_DIV12"] = f"{100 * rc_ens.keragaman_12_sensor:.0f}"
+
+# prediksi treatment (5 model ML, LOCO 14 fold, seed 0) — semua generator + ensemble
+TP_ALL = csv(O, "prediksi_treatment_b_2026-12-06_dengan_campur_copula_ringkasan.csv")
+TP_ALL = TP_ALL[TP_ALL.varian == "lengkap"]
+TP = TP_ALL[TP_ALL.generator.isin(["nyata", "campur_copula", "monodk", "copula"])]
 _d = TP[(TP.target == "sesi") & (TP.tugas == "klasifikasi")].groupby("generator").median_auc
 A["DET_REAL"] = f"{_d.min()['nyata']:.2f}–{_d.max()['nyata']:.2f}"
+A["DET_ENS"] = f"{_d.min()['campur_copula']:.2f}–{_d.max()['campur_copula']:.2f}"
 A["DET_MTV"] = f"{_d.min()['monodk']:.2f}–{_d.max()['monodk']:.2f}"
-_c = TP[(TP.tugas == "klasifikasi") & (TP.model != "tebakan_patokan")]
+_c = TP[(TP.tugas == "klasifikasi") & (TP.model != "tebakan_patokan") & TP.generator.isin(["nyata", "campur_copula"])]
 _cd = _c[_c.target.isin(["nahco3", "alga", "molase", "sesi"])]
 _cs = _c[_c.target.isin(["aerasi_mati", "lampu_mati"])]
 A["TP_AUC_LO"], A["TP_AUC_HI"] = f"{_cd.median_auc.min():.2f}", f"{_cd.median_auc.max():.2f}"
@@ -141,14 +153,39 @@ A["TP_SW_LO"], A["TP_SW_HI"] = f"{_cs.median_auc.min():.2f}", f"{_cs.median_auc.
 _r = TP[(TP.tugas == "regresi") & (TP.generator == "nyata")].set_index(["target", "model"]).median_rmse
 _ml = _r.drop("tebakan_patokan", level="model").groupby(level="target").min()
 A["TP_BASE_WIN"] = str(int((_r.xs("tebakan_patokan", level="model") <= _ml).sum()))
-TB = csv(O, "prediksi_treatment_b_2026-12-06_dengan_monodk_banding.csv")
-TB = TB[(TB.banding == "monodk vs nyata") & (TB.varian == "lengkap")]
-A["TP_NCMP"], A["TP_NSIG"] = str(len(TB)), str(int((TB.p_holm < 0.05).sum()))
-_s = TB[TB.p_holm < 0.05]
-assert (TP[(TP.tugas == "regresi") & (TP.model != "tebakan_patokan")].median_r2 < 0).all(), "teks 'R² below zero' tidak berlaku"
-A["TP_NSIG_UP"] = str(int((_s.n_lebih_baik > _s.n_fold / 2).sum()))
-A["TP_NSIG_DN"] = str(int((_s.n_lebih_baik < _s.n_fold / 2).sum()))
-A["TP_SIG_MOD"] = " and ".join(sorted({"linear": "linear", "ridge": "ridge"}.get(m, m) for m in _s.model.unique()))
+
+TB_ALL = csv(O, "prediksi_treatment_b_2026-12-06_dengan_campur_copula_banding.csv")
+TB_ALL = TB_ALL[(TB_ALL.varian == "lengkap") & (TB_ALL.model != "tebakan_patokan")]
+_LKB = {"rmse", "mse", "mae", "mape"}
+def _tp_counts(banding_name):
+    t = TB_ALL[TB_ALL.banding == banding_name]
+    def _cnt(sub, lkb):
+        sig = sub.p_holm < 0.05
+        naik = sub.median_selisih > 0
+        b = int((sig & (~naik if lkb else naik)).sum())
+        w = int((sig & (naik if lkb else ~naik)).sum())
+        return b, w, int((~sig).sum())
+    kb = _cnt(t[t.tugas == "klasifikasi"], False)
+    rb = [0, 0, 0]
+    for met, tr in t[t.tugas == "regresi"].groupby("metrik"):
+        x = _cnt(tr, met in _LKB)
+        rb = [a + y for a, y in zip(rb, x)]
+    return kb, tuple(rb)
+
+_ens_k, _ens_r = _tp_counts("campur_copula vs nyata")
+_cop_k, _cop_r = _tp_counts("copula vs nyata")
+_mtv_k, _mtv_r = _tp_counts("monodk vs nyata")
+_var_k, _var_r = _tp_counts("var vs nyata")
+_ev_k, _ev_r = _tp_counts("campur_copula vs campur")
+_em_k, _em_r = _tp_counts("campur_copula vs monodk")
+A["ENS_K_UP"], A["ENS_K_DN"], A["ENS_K_EQ"] = map(str, _ens_k)
+A["ENS_R_UP"], A["ENS_R_DN"], A["ENS_R_EQ"] = map(str, _ens_r)
+A["COP_K_UP"], A["COP_R_UP"] = str(_cop_k[0]), str(_cop_r[0])
+A["MTV_K_UP"], A["MTV_K_DN"], A["MTV_R_UP"] = str(_mtv_k[0]), str(_mtv_k[1]), str(_mtv_r[0])
+A["VAR_R_UP"] = str(_var_r[0])
+A["ENS_VS_MTV_R"] = str(_em_r[0])
+A["ENS_VS_VAR_R"] = str(_ev_r[0])
+assert (TP[(TP.tugas == "regresi") & (TP.model != "tebakan_patokan") & TP.target.isin(["nahco3", "alga", "molase"])].median_r2 < 0).all(), "teks 'R² below zero' tidak berlaku"
 data_t = csv(O, "prediksi_treatment_b_2026-12-06_bagian1_data.csv")
 pct = 100 * data_t.n_sesi / data_t.n_sampel
 A["DOSE_MED"], A["DOSE_MAX"] = f"{pct.median():.1f}", f"{pct.max():.0f}"
@@ -250,33 +287,34 @@ BM += [["BOD₅", "≤ 100 mg/L", "not assessed", "—", "—", "Fixed fraction 
 A["COD_NEVER"] = ", ".join(f"K{k}" for k, g in per.items() if not (g.cod <= 350).any())
 
 # ------------------------------------------------------------------------------------------------ teks
-JUDUL = ("Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Monod-TimeVAE, and the Limits of "
-         "Dose-Response Learning in POME Microalgae Cultivation")  # judul usulan pembimbing (Irfan, 13 Des)
+JUDUL = ("Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Copula + First-Order TimeVAE Ensemble, "
+         "and the Limits of Dose-Response Learning in POME Microalgae Cultivation")
 
 HIGHLIGHTS = [
     "Ten process laws were screened against 14 microalgae–POME photobioreactor runs",
     "Only first-order COD removal was identifiable: median k {K_MED} d⁻¹, {EFF_MED}% removal",
     "COD met the 350 mg/L discharge limit in {BM_COD_N} of 14 runs by a median day {BM_COD_DAY}",
-    "Physics-guided synthetic runs borrowed realism from real residuals; no dosing gain",
+    "Copula + First-Order TimeVAE ensemble kept realism (AUC {ENS_AUC}) & damped dose error",
     "Overlapping doses left the 6-h molasses COD response bounded below {LP_MOLCOD_HI} mg/L",
 ]
 
 ABSTRAK = (
     "Microalgal treatment of palm oil mill effluent (POME) is increasingly monitored with low-cost sensors, but it is "
-    "unclear which process laws such logs support and whether they can inform dosing. We analysed "
+    "unclear which process laws such logs support and whether synthetic data can inform dosing. We analysed "
     "14 laboratory photobioreactor runs of Chlorella vulgaris on diluted POME (22,205 15-min records, "
     "three dose types). Ten candidate laws were screened with a common criterion. Only the decline of chemical "
     "oxygen demand (COD) passed, and only in a first-order form: the per-run rate constant was {K_MED} d⁻¹ (median; "
     "IQR {K_Q1}–{K_Q3}), COD removal was {EFF_MED}%, and COD fell below the Indonesian limit of "
-    "350 mg/L in {BM_COD_N} of 14 runs, at a median of day {BM_COD_DAY}. Laws that couple several quantities (dosing "
-    "mass balance, oxygen stoichiometry, aeration and nitrogen balances) were not testable: the sub-daily COD, "
-    "dissolved oxygen and dissolved solids series largely follow interpolated daily laboratory values and the pump logs "
-    "disagree with laboratory sheets. As a prior in a conditional time-series variational autoencoder, the "
-    "first-order trend gave synthetic runs that a classifier separated from real ones with an AUC of {AUC_M} (0.88–1.00 "
-    "for five standard generators), no better than the model without the prior; this realism came from resampled real "
-    "residuals (AUC {NN_AUC} without them), and the synthetic data did not improve state or dose prediction. A placebo-matched event study and local projections bounded the 6-h COD response to "
-    "molasses below {LP_MOLCOD_HI} mg/L; {PCT_LAIN}% of doses were followed by another within 6 h. Dosing-response "
-    "learning requires designed experiments with isolated doses, verified volumes and validated sensors."
+    "350 mg/L in {BM_COD_N} of 14 runs, at a median of day {BM_COD_DAY}. Coupled laws (dosing mass balance, "
+    "oxygen stoichiometry, aeration and nitrogen balances) were not testable because sub-daily COD, dissolved oxygen "
+    "and dissolved solids largely follow interpolated daily laboratory values and pump logs disagree with laboratory "
+    "sheets. As a prior in a conditional TimeVAE (First-Order TimeVAE), the trend yielded realistic runs (classifier "
+    "AUC {AUC_M} vs 0.88–1.00 for five standard generators), largely via resampled real residuals (AUC {NN_AUC} "
+    "without them). A 50/50 Copula + First-Order TimeVAE ensemble preserved near-real realism (AUC {ENS_AUC}, "
+    "diversity {ENS_DIV12}%) while improving {ENS_R_UP} of 125 treatment-regression comparisons (0 worse) over "
+    "real-only training; however, dose-volume R² stayed negative, reflecting regularization rather than learned "
+    "dose responses. Event study and local projections bounded the 6-h molasses COD response below {LP_MOLCOD_HI} mg/L "
+    "({PCT_LAIN}% overlapping doses), showing that dose-response learning requires designed isolated-dose experiments."
 )
 KATA_KUNCI = ["Palm oil mill effluent", "Microalgae", "COD removal kinetics", "Process monitoring",
               "Physics-informed machine learning", "Data augmentation", "Dosing"]
@@ -335,8 +373,8 @@ BAGIAN: list[tuple[str, str]] = [
           "only, not supported, or not testable, against a common criterion, and separates failures of a law from "
           "limits of the measurements."),
     ("B", "(2) Per-run first-order COD kinetics with uncertainty, removal efficiency and discharge compliance for "
-          "Chlorella vulgaris on POME, and a leak-checked comparison of a physics-guided generator (Monod-TimeVAE) with "
-          "six alternatives, including ablations of the kinetic prior and of residual resampling."),
+          "Chlorella vulgaris on POME, and a leak-checked comparison of First-Order TimeVAE and a 50/50 Copula + "
+          "First-Order TimeVAE ensemble with six alternatives, including ablations of the kinetic prior and of residual resampling."),
     ("B", "(3) Quantitative bounds on the real dose effects (event study with isolated doses, local projections, "
           "minimum detectable effects and a planted-effect test) and a dosing-experiment design that would make the "
           "effects identifiable."),
@@ -427,8 +465,10 @@ BAGIAN: list[tuple[str, str]] = [
           "regime by a paired Wilcoxon signed-rank test over runs [wilcoxon]. For engineering use, Eq. (6) was also "
           "fitted to each run on its own (COD₀, k, f free; t = day + 0.5); 95% confidence intervals come from 1000 "
           "residual-bootstrap refits."),
-    ("H2", "2.6. Monod-TimeVAE and comparison generators"),
-    ("P", "Monod-TimeVAE represents each run as a trend plus a residual. COD follows Eq. (6), with k and f drawn from "
+    ("H2", "2.6. First-Order TimeVAE, Copula + First-Order TimeVAE ensemble, and comparison generators"),
+    ("P", "First-Order TimeVAE represents each run as a trend plus a residual. COD follows Eq. (6)—the first-order "
+          "limit of Monod kinetics when substrate concentration is well below K_s or biomass is approximately "
+          "constant—with k and f drawn from "
           "the training runs of the fold, jittered (log k ~ N(0, 0.1²)) and clipped to the training range. BOD and TOC "
           "are computed from COD with the median training ratios, as in the dataset, and the other channels take the "
           "median trend of their regime. The residual is modelled by a conditional TimeVAE [desai, kingma] with 24-h "
@@ -438,17 +478,21 @@ BAGIAN: list[tuple[str, str]] = [
           "weights. Because the decoder output is smoother than the logs, sub-daily variation is added by resampling "
           "1-day blocks of real training residuals from the same run time (±2 days) and hour. Three synthetic runs are "
           "generated per training run. Rows with negative values or pH outside 6.0–10.5 are removed, and runs in which "
-          "COD rises overall are discarded; this removed no whole run for Monod-TimeVAE and {REJ_V5}% for the ablation."),
-    ("P", "Six generators serve as comparisons (Table S2 gives their settings). The main ablation is the same conditional "
+          "COD rises overall are discarded; this removed no whole run for First-Order TimeVAE and {REJ_V5}% for the ablation."),
+    ("P", "To combine the distributional regularization of a statistical generator with the trajectory realism of "
+          "First-Order TimeVAE, we also evaluate a 50/50 Copula + First-Order TimeVAE ensemble: both generators are "
+          "trained and sampled independently within each LOCO fold, and equal halves of their synthetic samples are "
+          "pooled so the total synthetic sample size equals that of a single generator. Six generators serve as "
+          "comparisons (Table S2 gives their settings). The main ablation is the same conditional "
           "TimeVAE with the median regime trend instead of Eq. (6). A second ablation removes the residual resampling "
-          "from Monod-TimeVAE (seed 0). The standard generators are VAR(2) with ridge penalty and exogenous actions "
+          "from First-Order TimeVAE (seed 0). The standard generators are VAR(2) with ridge penalty and exogenous actions "
           "[lutkepohl], a Gaussian copula with empirical marginals and AR(1) scores [patki], plain TimeVAE [desai], "
           "TimeGAN [yoon] and a conditional denoising diffusion model (100 steps, 80 epochs) [ho], all on the same "
           "detrended, robust-scaled 15-min data with 96-step windows. Their outputs were clipped to the training range "
           "of each channel instead of row-filtered, which also removed no run. Every generator was retrained in each "
           "of the 14 leave-one-cultivation-out (LOCO) folds for seeds 0–4 using only the 13 training runs, and an "
           "automatic audit confirmed that no row from the held-out run reached the synthetic data. Generating one fold "
-          "of Monod-TimeVAE took about 20 min on a CPU."),
+          "of First-Order TimeVAE took about 20 min on a CPU."),
     ("H2", "2.7. Evaluation of synthetic data"),
     ("P", "Realism was scored in five ways. (a) Discriminability: a histogram gradient-boosting classifier separates real "
           "from synthetic 15-min rows (12 states, their 15-min changes and hour of day) under group cross-validation "
@@ -457,20 +501,19 @@ BAGIAN: list[tuple[str, str]] = [
           "above 1 indicate no copying. (c) Diversity: the between-run standard deviation of run means in synthetic "
           "data divided by that of the real runs, over 12 channels and over the 10 independent channels (without BOD "
           "and TOC). (d) Temporal structure: autocorrelation at lags of 1, 6, 12 and 24 h and the Ljung–Box Q(24) "
-          "[ljungbox] compared per channel and run, giving 60 Wilcoxon tests with Holm correction. (e) Monod-TimeVAE "
+          "[ljungbox] compared per channel and run, giving 60 Wilcoxon tests with Holm correction. (e) First-Order TimeVAE "
           "and its ablation were compared per seed with exact Wilcoxon signed-rank tests (n = 5 seeds; the smallest "
-          "attainable p is 0.0625, so the number of seeds favouring each model is also reported)."),
-    ("P", "Usefulness was tested on predicting the next 15-min change of the 12 states on held-out runs with linear, "
-          "random-forest and histogram gradient-boosting models (36 model–sensor cells), training on real data plus "
-          "synthetic data (1:1, also as a 50/50 mix of VAR and Monod-TimeVAE) or on synthetic data alone (TSTR), "
-          "scored on all transitions and on the 6 h after a dose. Treatment "
-          "prediction inverts the task: from the 12 states 1 h before to 6 h after a 15-min bin (actions excluded), "
-          "five standard models with default settings (linear, ridge, Bayesian ridge, XGBoost and LightGBM regression; "
-          "logistic, ridge, Gaussian naive Bayes, XGBoost and LightGBM classification) predicted whether NaHCO₃, algae, "
-          "molasses or any dose was given and whether aeration or the lamp was off (ROC-AUC, PR-AUC), and the dose "
-          "volume, aeration rate and lamp PWM (RMSE, MSE, MAE, R², and MAPE on non-zero bins), trained on real data "
-          "alone or with Monod-TimeVAE (seeds 0–4). Folds were compared with paired Wilcoxon tests and Holm "
-          "correction (p < 0.05)."),
+          "attainable p is 0.0625, so the number of seeds favouring each model is also reported). For the 50/50 Copula + "
+          "First-Order TimeVAE ensemble, each seed replicate combines 7 synthetic runs from Gaussian copula and 7 from "
+          "First-Order TimeVAE (14 runs total, 1 per cultivation)."),
+    ("P", "Usefulness was tested on treatment prediction from the sensors: from the 12 states 1 h before to 6 h after a "
+          "15-min bin (actions excluded, 120 features), five standard machine-learning models with default settings "
+          "(linear, ridge, Bayesian ridge, XGBoost and LightGBM regression; logistic, ridge, Gaussian naive Bayes, "
+          "XGBoost and LightGBM classification) predicted whether NaHCO₃, algae, molasses or any dose was given and "
+          "whether aeration or the lamp was off (ROC-AUC, PR-AUC; 60 comparisons), and the dose volume, aeration rate "
+          "and lamp PWM (RMSE, MSE, MAE, R², and MAPE on non-zero bins; 125 comparisons). Models were trained under "
+          "14-fold LOCO on real data alone or on real plus synthetic data (1:1 ratio, seed 0 for all generators and "
+          "the ensemble). Folds were compared on the same model with paired Wilcoxon tests and Holm correction (p < 0.05)."),
     ("P", "Planted-effect test. To ask whether a known dose effect can be recovered at all, dose effects modelled on dose "
           "chemistry were added to the real runs: molasses raises COD (and BOD, TOC) and lowers DO, NaHCO₃ raises pH "
           "(saturating) and TDS, algae raise TSS, and every dose dilutes the reactor. Three magnitudes (molasses "
@@ -565,20 +608,23 @@ BAGIAN: list[tuple[str, str]] = [
           "stable, interpretable parameters (Table 3). TSS received no kinetic trend, since neither Monod (NRMSE 1.174) "
           "nor first-order decay (0.996) beat the median (0.911)."),
     ("H2", "3.4. Realism of the synthetic data"),
-    ("P", "Table 5 and Fig. 3 show the two conditional TimeVAEs well apart from the five standard generators. The "
-          "classifier separated Monod-TimeVAE from real data with an AUC of {AUC_M} (0.54–0.64 across seeds), against "
-          "0.88 for the copula, 0.94 for VAR, 0.99 for TimeGAN and 1.00 for plain TimeVAE and diffusion. Monod-TimeVAE "
-          "differed from the real autocorrelation structure in {D60_M} of 60 tests, the standard generators in "
-          "27.4–39.4, kept {DIV10_M}% of the between-run diversity over the 10 independent channels "
-          "({DIV10_STD}% for diffusion, TimeGAN, copula and plain TimeVAE), and its DCR of 10.1× shows no copying of "
-          "individual rows."),
+    ("P", "Table 5 and Fig. 3 show First-Order TimeVAE, its ablation, and the 50/50 Copula + First-Order TimeVAE "
+          "ensemble well apart from the five standard generators. The classifier separated First-Order TimeVAE from "
+          "real data with an AUC of {AUC_M} (0.54–0.64 across seeds), against 0.88 for the copula, 0.94 for VAR, "
+          "0.99 for TimeGAN and 1.00 for plain TimeVAE and diffusion. The 50/50 Copula + First-Order TimeVAE ensemble "
+          "kept near-real realism: its AUC dropped from 0.88 (copula alone) to {ENS_AUC} ({ENS_AUC_LO}–{ENS_AUC_HI}), "
+          "its temporal deviations fell by half from 31.8 to {ENS_D60} of 60 tests (ACF distance {ENS_ACF} vs 0.22), "
+          "its 12-channel diversity rose from 62% to {ENS_DIV12}%, and its DCR of {ENS_DCR}× confirms no copying of "
+          "individual rows. First-Order TimeVAE alone differed in {D60_M} of 60 temporal tests, kept {DIV10_M}% of "
+          "the between-run diversity over the 10 independent channels ({DIV10_STD}% for diffusion, TimeGAN, copula "
+          "and plain TimeVAE), and had a DCR of 10.1×."),
     ("P", "Against the ablation, the kinetic prior brought no measurable gain (Table 6). The ablation had a slightly "
-          "lower AUC ({AUC_A} vs {AUC_M}; Monod-TimeVAE higher in {AUC_N} of 5 seeds, p = {AUC_P}) and a lower ACF "
-          "distance in all 5 seeds (p = {ACF_P}, the smallest attainable), while Monod-TimeVAE had fewer temporal "
-          "deviations ({D60_M} vs {D60_A}; fewer in {D60_N} of 5 seeds, {D60_TIE} tie, p = {D60_P}). Monod-TimeVAE is therefore "
+          "lower AUC ({AUC_A} vs {AUC_M}; First-Order TimeVAE higher in {AUC_N} of 5 seeds, p = {AUC_P}) and a lower ACF "
+          "distance in all 5 seeds (p = {ACF_P}, the smallest attainable), while First-Order TimeVAE had fewer temporal "
+          "deviations ({D60_M} vs {D60_A}; fewer in {D60_N} of 5 seeds, {D60_TIE} tie, p = {D60_P}). First-Order TimeVAE is therefore "
           "statistically equivalent to its ablation; the prior shapes the COD trajectory (by construction) but does "
           "not make the data more realistic overall. Nearly all of the realism of both models comes from the resampled "
-          "real residuals: without resampling, Monod-TimeVAE reached an AUC of {NN_AUC}, an ACF distance of {NN_ACF} and "
+          "real residuals: without resampling, First-Order TimeVAE reached an AUC of {NN_AUC}, an ACF distance of {NN_ACF} and "
           "{NN_D60} temporal deviations (seed 0, Table 6), as detectable as plain TimeVAE, while between-run diversity "
           "({NN_DIV}%) and DCR ({NN_DCR}×) were unchanged. The decoder therefore reproduces the slow, between-run "
           "structure (trend and level), and the sub-daily texture that makes the runs hard to detect is borrowed from "
@@ -588,28 +634,24 @@ BAGIAN: list[tuple[str, str]] = [
           "reported in Table S4 for completeness only."),
     ("FIG", "F3"),
     ("TAB", "T5"),
-    ("H2", "3.5. Effect on next-state and dose prediction"),
-    ("P", "Monod-TimeVAE left the next-state models almost unchanged: 1 of 36 cells improved and none got worse; "
-          "trained on its synthetic data alone, the models matched real-data training in 34 cells and were worse in 2, "
-          "whereas plain TimeVAE, TimeGAN and diffusion were worse in 19–29 cells. VAR, the easiest generator to detect, "
-          "improved 16 cells relative to the same model trained on real data alone, all of them random-forest or "
-          "gradient-boosting models; linear regression improved in no sensor and no seed ({VAR_LR_SIG} significant "
-          "seed–sensor results). The gains also include air temperature and humidity, "
-          "which no dose can influence. We therefore read them as regularization: the smooth linear VAR samples keep "
-          "tree models, which cannot extrapolate, from overfitting run-specific levels in 14 runs that differ "
-          "widely. They do not reflect learned process behaviour. A 50/50 mix of VAR "
-          "and Monod-TimeVAE also improved {MIX_UP} cells over all transitions ({MIX_UP6} in the 6 h after a dose), "
-          "worsened {MIX_DN}, improved {MIX_LR} linear-regression cells, and differed from VAR alone in "
-          "{MIX_VS_VAR} of {MIX_VS_VAR_N} cells: half of the VAR samples gave the whole gain, and Monod-TimeVAE kept "
-          "realism without adding accuracy."),
-    ("P", "Dose prediction from the sensors was near chance (Tables S8 and S9): across the five models, dosing "
-          "sessions were detected with a median ROC-AUC of {DET_REAL} from real data and {DET_MTV} with Monod-TimeVAE "
-          "added, the four dose targets gave {TP_AUC_LO}–{TP_AUC_HI} (aeration or lamp off: {TP_SW_LO}–{TP_SW_HI}), a "
-          "zero or median guess was at least as "
-          "accurate as the best regression model for {TP_BASE_WIN} of 5 continuous targets, and {TP_NSIG} of "
-          "{TP_NCMP} paired comparisons of Monod-TimeVAE with real-only training were significant after Holm "
-          "correction ({TP_NSIG_UP} better, {TP_NSIG_DN} worse), all for {TP_SIG_MOD} regression of volumes or aeration, "
-          "whose R² stayed below zero."),
+    ("H2", "3.5. Effect on treatment prediction"),
+    ("P", "Dose detection from the sensors remained near chance for all generators (Tables 5, S8 and S9): across the "
+          "five classifiers, dosing sessions were detected with a median ROC-AUC of {DET_REAL} from real data alone, "
+          "{DET_ENS} with the Copula + First-Order TimeVAE ensemble, and {DET_MTV} with First-Order TimeVAE alone; "
+          "the four dose targets gave {TP_AUC_LO}–{TP_AUC_HI} (aeration or lamp off: {TP_SW_LO}–{TP_SW_HI}). Only "
+          "{ENS_K_UP} of 60 classification comparisons improved significantly for the ensemble ({ENS_K_DN} worse), "
+          "{COP_K_UP} for copula alone, and {MTV_K_UP} for First-Order TimeVAE alone ({MTV_K_DN} worse)."),
+    ("P", "On continuous treatment regression (125 target–model–metric comparisons, seed 0), the Copula + First-Order "
+          "TimeVAE ensemble improved {ENS_R_UP} comparisons with {ENS_R_DN} worse relative to real-only training on the "
+          "same model, outperforming First-Order TimeVAE alone ({MTV_R_UP} improved; {ENS_VS_MTV_R} of 125 better in "
+          "direct paired testing) and VAR ({VAR_R_UP} improved; {ENS_VS_VAR_R} of 125 better than the 50/50 VAR + "
+          "First-Order TimeVAE mix). Gaussian copula alone improved slightly more regression cells ({COP_R_UP}/125), "
+          "but from substantially less realistic trajectories (AUC 0.88, 31.8 temporal deviations, 62% diversity); "
+          "the 50/50 ensemble retained nearly all of that regression gain while restoring realism close to First-Order "
+          "TimeVAE (AUC {ENS_AUC}). Crucially, a zero or median guess remained at least as accurate as the best "
+          "regression model for {TP_BASE_WIN} of 5 continuous targets, and dose-volume R² stayed negative for every "
+          "model and generator (Table S9). The regression improvements therefore reflect regularization—damping "
+          "extreme predictions on sparse dosing targets—rather than learned causal dose responses."),
     ("H2", "3.6. Dose effects in the real logs"),
     ("P", "The logs contain {N_SESI} dose sessions ({N_NAH} NaHCO₃, {N_MOL} molasses, {N_ALG} algae), but doses are often "
           "given together, so they collapse into {N_EVENT} distinct events; {CODOSE}% of molasses sessions start in the "
@@ -652,17 +694,18 @@ BAGIAN: list[tuple[str, str]] = [
           "pairs were recovered from real data, consistent with the MDEs above: effects of a few tenths of an SD per "
           "15-min step are not learnable from 14 runs with overlapping doses. Synthetic data without the effect dilute "
           "it, and retraining the generator restores it only in part. This test used the ablation generator, which "
-          "handles doses in the same way as Monod-TimeVAE."),
+          "handles doses in the same way as First-Order TimeVAE."),
     ("H2", "3.8. Implications for monitoring and dosing-experiment design"),
     ("P", "Compared with studies in which augmentation lowered soft-sensor RMSE by 21–63% [paepae, reggan] or in which a "
-          "VAE was the best generator on 17 microalgal runs [garcia], our generator was realistic but not useful for "
-          "dosing. The difference lies in the target: soft sensors map concurrent signals that the data contain, "
+          "VAE was the best generator on 17 microalgal runs [garcia], our synthetic data could regularize sparse "
+          "treatment regression (especially with the Copula + First-Order TimeVAE ensemble) but could not make dose "
+          "prediction accurate. The difference lies in the target: soft sensors map concurrent signals that the data contain, "
           "whereas dosing models need a causal response that these logs barely contain, because doses overlap, volumes "
           "are uncertain and several channels follow daily laboratory points. Physics guidance has to be selective: "
           "imposing the dosing mass balance or the DO–aeration balance on the synthetic runs would have made them look "
-          "less like this reactor, and the VAR result shows that tabular scores can improve for reasons unrelated to "
-          "dosing, so synthetic data for dosing should be judged on the downstream prediction task and on placebo-checked "
-          "dose responses."),
+          "less like this reactor, and the copula result shows that regression metrics can improve through "
+          "regularization even when trajectories are unrealistic, so synthetic data for dosing should be judged jointly "
+          "on realism, downstream treatment prediction and placebo-checked dose responses."),
     ("P", "For operation, the logs support a simple monitoring rule: COD in this diluted POME follows first-order "
           "decay with k ≈ {K_MED} d⁻¹, so a run that has not fallen below 350 mg/L by about day 8 deviates from the "
           "typical trajectory and warrants inspection. For dose-response learning, the logs suggest a design: (i) one "
@@ -690,10 +733,12 @@ BAGIAN: list[tuple[str, str]] = [
           "in a first-order form (median k {K_MED} d⁻¹, {EFF_MED}% removal), reaching the 350 mg/L discharge limit in "
           "{BM_COD_N} of 14 runs by a median day {BM_COD_DAY} in the diluted medium, while TSS and pH would still need "
           "treatment. The coupled laws could not be tested because several channels follow daily laboratory values and "
-          "dose volumes are uncertain. As a prior, the first-order trend gave synthetic runs that were hard to tell from real ones, but "
-          "statistically equivalent to the same generator without it and realistic only because real residuals were "
-          "resampled; neither improved next-state or dose prediction, because the "
-          "real dose effects are small, overlapping and below the minimum detectable effects of this campaign. The "
+          "dose volumes are uncertain. As a prior, the first-order trend gave synthetic runs (First-Order TimeVAE) that "
+          "were hard to tell from real ones, mostly via resampled real residuals. Combining it 50/50 with Gaussian "
+          "copula in a Copula + First-Order TimeVAE ensemble preserved near-real realism (AUC {ENS_AUC}) while "
+          "improving {ENS_R_UP} of 125 treatment-regression comparisons over real-only training; yet dose-volume R² "
+          "remained negative because the real dose effects are small, overlapping and below the minimum detectable "
+          "effects of this campaign. The "
           "protocol used here—screen the laws, build the generator only on what survives, and bound the dose effects "
           "with placebo-matched and regression-adjusted event studies—can be reused by other laboratories before they "
           "invest in physics-guided or data-driven dosing models. Future work should validate the online probes "
@@ -903,27 +948,35 @@ def tabel() -> dict[str, tuple[str, list[str], list[list[str]], str]]:
                "mean concentrations).", ["Parameter", "Limit", "Runs met", "Median first day", "Met on last day", "Note"],
                BM, "Concentration limits of Permen LH 5/2014, Annex III; load limits per tonne of product are not "
                "applicable to the laboratory reactor. Applies to the diluted POME medium (Section 2.1).")
-    nama = {"monodk": "Monod-TimeVAE", "v5k5": "Ablation: cond. TimeVAE, no trend", "var": "VAR",
-            "copula": "Gaussian copula", "timevae_polos": "Plain TimeVAE", "timegan": "TimeGAN", "difusi": "Diffusion"}
+    nama = {"campur_copula": "Copula + First-Order TimeVAE (50/50)",
+            "monodk": "First-Order TimeVAE",
+            "copula": "Gaussian copula",
+            "v5k5": "Ablation: cond. TimeVAE, no trend",
+            "var": "VAR",
+            "timevae_polos": "Plain TimeVAE",
+            "timegan": "TimeGAN",
+            "difusi": "Diffusion"}
+    real_all = pd.concat([rc_ens.to_frame().T, g8], sort=False)
     rows = []
     for k in nama:
-        r = g8.loc[k]
-        sd = lambda lo, hi: (hi - lo) / 2  # noqa: E731
-        rows.append([nama[k], f"{100 * r.keragaman_12_sensor:.0f} / {100 * k10.loc[k, 'mean']:.0f}",
+        r = real_all.loc[k]
+        d10 = f"{100 * k10.loc[k, 'mean']:.0f}" if k in k10.index else "–"
+        kb, rb = _tp_counts(f"{k} vs nyata")
+        rows.append([nama[k], f"{100 * r.keragaman_12_sensor:.0f} / {d10}",
                      f"{r.auc_pembeda:.2f} ({r.auc_pembeda_min:.2f}–{r.auc_pembeda_maks:.2f})", f"{r.dcr_rasio:.1f}",
                      f"{r.jarak_acf:.2f} ({r.jarak_acf_min:.2f}–{r.jarak_acf_maks:.2f})",
                      f"{r.temporal_beda_bermakna:.1f}",
-                     f"{int(r.wm_5seed_baik)}/{int(r.wm_5seed_buruk)}/{int(r.wm_5seed_sama)}",
-                     f"{int(r.tstr_5seed_baik)}/{int(r.tstr_5seed_buruk)}/{int(r.tstr_5seed_sama)}"])
-    T["T5"] = ("Table 5. Five-seed comparison of seven generators under 14-fold LOCO validation.",
+                     f"{kb[0]}/{kb[1]}/{kb[2]}",
+                     f"{rb[0]}/{rb[1]}/{rb[2]}"])
+    T["T5"] = ("Table 5. Comparison of the Copula + First-Order TimeVAE ensemble and seven individual generators under 14-fold LOCO validation.",
                ["Generator", "Diversity (%) 12 / 10 ch. (→100)", "AUC (↓, →0.5)", "DCR (>1)", "ACF distance (↓)",
-                "Temporal deviations /60 (↓)", "Augmented models (+/−/=)", "TSTR (+/−/=)"], rows,
-               "Values are means over seeds 0–4; ranges across seeds in parentheses. Diversity: synthetic/real between-run "
+                "Temporal deviations /60 (↓)", "Treatment clf. (+/−/= of 60)", "Treatment reg. (+/−/= of 125)"], rows,
+               "Realism metrics are means over seeds 0–4; ranges across seeds in parentheses. Diversity: synthetic/real between-run "
                "SD, median over channels (12 channels / 10 independent channels without BOD, TOC). AUC: real-vs-synthetic "
                "classifier. DCR: synthetic-to-real over real-to-real nearest distance. Temporal deviations: Holm-"
                "significant differences in autocorrelation (lags 1, 6, 12, 24 h) and Ljung–Box Q(24), out of 60. "
-               "Augmented models and TSTR: model–sensor cells (of 36) better/worse/unchanged than real-only training "
-               "(Holm p < 0.05).")
+               "Treatment clf. and reg.: comparisons (seed 0, 5 ML models) better/worse/unchanged than real-only training "
+               "on the same model (paired Wilcoxon, Holm p < 0.05); dose-volume R² stayed negative for all generators.")
     abt = csv(R, "ablation_berpasangan.csv").set_index("metrik")
     lab = {"auc_pembeda": "AUC (↓)", "jarak_acf": "ACF distance (↓)", "temporal_beda_bermakna": "Temporal deviations /60 (↓)",
            "keragaman_12_sensor": "Diversity, 12 ch. (%)", "dcr_rasio": "DCR"}
@@ -936,8 +989,8 @@ def tabel() -> dict[str, tuple[str, list[str], list[list[str]], str]]:
         rows.append([l, f"{f * r.monod_mean:.{dec}f} ± {f * r.monod_sd:.{dec}f}",
                      f"{f * r.ablation_mean:.{dec}f} ± {f * r.ablation_sd:.{dec}f}",
                      f"{int(r.n_seed_monod_lebih_tinggi)}/5", f"{r.p_wilcoxon_exact:.3f}", nnv])
-    T["T6"] = ("Table 6. Monod-TimeVAE against its ablations.",
-               ["Metric", "Monod-TimeVAE (mean ± SD, 5 seeds)", "Ablation: no kinetic trend", "Seeds Monod higher",
+    T["T6"] = ("Table 6. First-Order TimeVAE against its ablations.",
+               ["Metric", "First-Order TimeVAE (mean ± SD, 5 seeds)", "Ablation: no kinetic trend", "Seeds FO-TimeVAE higher",
                 "Exact Wilcoxon p", "Ablation: no residual resampling (seed 0)"], rows,
                "With 5 seeds the smallest attainable two-sided p is 0.0625.")
     rows = []
@@ -1007,9 +1060,57 @@ def gambar_kinetika(path):
     fig.tight_layout(); fig.savefig(path, dpi=320); plt.close(fig)   # lebar >= 2244 px (JWPE)
 
 
+def gambar_benchmark(path):
+    """Fig. 3: (a) 5-seed realism (AUC vs ACF, size=diversity); (b) treatment regression outcomes (125 cells, seed 0)."""
+    real_all = pd.concat([rc_ens.to_frame().T, g8], sort=False)
+    order = ["campur_copula", "monodk", "v5k5", "copula", "var", "timevae_polos", "timegan", "difusi"]
+    lbl = {"campur_copula": "Copula + FO-TimeVAE\n(50/50 ensemble)", "monodk": "First-Order TimeVAE",
+           "v5k5": "Ablation (no trend)", "copula": "Gaussian copula", "var": "VAR",
+           "timevae_polos": "Plain TimeVAE", "timegan": "TimeGAN", "difusi": "Diffusion"}
+    col = {"campur_copula": "#1a365d", "monodk": "#2b6cb0", "v5k5": "#4299e1", "copula": "#d69e2e",
+           "var": "#dd6b20", "timevae_polos": "#718096", "timegan": "#a0aec0", "difusi": "#c53030"}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.2, 4.2))
+    for k in order:
+        r = real_all.loc[k]
+        mk = "*" if k == "campur_copula" else "o"
+        sz = 420 * r.keragaman_12_sensor if k == "campur_copula" else 280 * r.keragaman_12_sensor
+        a.scatter(r.jarak_acf, r.auc_pembeda, s=sz, color=col[k], marker=mk, edgecolors="k", lw=0.6, zorder=4 if k == "campur_copula" else 3)
+        dy = 0.025 if k in ("monodk", "timevae_polos") else (-0.045 if k in ("v5k5", "campur_copula") else 0.015)
+        dx = 0.008
+        a.annotate(lbl[k].replace("\n", " "), (r.jarak_acf, r.auc_pembeda), xytext=(r.jarak_acf + dx, r.auc_pembeda + dy),
+                   fontsize=7, ha="left")
+    a.axhline(0.5, color="0.5", ls="--", lw=0.8)
+    a.set_xlim(0.13, 0.45); a.set_ylim(0.46, 1.07)
+    a.set_xlabel("Median ACF distance (↓ better)", fontsize=9)
+    a.set_ylabel("Discriminator ROC-AUC (→ 0.5 ideal)", fontsize=9)
+    a.set_title("(a) 5-seed realism (size ∝ diversity)", fontsize=10, loc="left")
+    a.tick_params(labelsize=8.5)
+
+    y = np.arange(len(order))
+    ups, dns, eqs = [], [], []
+    for k in order:
+        _, rb = _tp_counts(f"{k} vs nyata")
+        ups.append(rb[0]); dns.append(rb[1]); eqs.append(rb[2])
+    b.barh(y, ups, color="#2b6cb0", label="Better")
+    b.barh(y, eqs, left=ups, color="#e2e8f0", label="Unchanged")
+    b.barh(y, dns, left=np.array(ups) + np.array(eqs), color="#c53030", label="Worse")
+    for i, u in enumerate(ups):
+        if u > 0:
+            b.text(u + 1.5, i, str(u), va="center", fontsize=8, fontweight="bold")
+    b.set_yticks(y); b.set_yticklabels([lbl[k] for k in order], fontsize=8)
+    b.invert_yaxis(); b.set_xlim(0, 130)
+    b.set_xlabel("Treatment regression comparisons (of 125)", fontsize=9)
+    b.set_title("(b) Treatment regression (seed 0, Holm p < 0.05)", fontsize=10, loc="left")
+    b.legend(fontsize=7.5, loc="lower right", frameon=False)
+    b.tick_params(labelsize=8.5)
+    fig.tight_layout(); fig.savefig(path, dpi=320); plt.close(fig)
+
+
 def figures():
     p2 = os.path.join(FIG, "jwpe_fig2_kinetika.png")
     gambar_kinetika(p2)
+    p3 = os.path.join(FIG, "jwpe_fig3_generator_benchmark.png")
+    gambar_benchmark(p3)
     return {
         "F1": (os.path.join(FIG, "fig2_cod_per_cultivation_doses.png"),
                "Fig. 1. Daily mean COD of the 14 runs with dosing-session strips above each panel (N: NaHCO₃, A: algae, "
@@ -1018,10 +1119,11 @@ def figures():
         "F2": (p2, "Fig. 2. (a) First-order COD rate constant k of each run (Eq. 6) with 95% bootstrap CI; dashed line = "
                    "median. (b) COD removal against the first day on which daily COD was ≤ 350 mg/L (K5, which never "
                    "reached the limit, is plotted above its last day)."),
-        "F3": (os.path.join(FIG, "fig1_generator_benchmark.png"),
-               "Fig. 3. Five-seed LOCO comparison of seven generators: (a) discriminator ROC-AUC against temporal ACF "
-               "distance (marker area proportional to diversity over 12 channels); (b) outcomes of the augmented "
-               "next-state models over 36 model–sensor cells (Holm p < 0.05)."),
+        "F3": (p3,
+               "Fig. 3. LOCO comparison of the Copula + First-Order TimeVAE ensemble and seven individual generators: "
+               "(a) 5-seed discriminator ROC-AUC against temporal ACF distance (marker area proportional to 12-channel "
+               "diversity); (b) treatment-regression comparisons (125 target–model–metric cells, seed 0) better, "
+               "unchanged or worse than real-only training on the same model (Holm p < 0.05)."),
         "F4": (os.path.join(FIG, "fig3_event_study_heatmap.png"),
                "Fig. 4. Placebo-matched standardized dose effects for 12 sensors at four horizons. Bold boxes mark the "
                "six physically expected pairs; * Holm p < 0.05 (algae → TDS at 1 h only). Water temperature and TDS rise "
@@ -1215,11 +1317,14 @@ def supplementary():
             "kLa_a": "h⁻¹", "k_strip": "h⁻¹", "X_max": "AU"}
     rows1 = [[k, unit.get(k, ""), f"{v[0]:g}", f"{v[1]:g}–{v[2]:g}" if v[1] != v[2] else "fixed",
               sumber.get(k, "assumed (literature-order guess)")] for k, v in PARAMS.items() if k != "X_max"]
-    rows2 = [["Monod-TimeVAE", "First-order COD trend (Eq. 6) + conditional TimeVAE residual; W = 96, hidden 64, latent 8, "
+    rows2 = [["Copula + First-Order TimeVAE ensemble (50/50)",
+              "Gaussian copula and First-Order TimeVAE trained and sampled independently per LOCO fold; synthetic samples pooled 50/50 (total size = 1 generator)",
+              "Inherited from each component"],
+             ["First-Order TimeVAE", "First-order COD trend (Eq. 6) + conditional TimeVAE residual; W = 96, hidden 64, latent 8, "
               "200 epochs, training stride 8, latent scale 0.3, Hann blending (stride 48), 1-day residual block resampling",
               "Row filter (negative, pH ∉ [6, 10.5]); run filter (COD rising)"],
              ["Ablation (no trend)", "As above with median regime trend for COD", "Same"],
-             ["Ablation (no resampling)", "Monod-TimeVAE without residual block resampling (seed 0)", "Same"],
+             ["Ablation (no resampling)", "First-Order TimeVAE without residual block resampling (seed 0)", "Same"],
              ["VAR", "VAR(2), ridge, exogenous actions and run day; detrended robust-scaled data", "Clip to training range"],
              ["Gaussian copula", "Empirical marginals, Gaussian copula, AR(1) on normal scores", "Clip to training range"],
              ["Plain TimeVAE", "W = 96, stride 24, latent scale 0.1, conditioned on window-mean actions", "Clip to training range"],
@@ -1247,16 +1352,18 @@ def supplementary():
     rows8 = []
     for t in ["nahco3", "alga", "molase", "sesi", "aerasi_mati", "lampu_mati"]:
         rows8.append([nm_t[t], f"{kl.loc[(t, urut_m[0], 'nyata')].median_prevalensi_uji * 100:.1f}"] +
-                     [f"{kl.loc[(t, m, 'nyata')].median_auc:.2f} / {kl.loc[(t, m, 'monodk')].median_auc:.2f}"
+                     [f"{kl.loc[(t, m, 'nyata')].median_auc:.2f} / {kl.loc[(t, m, 'campur_copula')].median_auc:.2f} / {kl.loc[(t, m, 'monodk')].median_auc:.2f}"
                       for m in urut_m])
     rg = TP[TP.tugas == "regresi"].set_index(["target", "model", "generator"])
     rows9 = []
     for t in ["nahco3", "alga", "molase", "aerasi", "lampu"]:
         for m in urut_m + ["tebakan_patokan"]:
-            a, b = rg.loc[(t, m, "nyata")], rg.loc[(t, m, "monodk")]
+            a, b, c = rg.loc[(t, m, "nyata")], rg.loc[(t, m, "campur_copula")], rg.loc[(t, m, "monodk")]
             rows9.append([nm_t.get(t, t).replace(" dose", " volume (mL)"), nm_r[m],
-                          f"{a.median_rmse:.3g} / {b.median_rmse:.3g}", f"{a.median_mae:.3g} / {b.median_mae:.3g}",
-                          f"{a.median_r2:.2f} / {b.median_r2:.2f}", f"{a.median_mape:.0f} / {b.median_mape:.0f}"])
+                          f"{a.median_rmse:.3g} / {b.median_rmse:.3g} / {c.median_rmse:.3g}",
+                          f"{a.median_mae:.3g} / {b.median_mae:.3g} / {c.median_mae:.3g}",
+                          f"{a.median_r2:.2f} / {b.median_r2:.2f} / {c.median_r2:.2f}",
+                          f"{a.median_mape:.0f} / {b.median_mape:.0f} / {c.median_mape:.0f}"])
     doc = Document()
     st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11)
     doc.add_paragraph().add_run("Supplementary material — " + JUDUL).bold = True
@@ -1271,22 +1378,22 @@ def supplementary():
                                                      "COD removed (g)", "Lamp h/g COD", "Aeration h/g COD"], rows3,
          "COD removed = 2.5 L × (COD₀ − COD_min). Energy = hours × rated power (ratings not recorded)."),
         ("Table S4. Agreement (%) with 10 post-dose patterns of the real data (5 LOCO replicates).",
-         ["Pattern", "Real (bootstrap)", "Monod-TimeVAE", "Ablation", "VAR", "Copula", "Plain TimeVAE", "TimeGAN",
+         ["Pattern", "Real (bootstrap)", "First-Order TimeVAE", "Ablation", "VAR", "Copula", "Plain TimeVAE", "TimeGAN",
           "Diffusion"], rows4,
          "Reported for completeness only. The reference patterns come from a descriptive analysis without placebo "
-         "matching that the event study does not confirm, and the 100% agreement of Monod-TimeVAE on 'COD after any dose "
+         "matching that the event study does not confirm, and the 100% agreement of First-Order TimeVAE on 'COD after any dose "
          "(none)' holds by construction, because its COD trend has no dose term.")] + \
             [tuple(nomor_ulang(x) if isinstance(x, str) else x for x in tabel()[k]) for k in KE_SUPLEMEN] + [
-        ("Table S8. Treatment prediction from the sensors: median ROC-AUC over LOCO folds, real data alone / with "
-         "Monod-TimeVAE.", ["Target", "Positive bins (%)"] + [nm_m[m] for m in urut_m], rows8,
+        ("Table S8. Treatment prediction from the sensors: median ROC-AUC over LOCO folds (seed 0), real data alone / "
+         "Copula + First-Order TimeVAE ensemble / First-Order TimeVAE.", ["Target", "Positive bins (%)"] + [nm_m[m] for m in urut_m], rows8,
          "Input: 12 states 1 h before to 6 h after the 15-min bin, without action columns. Five standard models with "
-         "default settings; the first name is the regressor, the second the classifier counterpart. Monod-TimeVAE: "
-         "seeds 0–4 pooled. 0.5 = chance. PR-AUC is in the result files; its chance level equals the positive share."),
-        ("Table S9. Treatment prediction, continuous targets: median over LOCO folds, real data alone / with "
-         "Monod-TimeVAE.", ["Target", "Model", "RMSE", "MAE", "R²", "MAPE (%)"], rows9,
+         "default settings; the first name is the regressor, the second the classifier counterpart. All augmented runs "
+         "use seed 0 (1:1 ratio). 0.5 = chance. Summary across all eight generators is in Table 4 (main text). PR-AUC is in the result files."),
+        ("Table S9. Treatment prediction, continuous targets: median over LOCO folds (seed 0), real data alone / "
+         "Copula + First-Order TimeVAE ensemble / First-Order TimeVAE.", ["Target", "Model", "RMSE", "MAE", "R²", "MAPE (%)"], rows9,
          "MSE = RMSE² and is in the result files. MAPE only on bins with a non-zero true value. The zero or median "
          "guess predicts no dose for volumes and the training median for aeration and lamp. Dose volumes come from the "
-         "pump log, which does not match the laboratory sheets (Section 2.2).")]:
+         "pump log, which does not match the laboratory sheets (Section 2.2). Summary across all eight generators is in Table 4 (main text).")]:
         doc.add_paragraph().add_run(cap).bold = True
         t = doc.add_table(rows=1 + len(rows), cols=len(head)); t.style = "Table Grid"
         for c, hd in enumerate(head):

@@ -41,7 +41,7 @@ for p in g("augmentasi_rlhf/outputs/replikat_loco_*/*"):
     daftar.append((p, "02_data_sintetis/" + rel(p, "augmentasi_rlhf/outputs")))
 # 03 hasil analisis
 POLA_HASIL = ["revisi_jwpe_2026-12-13/*.csv", "eda_pola_dosis_2026-12-09/**/*", "eda_efek_dosis_rinci_2026-12-13/**/*", "hafalan_pembanding_*/**/*",
-              "ringkasan_8_generator_5seed*", "kualitas_sintetis_pembanding_*", "kualitas_pembanding_2026-12-07*",
+              "ringkasan_8_generator_5seed*", "realisme_campur_copula_*", "kualitas_sintetis_pembanding_*", "kualitas_pembanding_2026-12-07*",
               "uji_temporal_pembanding_2026-12-07*", "kepatuhan_pola_dosis_2026-11-29_v2*", "pets_loco_campur_2026-12-08*",
               "prediksi_treatment_b_2026-12-06*", "uji_tanam_realistis_2026-11-18_*ringkasan*.csv",
               "monod_tren_v2_2026-12-06*", "ml_loco_ringkasan_*_5seed.csv", "baku_mutu_2026-12-11*"]
@@ -68,7 +68,7 @@ for p in g("deck_build/build_*_2026-12-1*.js") + g("deck_build/package.json"):
     daftar.append((p, "05_kode/deck_build/" + os.path.basename(p)))
 # 06 paper
 for f in ["JWPE_Manuscript_2026-12-13.docx", "JWPE_Supplementary_2026-12-13.docx", "JWPE_Highlights_2026-12-13.docx",
-          "Respon_Review_JWPE_2026-12-13.md"]:
+          "Respon_Review_JWPE_2026-12-13.md", "HASIL_EVALUASI_ML.md"]:
     daftar.append((g("docs/paper/" + f)[0], "06_paper/" + f))
 for p in g("docs/paper/JWPE_Figures_2026-12-13/*.png"):
     daftar.append((p, "06_paper/JWPE_Figures_2026-12-13/" + os.path.basename(p)))

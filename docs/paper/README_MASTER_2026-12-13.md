@@ -40,7 +40,7 @@ Kalau presentasinya berfokus ke **paper**, baca bagian **2**, **2b**, dan **9**.
 
 ## 2. Cerita paper dalam 2 menit
 
-**Judul (usulan pembimbing):** *Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Monod-TimeVAE,
+**Judul:** *Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Copula + First-Order TimeVAE Ensemble,
 and the Limits of Dose-Response Learning in POME Microalgae Cultivation*
 
 **Target jurnal:** Journal of Water Process Engineering (JWPE, Elsevier).
@@ -54,7 +54,7 @@ sensor murah yang mencatat COD, DO, pH, NH₃, TDS, cahaya, dan lain-lain setiap
 **Tiga pertanyaan paper:**
 1. **Hukum fisika/proses mana yang benar-benar terlihat di data sensor?** (*Physics Screening*)
 2. **Seberapa baik limbahnya diolah?** (kinetika COD, efisiensi, baku mutu)
-3. **Bisakah komputer belajar efek dosis, dan apakah data sintetis membantu?** (*Monod-TimeVAE*, *Limits of Dose-Response Learning*)
+3. **Bisakah komputer belajar efek dosis, dan apakah data sintetis membantu?** (*Copula + First-Order TimeVAE Ensemble*, *Limits of Dose-Response Learning*)
 
 **Jawaban singkat:**
 1. Dari 10 hukum yang diuji, **hanya penurunan COD** yang konsisten (turun di 14/14 run), dalam bentuk **orde-1**
@@ -63,10 +63,13 @@ sensor murah yang mencatat COD, DO, pH, NH₃, TDS, cahaya, dan lain-lain setiap
    catatan lab.
 2. COD turun rata-rata **93%** dan memenuhi baku mutu (≤ 350 mg/L) di **13 dari 14 run**, sekitar **hari ke-8**.
    pH dan TSS belum memenuhi.
-3. Generator **Monod-TimeVAE** membuat data tiruan yang sulit dibedakan dari data asli (AUC 0,60), **tetapi**:
-   tidak lebih baik dari versi tanpa fisika, kemiripannya dipinjam dari potongan data asli, dan tidak membantu model
-   prediksi setelah dosis. Penyebab utamanya ada di data: **79% dosis disusul dosis lain dalam 6 jam**, sehingga
-   efeknya saling tumpang tindih. Kami memberi batas: kenaikan COD 6 jam setelah molase **< 18 mg/L**.
+3. Generator **TimeVAE Orde-1** (*First-Order TimeVAE*) membuat data tiruan yang sulit dibedakan dari data asli (AUC 0,60),
+   terutama karena meminjam blok residual nyata. Menggabungkannya 50/50 dengan Gaussian copula (**Ensemble Copula +
+   TimeVAE Orde-1**) menjaga realisme mendekati data nyata (AUC 0,62; keragaman 77%; beda temporal 15,8/60) sekaligus
+   memperbaiki **66 dari 125** perbandingan regresi prediksi treatment (0 memburuk) dibanding data nyata saja. Namun, R²
+   prediksi volume dosis tetap negatif — artinya ini efek regularisasi/peredaman error, bukan model belajar respons dosis.
+   Penyebab utamanya ada di data: **79% dosis disusul dosis lain dalam 6 jam**, sehingga efeknya saling tumpang tindih.
+   Kami memberi batas: kenaikan COD 6 jam setelah molase **< 18 mg/L**.
 
 **Kontribusi (3 butir):**
 1. Protokol menyaring hukum proses dengan aturan seragam (didukung / searah saja / tidak didukung / tidak bisa diuji).
@@ -102,7 +105,7 @@ Tiap bagian berisi: **isinya apa**, **angka kunci**, **cara mengatakannya**, dan
 1. Sepuluh hukum proses diuji pada 14 run fotobioreaktor mikroalga–POME.
 2. Hanya penurunan COD orde-1 yang bisa diidentifikasi: k median 0,29 per hari, penyisihan 93%.
 3. COD memenuhi baku mutu 350 mg/L di 13 dari 14 run, median pada hari ke-8.
-4. Data sintetis berbasis fisika meminjam realisme dari residual nyata; tidak ada manfaat untuk dosis.
+4. Ensemble Copula + TimeVAE Orde-1 menjaga realisme (AUC 0,62) dan meredam error regresi dosis (66/125 membaik, R² tetap negatif).
 5. Dosis yang bertumpuk membuat respons COD 6 jam terhadap molase terbatas di bawah 18 mg/L.
 
 **Angka dasar di abstrak:** 14 run, **22.205 rekaman 15 menit**, 3 jenis dosis (NaHCO₃, molase, alga).
