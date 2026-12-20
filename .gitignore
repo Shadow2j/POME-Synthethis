@@ -8,7 +8,7 @@ Data Kultivasi Mikroalga K1-16/
 *.csv
 
 # Keluaran, model hasil latih, dokumen hasil
-outputs/
+**/outputs/**
 augmentasi_rlhf/alat/log/
 *.pt
 *.npz
@@ -24,3 +24,14 @@ venv/
 .env
 .vscode/
 .idea/
+
+# Pengecualian (20 Des 2026): data sintetis 5 seed dan CSV sumber angka paper, diisi oleh
+# docs/paper/sinkron_repo_pome_synthethis.py. Data kultivasi nyata tetap tidak di-commit.
+!augmentasi_rlhf/outputs/
+!augmentasi_rlhf/outputs/*.csv
+!augmentasi_rlhf/outputs/replikat_loco_campur_copula/
+!augmentasi_rlhf/outputs/replikat_loco_copula/
+!augmentasi_rlhf/outputs/replikat_loco_monodk/
+!augmentasi_rlhf/outputs/revisi_jwpe_2026-12-13/
+!augmentasi_rlhf/outputs/eda_pola_dosis_2026-12-09/
+!augmentasi_rlhf/outputs/*/*.csv

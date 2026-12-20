@@ -1,0 +1,31 @@
+versi,fitur,kejadian,pola_nyata,n_replikat,n_cek,n_lolos,akurasi_pct,akurasi_deteksi_pct,akurasi_arah_pct,akurasi_besar_pct,akurasi_durasi_pct,akurasi_netral_pct
+nyata_bootstrap,cod,molase,tanpa efek,100,200,161,80.5,93.0,,,,68.0
+nyata_bootstrap,cod,sesi dosis,tanpa efek,100,200,151,75.5,72.0,,,,79.0
+nyata_bootstrap,do,sesi dosis,ada efek,100,400,243,60.75,60.0,71.0,43.0,69.0,
+nyata_bootstrap,nh3,molase,ada efek,100,400,266,66.5,64.0,98.0,69.0,35.0,
+nyata_bootstrap,nh3,sesi dosis,tanpa efek,100,200,85,42.5,64.0,,,,21.0
+nyata_bootstrap,ph,NaHCO3,ada efek,100,400,301,75.25,75.0,96.0,74.0,56.00000000000001,
+nyata_bootstrap,ph,sesi dosis,ada efek,100,400,261,65.25,61.0,86.0,62.0,52.0,
+nyata_bootstrap,tds,NaHCO3,tanpa efek,100,200,123,61.5,95.0,,,,28.000000000000004
+nyata_bootstrap,tds,sesi dosis,tanpa efek,100,200,131,65.5,81.0,,,,50.0
+nyata_bootstrap,tss,sesi dosis,ada efek,100,400,319,79.75,57.99999999999999,99.0,83.0,79.0,
+v5k5,cod,molase,tanpa efek,5,10,6,60.0,80.0,,,,40.0
+v5k5,cod,sesi dosis,tanpa efek,5,10,3,30.0,40.0,,,,20.0
+v5k5,do,sesi dosis,ada efek,5,20,8,40.0,20.0,60.0,60.0,20.0,
+v5k5,nh3,molase,ada efek,5,20,5,25.0,20.0,60.0,20.0,0.0,
+v5k5,nh3,sesi dosis,tanpa efek,5,10,9,90.0,80.0,,,,100.0
+v5k5,ph,NaHCO3,ada efek,5,20,7,35.0,20.0,100.0,20.0,0.0,
+v5k5,ph,sesi dosis,ada efek,5,20,7,35.0,20.0,60.0,20.0,40.0,
+v5k5,tds,NaHCO3,tanpa efek,5,10,7,70.0,80.0,,,,60.0
+v5k5,tds,sesi dosis,tanpa efek,5,10,7,70.0,80.0,,,,60.0
+v5k5,tss,sesi dosis,ada efek,5,20,4,20.0,20.0,20.0,20.0,20.0,
+v8,cod,molase,tanpa efek,5,10,6,60.0,80.0,,,,40.0
+v8,cod,sesi dosis,tanpa efek,5,10,4,40.0,60.0,,,,20.0
+v8,do,sesi dosis,ada efek,5,20,6,30.0,20.0,40.0,40.0,20.0,
+v8,nh3,molase,ada efek,5,20,6,30.0,20.0,60.0,40.0,0.0,
+v8,nh3,sesi dosis,tanpa efek,5,10,8,80.0,60.0,,,,100.0
+v8,ph,NaHCO3,ada efek,5,20,13,65.0,60.0,100.0,80.0,20.0,
+v8,ph,sesi dosis,ada efek,5,20,10,50.0,40.0,80.0,40.0,40.0,
+v8,tds,NaHCO3,tanpa efek,5,10,6,60.0,60.0,,,,60.0
+v8,tds,sesi dosis,tanpa efek,5,10,6,60.0,60.0,,,,60.0
+v8,tss,sesi dosis,ada efek,5,20,7,35.0,20.0,60.0,40.0,20.0,

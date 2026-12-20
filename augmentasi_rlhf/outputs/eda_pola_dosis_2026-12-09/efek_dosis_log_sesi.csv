@@ -1,0 +1,1383 @@
+kultur,jenis,i_mulai,status,n_plasebo,dosis_lain_6j
+1,nahco3,0,terpotong ujung data,,
+1,nahco3,481,dipakai,26.0,False
+1,nahco3,665,dipakai,22.0,False
+1,nahco3,1153,dipakai,28.0,False
+1,alga,481,dipakai,26.0,False
+1,alga,665,dipakai,22.0,False
+1,molase,1153,dipakai,28.0,False
+2,nahco3,2,terpotong ujung data,,
+4,nahco3,0,terpotong ujung data,,
+4,nahco3,62,tanpa plasebo cocok,,
+4,nahco3,160,dipakai,3.0,False
+4,nahco3,255,dipakai,6.0,False
+4,nahco3,356,dipakai,23.0,False
+4,alga,62,tanpa plasebo cocok,,
+4,alga,160,dipakai,3.0,False
+4,molase,0,terpotong ujung data,,
+4,molase,62,tanpa plasebo cocok,,
+4,molase,160,dipakai,3.0,False
+4,molase,255,dipakai,6.0,False
+4,molase,356,dipakai,23.0,False
+5,nahco3,111,dipakai,18.0,False
+5,nahco3,255,dipakai,18.0,False
+5,nahco3,434,dipakai,23.0,True
+5,nahco3,440,dipakai,23.0,True
+5,nahco3,447,dipakai,23.0,True
+5,nahco3,454,dipakai,27.0,True
+5,nahco3,461,dipakai,28.0,True
+5,nahco3,468,dipakai,28.0,True
+5,nahco3,475,dipakai,27.0,True
+5,nahco3,482,dipakai,22.0,False
+5,nahco3,722,dipakai,23.0,True
+5,nahco3,738,dipakai,23.0,True
+5,nahco3,754,dipakai,23.0,True
+5,nahco3,770,dipakai,12.0,False
+5,nahco3,914,dipakai,18.0,False
+5,nahco3,962,dipakai,13.0,False
+5,nahco3,1106,dipakai,18.0,False
+5,alga,255,dipakai,18.0,False
+5,alga,434,dipakai,23.0,True
+5,alga,461,dipakai,28.0,True
+5,alga,482,dipakai,22.0,False
+5,alga,722,dipakai,23.0,True
+5,alga,914,dipakai,18.0,False
+5,alga,1106,dipakai,18.0,False
+5,molase,111,dipakai,18.0,False
+5,molase,255,dipakai,18.0,False
+5,molase,434,dipakai,23.0,True
+5,molase,440,dipakai,23.0,True
+5,molase,447,dipakai,23.0,True
+5,molase,454,dipakai,27.0,True
+5,molase,461,dipakai,28.0,True
+5,molase,468,dipakai,28.0,True
+5,molase,475,dipakai,27.0,True
+5,molase,482,dipakai,22.0,False
+5,molase,722,dipakai,23.0,True
+5,molase,738,dipakai,23.0,True
+5,molase,754,dipakai,23.0,True
+5,molase,770,dipakai,12.0,False
+5,molase,914,dipakai,18.0,False
+5,molase,962,dipakai,13.0,False
+5,molase,1106,dipakai,18.0,False
+6,nahco3,66,dipakai,9.0,True
+6,nahco3,74,dipakai,9.0,True
+6,nahco3,81,dipakai,9.0,True
+6,nahco3,88,dipakai,9.0,False
+6,nahco3,240,dipakai,18.0,True
+6,nahco3,248,dipakai,18.0,True
+6,nahco3,256,dipakai,18.0,True
+6,nahco3,264,dipakai,18.0,True
+6,nahco3,272,dipakai,18.0,True
+6,nahco3,280,dipakai,18.0,False
+6,nahco3,432,dipakai,18.0,True
+6,nahco3,438,dipakai,18.0,True
+6,nahco3,444,dipakai,18.0,True
+6,nahco3,450,dipakai,18.0,True
+6,nahco3,456,dipakai,18.0,True
+6,nahco3,462,dipakai,18.0,True
+6,nahco3,468,dipakai,18.0,True
+6,nahco3,474,dipakai,20.0,False
+6,nahco3,624,dipakai,23.0,True
+6,nahco3,628,dipakai,23.0,True
+6,nahco3,633,dipakai,23.0,True
+6,nahco3,638,dipakai,22.0,True
+6,nahco3,643,dipakai,23.0,True
+6,nahco3,648,dipakai,23.0,True
+6,nahco3,652,dipakai,23.0,True
+6,nahco3,657,dipakai,23.0,True
+6,nahco3,662,dipakai,22.0,True
+6,nahco3,667,dipakai,24.0,False
+6,alga,66,dipakai,9.0,True
+6,alga,81,dipakai,9.0,True
+6,alga,240,dipakai,18.0,True
+6,alga,256,dipakai,18.0,True
+6,alga,272,dipakai,18.0,True
+6,alga,432,dipakai,18.0,True
+6,alga,444,dipakai,18.0,True
+6,alga,456,dipakai,18.0,True
+6,alga,468,dipakai,18.0,True
+6,alga,624,dipakai,23.0,True
+6,alga,636,dipakai,23.0,True
+6,alga,648,dipakai,23.0,True
+6,alga,660,dipakai,23.0,True
+6,molase,66,dipakai,9.0,True
+6,molase,74,dipakai,9.0,True
+6,molase,81,dipakai,9.0,True
+6,molase,88,dipakai,9.0,False
+6,molase,240,dipakai,18.0,True
+6,molase,248,dipakai,18.0,True
+6,molase,256,dipakai,18.0,True
+6,molase,264,dipakai,18.0,True
+6,molase,272,dipakai,18.0,True
+6,molase,280,dipakai,18.0,False
+6,molase,432,dipakai,18.0,True
+6,molase,438,dipakai,18.0,True
+6,molase,444,dipakai,18.0,True
+6,molase,450,dipakai,18.0,True
+6,molase,456,dipakai,18.0,True
+6,molase,462,dipakai,18.0,True
+6,molase,468,dipakai,18.0,True
+6,molase,474,dipakai,20.0,False
+6,molase,624,dipakai,23.0,True
+6,molase,628,dipakai,23.0,True
+6,molase,633,dipakai,23.0,True
+6,molase,638,dipakai,22.0,True
+6,molase,643,dipakai,23.0,True
+6,molase,648,dipakai,23.0,True
+6,molase,652,dipakai,23.0,True
+6,molase,657,dipakai,23.0,True
+6,molase,662,dipakai,22.0,True
+6,molase,667,dipakai,24.0,False
+7,nahco3,54,dipakai,9.0,True
+7,nahco3,63,dipakai,9.0,True
+7,nahco3,73,dipakai,9.0,True
+7,nahco3,82,dipakai,9.0,True
+7,nahco3,92,dipakai,9.0,False
+7,nahco3,246,dipakai,18.0,True
+7,nahco3,254,dipakai,18.0,True
+7,nahco3,262,dipakai,18.0,True
+7,nahco3,270,dipakai,18.0,True
+7,nahco3,278,dipakai,18.0,True
+7,nahco3,286,dipakai,20.0,False
+7,nahco3,438,dipakai,18.0,True
+7,nahco3,446,dipakai,18.0,True
+7,nahco3,454,dipakai,18.0,True
+7,nahco3,462,dipakai,18.0,True
+7,nahco3,470,dipakai,18.0,True
+7,nahco3,478,dipakai,18.0,False
+7,nahco3,630,dipakai,23.0,True
+7,nahco3,638,dipakai,22.0,True
+7,nahco3,646,dipakai,23.0,True
+7,nahco3,654,dipakai,23.0,True
+7,nahco3,662,dipakai,22.0,True
+7,nahco3,670,dipakai,23.0,False
+7,nahco3,953,dipakai,27.0,False
+7,alga,54,dipakai,9.0,True
+7,alga,66,dipakai,9.0,True
+7,alga,78,dipakai,9.0,True
+7,alga,90,dipakai,9.0,True
+7,alga,246,dipakai,18.0,True
+7,alga,258,dipakai,18.0,True
+7,alga,270,dipakai,18.0,True
+7,alga,282,dipakai,18.0,True
+7,alga,438,dipakai,18.0,True
+7,alga,450,dipakai,18.0,True
+7,alga,462,dipakai,18.0,True
+7,alga,474,dipakai,18.0,True
+7,alga,630,dipakai,23.0,True
+7,alga,642,dipakai,23.0,True
+7,alga,654,dipakai,23.0,True
+7,alga,666,dipakai,23.0,True
+7,alga,953,dipakai,27.0,False
+7,molase,54,dipakai,9.0,True
+7,molase,63,dipakai,9.0,True
+7,molase,73,dipakai,9.0,True
+7,molase,82,dipakai,9.0,True
+7,molase,92,dipakai,9.0,False
+7,molase,246,dipakai,18.0,True
+7,molase,254,dipakai,18.0,True
+7,molase,262,dipakai,18.0,True
+7,molase,270,dipakai,18.0,True
+7,molase,278,dipakai,18.0,True
+7,molase,286,dipakai,20.0,False
+7,molase,438,dipakai,18.0,True
+7,molase,446,dipakai,18.0,True
+7,molase,454,dipakai,18.0,True
+7,molase,462,dipakai,18.0,True
+7,molase,470,dipakai,18.0,True
+7,molase,478,dipakai,18.0,False
+7,molase,630,dipakai,23.0,True
+7,molase,638,dipakai,22.0,True
+7,molase,646,dipakai,23.0,True
+7,molase,654,dipakai,23.0,True
+7,molase,662,dipakai,22.0,True
+7,molase,670,dipakai,23.0,False
+7,molase,953,dipakai,27.0,False
+8,nahco3,51,dipakai,14.0,True
+8,nahco3,54,dipakai,10.0,False
+8,nahco3,130,dipakai,9.0,False
+8,nahco3,202,dipakai,4.0,False
+8,nahco3,292,dipakai,13.0,True
+8,nahco3,313,dipakai,22.0,True
+8,nahco3,337,dipakai,25.0,False
+8,nahco3,593,dipakai,27.0,True
+8,nahco3,605,dipakai,27.0,True
+8,nahco3,908,dipakai,27.0,False
+8,nahco3,1061,dipakai,23.0,True
+8,nahco3,1065,dipakai,23.0,True
+8,nahco3,1069,dipakai,23.0,True
+8,nahco3,1073,dipakai,23.0,True
+8,nahco3,1077,dipakai,22.0,True
+8,nahco3,1081,dipakai,18.0,True
+8,nahco3,1317,terpotong ujung data,,
+8,alga,54,dipakai,10.0,False
+8,alga,130,dipakai,9.0,False
+8,alga,202,dipakai,4.0,False
+8,alga,292,dipakai,13.0,True
+8,alga,908,dipakai,27.0,False
+8,alga,1061,dipakai,23.0,True
+8,alga,1065,dipakai,23.0,True
+8,molase,51,dipakai,14.0,True
+8,molase,54,dipakai,10.0,False
+8,molase,130,dipakai,9.0,False
+8,molase,313,dipakai,22.0,True
+8,molase,337,dipakai,25.0,False
+8,molase,605,dipakai,27.0,True
+8,molase,609,dipakai,28.0,False
+8,molase,908,dipakai,27.0,False
+8,molase,1061,dipakai,23.0,True
+8,molase,1065,dipakai,23.0,True
+8,molase,1077,dipakai,22.0,True
+8,molase,1081,dipakai,18.0,True
+8,molase,1085,dipakai,18.0,True
+8,molase,1089,dipakai,18.0,False
+9,nahco3,107,tanpa plasebo cocok,,
+9,nahco3,287,dipakai,5.0,False
+9,nahco3,379,dipakai,5.0,False
+9,nahco3,478,dipakai,6.0,False
+9,nahco3,568,dipakai,5.0,False
+9,nahco3,675,dipakai,28.0,False
+9,nahco3,1046,dipakai,23.0,False
+9,nahco3,1255,dipakai,23.0,False
+9,alga,0,terpotong ujung data,,
+9,alga,4,tanpa plasebo cocok,,
+9,alga,8,tanpa plasebo cocok,,
+9,alga,12,dipakai,1.0,True
+9,alga,16,dipakai,5.0,False
+9,alga,107,tanpa plasebo cocok,,
+9,alga,287,dipakai,5.0,False
+9,alga,379,dipakai,5.0,False
+9,alga,478,dipakai,6.0,False
+9,alga,568,dipakai,5.0,False
+9,alga,675,dipakai,28.0,False
+9,alga,1046,dipakai,23.0,False
+9,alga,1255,dipakai,23.0,False
+9,molase,0,terpotong ujung data,,
+9,molase,4,tanpa plasebo cocok,,
+9,molase,107,tanpa plasebo cocok,,
+9,molase,240,dipakai,14.0,False
+9,molase,287,dipakai,5.0,False
+9,molase,336,dipakai,5.0,False
+9,molase,379,dipakai,5.0,False
+9,molase,432,dipakai,5.0,False
+9,molase,478,dipakai,6.0,False
+9,molase,568,dipakai,5.0,False
+9,molase,675,dipakai,28.0,False
+9,molase,720,dipakai,21.0,False
+9,molase,1046,dipakai,23.0,False
+9,molase,1255,dipakai,23.0,False
+10,nahco3,4,tanpa plasebo cocok,,
+10,nahco3,12,tanpa plasebo cocok,,
+10,nahco3,20,tanpa plasebo cocok,,
+10,nahco3,28,tanpa plasebo cocok,,
+10,nahco3,31,tanpa plasebo cocok,,
+10,nahco3,36,tanpa plasebo cocok,,
+10,nahco3,41,tanpa plasebo cocok,,
+10,nahco3,46,tanpa plasebo cocok,,
+10,nahco3,77,dipakai,9.0,True
+10,nahco3,81,dipakai,7.0,True
+10,nahco3,92,tanpa plasebo cocok,,
+10,nahco3,100,tanpa plasebo cocok,,
+10,nahco3,108,tanpa plasebo cocok,,
+10,nahco3,132,tanpa plasebo cocok,,
+10,nahco3,140,tanpa plasebo cocok,,
+10,nahco3,148,tanpa plasebo cocok,,
+10,nahco3,228,tanpa plasebo cocok,,
+10,nahco3,236,tanpa plasebo cocok,,
+10,nahco3,244,tanpa plasebo cocok,,
+10,nahco3,324,tanpa plasebo cocok,,
+10,nahco3,332,tanpa plasebo cocok,,
+10,nahco3,340,dipakai,3.0,True
+10,nahco3,420,tanpa plasebo cocok,,
+10,nahco3,428,tanpa plasebo cocok,,
+10,nahco3,436,dipakai,8.0,False
+10,nahco3,516,tanpa plasebo cocok,,
+10,nahco3,524,tanpa plasebo cocok,,
+10,nahco3,650,dipakai,18.0,True
+10,nahco3,660,dipakai,13.0,True
+10,nahco3,668,dipakai,9.0,True
+10,nahco3,1092,tanpa plasebo cocok,,
+10,alga,4,tanpa plasebo cocok,,
+10,alga,12,tanpa plasebo cocok,,
+10,alga,20,tanpa plasebo cocok,,
+10,alga,28,tanpa plasebo cocok,,
+10,alga,31,tanpa plasebo cocok,,
+10,alga,36,tanpa plasebo cocok,,
+10,alga,41,tanpa plasebo cocok,,
+10,alga,46,tanpa plasebo cocok,,
+10,alga,79,dipakai,9.0,True
+10,alga,82,dipakai,6.0,True
+10,alga,92,tanpa plasebo cocok,,
+10,alga,100,tanpa plasebo cocok,,
+10,alga,108,tanpa plasebo cocok,,
+10,alga,116,tanpa plasebo cocok,,
+10,alga,124,tanpa plasebo cocok,,
+10,alga,132,tanpa plasebo cocok,,
+10,alga,140,tanpa plasebo cocok,,
+10,alga,148,tanpa plasebo cocok,,
+10,alga,156,tanpa plasebo cocok,,
+10,alga,164,tanpa plasebo cocok,,
+10,alga,228,tanpa plasebo cocok,,
+10,alga,236,tanpa plasebo cocok,,
+10,alga,244,tanpa plasebo cocok,,
+10,alga,252,dipakai,4.0,True
+10,alga,260,dipakai,5.0,True
+10,alga,268,dipakai,12.0,True
+10,alga,276,dipakai,8.0,True
+10,alga,284,tanpa plasebo cocok,,
+10,alga,292,tanpa plasebo cocok,,
+10,alga,308,tanpa plasebo cocok,,
+10,alga,316,tanpa plasebo cocok,,
+10,alga,324,tanpa plasebo cocok,,
+10,alga,332,tanpa plasebo cocok,,
+10,alga,348,dipakai,13.0,True
+10,alga,356,dipakai,14.0,True
+10,alga,364,dipakai,18.0,True
+10,alga,372,dipakai,9.0,True
+10,alga,380,dipakai,5.0,True
+10,alga,404,dipakai,5.0,True
+10,alga,412,dipakai,2.0,True
+10,alga,420,tanpa plasebo cocok,,
+10,alga,428,tanpa plasebo cocok,,
+10,alga,516,tanpa plasebo cocok,,
+10,alga,524,tanpa plasebo cocok,,
+10,alga,650,dipakai,18.0,True
+10,alga,660,dipakai,13.0,True
+10,alga,668,dipakai,9.0,True
+10,alga,684,dipakai,9.0,True
+10,alga,708,tanpa plasebo cocok,,
+10,alga,756,dipakai,13.0,False
+10,alga,812,tanpa plasebo cocok,,
+10,alga,900,tanpa plasebo cocok,,
+10,alga,996,tanpa plasebo cocok,,
+10,alga,1092,tanpa plasebo cocok,,
+10,alga,1188,tanpa plasebo cocok,,
+10,alga,1284,tanpa plasebo cocok,,
+10,alga,1380,terpotong ujung data,,
+10,molase,28,tanpa plasebo cocok,,
+10,molase,31,tanpa plasebo cocok,,
+10,molase,36,tanpa plasebo cocok,,
+10,molase,41,tanpa plasebo cocok,,
+10,molase,46,tanpa plasebo cocok,,
+10,molase,79,dipakai,9.0,True
+10,molase,82,dipakai,6.0,True
+10,molase,92,tanpa plasebo cocok,,
+10,molase,116,tanpa plasebo cocok,,
+10,molase,124,tanpa plasebo cocok,,
+10,molase,132,tanpa plasebo cocok,,
+10,molase,140,tanpa plasebo cocok,,
+10,molase,148,tanpa plasebo cocok,,
+10,molase,228,tanpa plasebo cocok,,
+10,molase,236,tanpa plasebo cocok,,
+10,molase,244,tanpa plasebo cocok,,
+10,molase,324,tanpa plasebo cocok,,
+10,molase,332,tanpa plasebo cocok,,
+10,molase,348,dipakai,13.0,True
+10,molase,420,tanpa plasebo cocok,,
+10,molase,428,tanpa plasebo cocok,,
+10,molase,436,dipakai,8.0,False
+10,molase,516,tanpa plasebo cocok,,
+10,molase,524,tanpa plasebo cocok,,
+10,molase,650,dipakai,18.0,True
+10,molase,660,dipakai,13.0,True
+10,molase,668,dipakai,9.0,True
+10,molase,932,dipakai,23.0,False
+11,nahco3,72,tanpa plasebo cocok,,
+11,nahco3,76,tanpa plasebo cocok,,
+11,nahco3,84,tanpa plasebo cocok,,
+11,nahco3,92,tanpa plasebo cocok,,
+11,nahco3,100,dipakai,5.0,True
+11,nahco3,108,dipakai,9.0,True
+11,nahco3,116,dipakai,8.0,True
+11,nahco3,124,tanpa plasebo cocok,,
+11,nahco3,132,tanpa plasebo cocok,,
+11,nahco3,140,tanpa plasebo cocok,,
+11,nahco3,148,tanpa plasebo cocok,,
+11,nahco3,156,tanpa plasebo cocok,,
+11,nahco3,164,tanpa plasebo cocok,,
+11,nahco3,172,tanpa plasebo cocok,,
+11,nahco3,186,tanpa plasebo cocok,,
+11,nahco3,196,dipakai,5.0,True
+11,nahco3,204,dipakai,5.0,True
+11,nahco3,212,dipakai,4.0,True
+11,nahco3,261,tanpa plasebo cocok,,
+11,nahco3,268,tanpa plasebo cocok,,
+11,nahco3,276,tanpa plasebo cocok,,
+11,nahco3,284,tanpa plasebo cocok,,
+11,nahco3,292,tanpa plasebo cocok,,
+11,nahco3,300,tanpa plasebo cocok,,
+11,nahco3,308,tanpa plasebo cocok,,
+11,nahco3,316,tanpa plasebo cocok,,
+11,nahco3,356,tanpa plasebo cocok,,
+11,nahco3,364,tanpa plasebo cocok,,
+11,nahco3,372,tanpa plasebo cocok,,
+11,nahco3,380,tanpa plasebo cocok,,
+11,nahco3,388,tanpa plasebo cocok,,
+11,nahco3,396,tanpa plasebo cocok,,
+11,nahco3,404,tanpa plasebo cocok,,
+11,nahco3,412,tanpa plasebo cocok,,
+11,nahco3,420,tanpa plasebo cocok,,
+11,nahco3,428,tanpa plasebo cocok,,
+11,nahco3,436,tanpa plasebo cocok,,
+11,nahco3,444,tanpa plasebo cocok,,
+11,nahco3,452,tanpa plasebo cocok,,
+11,nahco3,455,tanpa plasebo cocok,,
+11,nahco3,460,tanpa plasebo cocok,,
+11,nahco3,468,tanpa plasebo cocok,,
+11,nahco3,476,tanpa plasebo cocok,,
+11,nahco3,484,tanpa plasebo cocok,,
+11,nahco3,492,tanpa plasebo cocok,,
+11,nahco3,500,tanpa plasebo cocok,,
+11,nahco3,508,tanpa plasebo cocok,,
+11,nahco3,516,tanpa plasebo cocok,,
+11,nahco3,524,tanpa plasebo cocok,,
+11,nahco3,532,tanpa plasebo cocok,,
+11,nahco3,540,tanpa plasebo cocok,,
+11,nahco3,548,tanpa plasebo cocok,,
+11,nahco3,556,tanpa plasebo cocok,,
+11,nahco3,564,tanpa plasebo cocok,,
+11,nahco3,572,tanpa plasebo cocok,,
+11,nahco3,580,tanpa plasebo cocok,,
+11,nahco3,588,tanpa plasebo cocok,,
+11,nahco3,596,tanpa plasebo cocok,,
+11,nahco3,604,tanpa plasebo cocok,,
+11,nahco3,612,tanpa plasebo cocok,,
+11,nahco3,620,tanpa plasebo cocok,,
+11,nahco3,628,tanpa plasebo cocok,,
+11,nahco3,636,tanpa plasebo cocok,,
+11,nahco3,644,tanpa plasebo cocok,,
+11,nahco3,652,tanpa plasebo cocok,,
+11,nahco3,660,tanpa plasebo cocok,,
+11,nahco3,668,tanpa plasebo cocok,,
+11,nahco3,676,tanpa plasebo cocok,,
+11,nahco3,684,tanpa plasebo cocok,,
+11,nahco3,692,tanpa plasebo cocok,,
+11,nahco3,700,tanpa plasebo cocok,,
+11,nahco3,708,tanpa plasebo cocok,,
+11,nahco3,716,tanpa plasebo cocok,,
+11,nahco3,724,tanpa plasebo cocok,,
+11,nahco3,732,tanpa plasebo cocok,,
+11,nahco3,740,tanpa plasebo cocok,,
+11,nahco3,748,tanpa plasebo cocok,,
+11,nahco3,756,tanpa plasebo cocok,,
+11,nahco3,764,tanpa plasebo cocok,,
+11,nahco3,772,tanpa plasebo cocok,,
+11,nahco3,780,tanpa plasebo cocok,,
+11,nahco3,788,tanpa plasebo cocok,,
+11,nahco3,796,tanpa plasebo cocok,,
+11,nahco3,804,tanpa plasebo cocok,,
+11,nahco3,812,tanpa plasebo cocok,,
+11,nahco3,820,tanpa plasebo cocok,,
+11,nahco3,828,tanpa plasebo cocok,,
+11,nahco3,836,tanpa plasebo cocok,,
+11,nahco3,844,tanpa plasebo cocok,,
+11,nahco3,852,tanpa plasebo cocok,,
+11,nahco3,860,tanpa plasebo cocok,,
+11,nahco3,868,tanpa plasebo cocok,,
+11,nahco3,876,tanpa plasebo cocok,,
+11,nahco3,884,tanpa plasebo cocok,,
+11,nahco3,892,tanpa plasebo cocok,,
+11,nahco3,900,tanpa plasebo cocok,,
+11,nahco3,908,tanpa plasebo cocok,,
+11,nahco3,916,tanpa plasebo cocok,,
+11,nahco3,924,tanpa plasebo cocok,,
+11,nahco3,932,tanpa plasebo cocok,,
+11,nahco3,940,tanpa plasebo cocok,,
+11,nahco3,948,tanpa plasebo cocok,,
+11,nahco3,956,tanpa plasebo cocok,,
+11,nahco3,964,tanpa plasebo cocok,,
+11,nahco3,972,tanpa plasebo cocok,,
+11,nahco3,980,tanpa plasebo cocok,,
+11,nahco3,988,tanpa plasebo cocok,,
+11,nahco3,996,tanpa plasebo cocok,,
+11,nahco3,1004,tanpa plasebo cocok,,
+11,nahco3,1012,tanpa plasebo cocok,,
+11,nahco3,1020,tanpa plasebo cocok,,
+11,nahco3,1028,tanpa plasebo cocok,,
+11,nahco3,1036,tanpa plasebo cocok,,
+11,nahco3,1044,tanpa plasebo cocok,,
+11,nahco3,1052,tanpa plasebo cocok,,
+11,nahco3,1060,tanpa plasebo cocok,,
+11,nahco3,1068,tanpa plasebo cocok,,
+11,nahco3,1076,tanpa plasebo cocok,,
+11,nahco3,1084,tanpa plasebo cocok,,
+11,nahco3,1092,tanpa plasebo cocok,,
+11,nahco3,1100,tanpa plasebo cocok,,
+11,nahco3,1108,tanpa plasebo cocok,,
+11,nahco3,1116,tanpa plasebo cocok,,
+11,nahco3,1124,tanpa plasebo cocok,,
+11,nahco3,1132,tanpa plasebo cocok,,
+11,nahco3,1140,tanpa plasebo cocok,,
+11,nahco3,1148,tanpa plasebo cocok,,
+11,nahco3,1156,tanpa plasebo cocok,,
+11,nahco3,1164,tanpa plasebo cocok,,
+11,nahco3,1172,tanpa plasebo cocok,,
+11,nahco3,1180,tanpa plasebo cocok,,
+11,nahco3,1188,tanpa plasebo cocok,,
+11,nahco3,1196,tanpa plasebo cocok,,
+11,nahco3,1204,tanpa plasebo cocok,,
+11,nahco3,1212,tanpa plasebo cocok,,
+11,nahco3,1220,tanpa plasebo cocok,,
+11,nahco3,1228,tanpa plasebo cocok,,
+11,nahco3,1236,tanpa plasebo cocok,,
+11,nahco3,1244,tanpa plasebo cocok,,
+11,nahco3,1252,tanpa plasebo cocok,,
+11,nahco3,1260,tanpa plasebo cocok,,
+11,nahco3,1268,tanpa plasebo cocok,,
+11,nahco3,1276,tanpa plasebo cocok,,
+11,nahco3,1284,tanpa plasebo cocok,,
+11,nahco3,1292,tanpa plasebo cocok,,
+11,nahco3,1300,tanpa plasebo cocok,,
+11,nahco3,1308,tanpa plasebo cocok,,
+11,nahco3,1316,tanpa plasebo cocok,,
+11,nahco3,1324,tanpa plasebo cocok,,
+11,nahco3,1332,tanpa plasebo cocok,,
+11,nahco3,1340,tanpa plasebo cocok,,
+11,nahco3,1348,tanpa plasebo cocok,,
+11,nahco3,1356,tanpa plasebo cocok,,
+11,nahco3,1364,terpotong ujung data,,
+11,alga,72,tanpa plasebo cocok,,
+11,alga,76,tanpa plasebo cocok,,
+11,alga,84,tanpa plasebo cocok,,
+11,alga,92,tanpa plasebo cocok,,
+11,alga,100,dipakai,5.0,True
+11,alga,108,dipakai,9.0,True
+11,alga,116,dipakai,8.0,True
+11,alga,124,tanpa plasebo cocok,,
+11,alga,132,tanpa plasebo cocok,,
+11,alga,140,tanpa plasebo cocok,,
+11,alga,148,tanpa plasebo cocok,,
+11,alga,156,tanpa plasebo cocok,,
+11,alga,164,tanpa plasebo cocok,,
+11,alga,172,tanpa plasebo cocok,,
+11,alga,186,tanpa plasebo cocok,,
+11,alga,196,dipakai,5.0,True
+11,alga,204,dipakai,5.0,True
+11,alga,212,dipakai,4.0,True
+11,alga,217,tanpa plasebo cocok,,
+11,alga,261,tanpa plasebo cocok,,
+11,alga,268,tanpa plasebo cocok,,
+11,alga,276,tanpa plasebo cocok,,
+11,alga,284,tanpa plasebo cocok,,
+11,alga,292,tanpa plasebo cocok,,
+11,alga,300,tanpa plasebo cocok,,
+11,alga,308,tanpa plasebo cocok,,
+11,alga,316,tanpa plasebo cocok,,
+11,alga,356,tanpa plasebo cocok,,
+11,alga,364,tanpa plasebo cocok,,
+11,alga,372,tanpa plasebo cocok,,
+11,alga,380,tanpa plasebo cocok,,
+11,alga,388,tanpa plasebo cocok,,
+11,alga,396,tanpa plasebo cocok,,
+11,alga,404,tanpa plasebo cocok,,
+11,alga,412,tanpa plasebo cocok,,
+11,alga,420,tanpa plasebo cocok,,
+11,alga,428,tanpa plasebo cocok,,
+11,alga,436,tanpa plasebo cocok,,
+11,alga,444,tanpa plasebo cocok,,
+11,alga,452,tanpa plasebo cocok,,
+11,alga,455,tanpa plasebo cocok,,
+11,alga,460,tanpa plasebo cocok,,
+11,alga,468,tanpa plasebo cocok,,
+11,alga,476,tanpa plasebo cocok,,
+11,alga,484,tanpa plasebo cocok,,
+11,alga,492,tanpa plasebo cocok,,
+11,alga,500,tanpa plasebo cocok,,
+11,molase,72,tanpa plasebo cocok,,
+11,molase,76,tanpa plasebo cocok,,
+11,molase,84,tanpa plasebo cocok,,
+11,molase,92,tanpa plasebo cocok,,
+11,molase,100,dipakai,5.0,True
+11,molase,108,dipakai,9.0,True
+11,molase,116,dipakai,8.0,True
+11,molase,124,tanpa plasebo cocok,,
+11,molase,132,tanpa plasebo cocok,,
+11,molase,140,tanpa plasebo cocok,,
+11,molase,148,tanpa plasebo cocok,,
+11,molase,156,tanpa plasebo cocok,,
+11,molase,164,tanpa plasebo cocok,,
+11,molase,172,tanpa plasebo cocok,,
+11,molase,186,tanpa plasebo cocok,,
+11,molase,196,dipakai,5.0,True
+11,molase,204,dipakai,5.0,True
+11,molase,212,dipakai,4.0,True
+11,molase,217,tanpa plasebo cocok,,
+11,molase,261,tanpa plasebo cocok,,
+11,molase,268,tanpa plasebo cocok,,
+11,molase,276,tanpa plasebo cocok,,
+11,molase,284,tanpa plasebo cocok,,
+11,molase,292,tanpa plasebo cocok,,
+11,molase,300,tanpa plasebo cocok,,
+11,molase,308,tanpa plasebo cocok,,
+11,molase,316,tanpa plasebo cocok,,
+11,molase,356,tanpa plasebo cocok,,
+11,molase,364,tanpa plasebo cocok,,
+11,molase,372,tanpa plasebo cocok,,
+11,molase,380,tanpa plasebo cocok,,
+11,molase,388,tanpa plasebo cocok,,
+11,molase,396,tanpa plasebo cocok,,
+11,molase,404,tanpa plasebo cocok,,
+11,molase,412,tanpa plasebo cocok,,
+11,molase,420,tanpa plasebo cocok,,
+11,molase,428,tanpa plasebo cocok,,
+11,molase,436,tanpa plasebo cocok,,
+11,molase,444,tanpa plasebo cocok,,
+11,molase,452,tanpa plasebo cocok,,
+11,molase,460,tanpa plasebo cocok,,
+11,molase,468,tanpa plasebo cocok,,
+11,molase,476,tanpa plasebo cocok,,
+11,molase,484,tanpa plasebo cocok,,
+11,molase,492,tanpa plasebo cocok,,
+11,molase,500,tanpa plasebo cocok,,
+11,molase,508,tanpa plasebo cocok,,
+11,molase,516,tanpa plasebo cocok,,
+11,molase,524,tanpa plasebo cocok,,
+11,molase,532,tanpa plasebo cocok,,
+11,molase,540,tanpa plasebo cocok,,
+11,molase,548,tanpa plasebo cocok,,
+11,molase,556,tanpa plasebo cocok,,
+11,molase,564,tanpa plasebo cocok,,
+11,molase,572,tanpa plasebo cocok,,
+11,molase,580,tanpa plasebo cocok,,
+11,molase,588,tanpa plasebo cocok,,
+11,molase,596,tanpa plasebo cocok,,
+11,molase,604,tanpa plasebo cocok,,
+11,molase,612,tanpa plasebo cocok,,
+11,molase,620,tanpa plasebo cocok,,
+11,molase,628,tanpa plasebo cocok,,
+11,molase,636,tanpa plasebo cocok,,
+11,molase,644,tanpa plasebo cocok,,
+11,molase,652,tanpa plasebo cocok,,
+11,molase,660,tanpa plasebo cocok,,
+11,molase,668,tanpa plasebo cocok,,
+11,molase,676,tanpa plasebo cocok,,
+11,molase,684,tanpa plasebo cocok,,
+11,molase,692,tanpa plasebo cocok,,
+11,molase,700,tanpa plasebo cocok,,
+11,molase,708,tanpa plasebo cocok,,
+11,molase,716,tanpa plasebo cocok,,
+11,molase,724,tanpa plasebo cocok,,
+11,molase,732,tanpa plasebo cocok,,
+11,molase,740,tanpa plasebo cocok,,
+11,molase,748,tanpa plasebo cocok,,
+11,molase,756,tanpa plasebo cocok,,
+11,molase,764,tanpa plasebo cocok,,
+11,molase,772,tanpa plasebo cocok,,
+11,molase,780,tanpa plasebo cocok,,
+11,molase,788,tanpa plasebo cocok,,
+11,molase,796,tanpa plasebo cocok,,
+11,molase,804,tanpa plasebo cocok,,
+11,molase,812,tanpa plasebo cocok,,
+11,molase,820,tanpa plasebo cocok,,
+11,molase,828,tanpa plasebo cocok,,
+11,molase,836,tanpa plasebo cocok,,
+11,molase,844,tanpa plasebo cocok,,
+11,molase,852,tanpa plasebo cocok,,
+11,molase,860,tanpa plasebo cocok,,
+11,molase,868,tanpa plasebo cocok,,
+11,molase,876,tanpa plasebo cocok,,
+11,molase,884,tanpa plasebo cocok,,
+11,molase,892,tanpa plasebo cocok,,
+11,molase,900,tanpa plasebo cocok,,
+11,molase,908,tanpa plasebo cocok,,
+11,molase,916,tanpa plasebo cocok,,
+11,molase,924,tanpa plasebo cocok,,
+11,molase,932,tanpa plasebo cocok,,
+11,molase,940,tanpa plasebo cocok,,
+11,molase,948,tanpa plasebo cocok,,
+11,molase,956,tanpa plasebo cocok,,
+11,molase,964,tanpa plasebo cocok,,
+11,molase,972,tanpa plasebo cocok,,
+11,molase,980,tanpa plasebo cocok,,
+11,molase,988,tanpa plasebo cocok,,
+11,molase,996,tanpa plasebo cocok,,
+11,molase,1004,tanpa plasebo cocok,,
+11,molase,1012,tanpa plasebo cocok,,
+11,molase,1020,tanpa plasebo cocok,,
+11,molase,1028,tanpa plasebo cocok,,
+11,molase,1036,tanpa plasebo cocok,,
+11,molase,1044,tanpa plasebo cocok,,
+11,molase,1052,tanpa plasebo cocok,,
+11,molase,1060,tanpa plasebo cocok,,
+11,molase,1068,tanpa plasebo cocok,,
+11,molase,1076,tanpa plasebo cocok,,
+11,molase,1084,tanpa plasebo cocok,,
+11,molase,1092,tanpa plasebo cocok,,
+11,molase,1100,tanpa plasebo cocok,,
+11,molase,1108,tanpa plasebo cocok,,
+11,molase,1116,tanpa plasebo cocok,,
+11,molase,1124,tanpa plasebo cocok,,
+11,molase,1132,tanpa plasebo cocok,,
+11,molase,1140,tanpa plasebo cocok,,
+11,molase,1148,tanpa plasebo cocok,,
+11,molase,1156,tanpa plasebo cocok,,
+11,molase,1164,tanpa plasebo cocok,,
+11,molase,1172,tanpa plasebo cocok,,
+11,molase,1180,tanpa plasebo cocok,,
+11,molase,1188,tanpa plasebo cocok,,
+11,molase,1196,tanpa plasebo cocok,,
+11,molase,1204,tanpa plasebo cocok,,
+11,molase,1212,tanpa plasebo cocok,,
+11,molase,1220,tanpa plasebo cocok,,
+11,molase,1228,tanpa plasebo cocok,,
+11,molase,1236,tanpa plasebo cocok,,
+11,molase,1244,tanpa plasebo cocok,,
+11,molase,1252,tanpa plasebo cocok,,
+11,molase,1260,tanpa plasebo cocok,,
+11,molase,1268,tanpa plasebo cocok,,
+11,molase,1276,tanpa plasebo cocok,,
+11,molase,1284,tanpa plasebo cocok,,
+11,molase,1292,tanpa plasebo cocok,,
+11,molase,1300,tanpa plasebo cocok,,
+11,molase,1308,tanpa plasebo cocok,,
+11,molase,1316,tanpa plasebo cocok,,
+11,molase,1324,tanpa plasebo cocok,,
+11,molase,1332,tanpa plasebo cocok,,
+11,molase,1340,tanpa plasebo cocok,,
+11,molase,1348,tanpa plasebo cocok,,
+11,molase,1356,tanpa plasebo cocok,,
+11,molase,1364,terpotong ujung data,,
+12,nahco3,0,terpotong ujung data,,
+12,nahco3,16,tanpa plasebo cocok,,
+12,nahco3,32,tanpa plasebo cocok,,
+12,nahco3,48,tanpa plasebo cocok,,
+12,nahco3,64,tanpa plasebo cocok,,
+12,nahco3,80,tanpa plasebo cocok,,
+12,nahco3,96,tanpa plasebo cocok,,
+12,nahco3,112,tanpa plasebo cocok,,
+12,nahco3,128,tanpa plasebo cocok,,
+12,nahco3,144,tanpa plasebo cocok,,
+12,nahco3,160,tanpa plasebo cocok,,
+12,nahco3,176,tanpa plasebo cocok,,
+12,nahco3,192,tanpa plasebo cocok,,
+12,nahco3,208,tanpa plasebo cocok,,
+12,nahco3,224,tanpa plasebo cocok,,
+12,nahco3,240,tanpa plasebo cocok,,
+12,nahco3,256,tanpa plasebo cocok,,
+12,nahco3,272,tanpa plasebo cocok,,
+12,nahco3,279,tanpa plasebo cocok,,
+12,nahco3,288,tanpa plasebo cocok,,
+12,nahco3,304,tanpa plasebo cocok,,
+12,nahco3,320,tanpa plasebo cocok,,
+12,nahco3,336,tanpa plasebo cocok,,
+12,nahco3,352,tanpa plasebo cocok,,
+12,nahco3,368,dipakai,5.0,True
+12,nahco3,384,dipakai,5.0,True
+12,nahco3,400,dipakai,5.0,True
+12,nahco3,416,dipakai,5.0,True
+12,nahco3,432,dipakai,5.0,True
+12,nahco3,448,dipakai,5.0,True
+12,nahco3,464,dipakai,14.0,True
+12,nahco3,480,dipakai,14.0,True
+12,nahco3,496,dipakai,14.0,True
+12,nahco3,512,dipakai,14.0,True
+12,nahco3,528,dipakai,14.0,True
+12,nahco3,544,dipakai,14.0,True
+12,nahco3,944,dipakai,27.0,True
+12,nahco3,960,dipakai,28.0,True
+12,nahco3,976,dipakai,28.0,True
+12,nahco3,1535,dipakai,28.0,False
+12,alga,0,terpotong ujung data,,
+12,alga,8,tanpa plasebo cocok,,
+12,alga,16,tanpa plasebo cocok,,
+12,alga,24,tanpa plasebo cocok,,
+12,alga,32,tanpa plasebo cocok,,
+12,alga,40,tanpa plasebo cocok,,
+12,alga,48,tanpa plasebo cocok,,
+12,alga,56,tanpa plasebo cocok,,
+12,alga,64,tanpa plasebo cocok,,
+12,alga,72,tanpa plasebo cocok,,
+12,alga,80,tanpa plasebo cocok,,
+12,alga,88,tanpa plasebo cocok,,
+12,alga,96,tanpa plasebo cocok,,
+12,alga,104,tanpa plasebo cocok,,
+12,alga,112,tanpa plasebo cocok,,
+12,alga,120,tanpa plasebo cocok,,
+12,alga,1535,dipakai,28.0,False
+12,molase,3,terpotong ujung data,,
+12,molase,7,tanpa plasebo cocok,,
+12,molase,12,tanpa plasebo cocok,,
+12,molase,16,tanpa plasebo cocok,,
+12,molase,20,tanpa plasebo cocok,,
+12,molase,24,tanpa plasebo cocok,,
+12,molase,28,tanpa plasebo cocok,,
+12,molase,32,tanpa plasebo cocok,,
+12,molase,36,tanpa plasebo cocok,,
+12,molase,40,tanpa plasebo cocok,,
+12,molase,44,tanpa plasebo cocok,,
+12,molase,48,tanpa plasebo cocok,,
+12,molase,52,tanpa plasebo cocok,,
+12,molase,56,tanpa plasebo cocok,,
+12,molase,60,tanpa plasebo cocok,,
+12,molase,64,tanpa plasebo cocok,,
+12,molase,68,tanpa plasebo cocok,,
+12,molase,72,tanpa plasebo cocok,,
+12,molase,76,tanpa plasebo cocok,,
+12,molase,80,tanpa plasebo cocok,,
+12,molase,84,tanpa plasebo cocok,,
+12,molase,88,tanpa plasebo cocok,,
+12,molase,92,tanpa plasebo cocok,,
+12,molase,96,tanpa plasebo cocok,,
+12,molase,100,tanpa plasebo cocok,,
+12,molase,104,tanpa plasebo cocok,,
+12,molase,108,tanpa plasebo cocok,,
+12,molase,112,tanpa plasebo cocok,,
+12,molase,116,tanpa plasebo cocok,,
+12,molase,120,tanpa plasebo cocok,,
+12,molase,124,tanpa plasebo cocok,,
+12,molase,128,tanpa plasebo cocok,,
+12,molase,132,tanpa plasebo cocok,,
+12,molase,136,tanpa plasebo cocok,,
+12,molase,140,tanpa plasebo cocok,,
+12,molase,144,tanpa plasebo cocok,,
+12,molase,148,tanpa plasebo cocok,,
+12,molase,152,tanpa plasebo cocok,,
+12,molase,156,tanpa plasebo cocok,,
+12,molase,160,tanpa plasebo cocok,,
+12,molase,164,tanpa plasebo cocok,,
+12,molase,168,tanpa plasebo cocok,,
+12,molase,172,tanpa plasebo cocok,,
+12,molase,176,tanpa plasebo cocok,,
+12,molase,180,tanpa plasebo cocok,,
+12,molase,184,tanpa plasebo cocok,,
+12,molase,188,tanpa plasebo cocok,,
+12,molase,192,tanpa plasebo cocok,,
+12,molase,196,tanpa plasebo cocok,,
+12,molase,200,tanpa plasebo cocok,,
+12,molase,204,tanpa plasebo cocok,,
+12,molase,208,tanpa plasebo cocok,,
+12,molase,212,tanpa plasebo cocok,,
+12,molase,216,tanpa plasebo cocok,,
+12,molase,220,tanpa plasebo cocok,,
+12,molase,224,tanpa plasebo cocok,,
+12,molase,228,tanpa plasebo cocok,,
+12,molase,232,tanpa plasebo cocok,,
+12,molase,236,tanpa plasebo cocok,,
+12,molase,240,tanpa plasebo cocok,,
+12,molase,244,tanpa plasebo cocok,,
+12,molase,248,tanpa plasebo cocok,,
+12,molase,252,tanpa plasebo cocok,,
+12,molase,256,tanpa plasebo cocok,,
+12,molase,260,tanpa plasebo cocok,,
+12,molase,264,tanpa plasebo cocok,,
+12,molase,270,tanpa plasebo cocok,,
+12,molase,276,tanpa plasebo cocok,,
+12,molase,279,tanpa plasebo cocok,,
+12,molase,283,tanpa plasebo cocok,,
+12,molase,287,tanpa plasebo cocok,,
+12,molase,292,tanpa plasebo cocok,,
+12,molase,296,tanpa plasebo cocok,,
+12,molase,300,tanpa plasebo cocok,,
+12,molase,304,tanpa plasebo cocok,,
+12,molase,308,tanpa plasebo cocok,,
+12,molase,312,tanpa plasebo cocok,,
+12,molase,316,tanpa plasebo cocok,,
+12,molase,320,tanpa plasebo cocok,,
+12,molase,324,tanpa plasebo cocok,,
+12,molase,328,tanpa plasebo cocok,,
+12,molase,332,tanpa plasebo cocok,,
+12,molase,336,tanpa plasebo cocok,,
+12,molase,340,tanpa plasebo cocok,,
+12,molase,344,tanpa plasebo cocok,,
+12,molase,348,tanpa plasebo cocok,,
+12,molase,352,tanpa plasebo cocok,,
+12,molase,356,tanpa plasebo cocok,,
+12,molase,360,tanpa plasebo cocok,,
+12,molase,364,dipakai,3.0,True
+12,molase,368,dipakai,5.0,True
+12,molase,372,dipakai,5.0,True
+12,molase,376,dipakai,4.0,True
+12,molase,380,dipakai,5.0,True
+12,molase,384,dipakai,5.0,True
+12,molase,388,dipakai,5.0,True
+12,molase,392,dipakai,5.0,True
+12,molase,396,dipakai,5.0,True
+12,molase,400,dipakai,5.0,True
+12,molase,404,dipakai,5.0,True
+12,molase,408,dipakai,5.0,True
+12,molase,412,dipakai,5.0,True
+12,molase,416,dipakai,5.0,True
+12,molase,420,dipakai,5.0,True
+12,molase,424,dipakai,5.0,True
+12,molase,428,dipakai,5.0,True
+12,molase,432,dipakai,5.0,True
+12,molase,436,dipakai,5.0,True
+12,molase,440,dipakai,5.0,True
+12,molase,444,dipakai,5.0,True
+12,molase,448,dipakai,5.0,True
+12,molase,452,dipakai,5.0,True
+12,molase,456,dipakai,9.0,True
+12,molase,461,dipakai,14.0,True
+12,molase,464,dipakai,14.0,True
+12,molase,468,dipakai,14.0,True
+12,molase,472,dipakai,14.0,True
+12,molase,476,dipakai,14.0,True
+12,molase,480,dipakai,14.0,True
+12,molase,484,dipakai,14.0,True
+12,molase,488,dipakai,14.0,True
+12,molase,492,dipakai,14.0,True
+12,molase,496,dipakai,14.0,True
+12,molase,500,dipakai,14.0,True
+12,molase,504,dipakai,14.0,True
+12,molase,508,dipakai,14.0,True
+12,molase,512,dipakai,14.0,True
+12,molase,516,dipakai,14.0,True
+12,molase,520,dipakai,14.0,True
+12,molase,524,dipakai,14.0,True
+12,molase,528,dipakai,14.0,True
+12,molase,532,dipakai,14.0,True
+12,molase,536,dipakai,14.0,True
+12,molase,540,dipakai,14.0,True
+12,molase,544,dipakai,14.0,True
+12,molase,548,dipakai,14.0,False
+12,molase,944,dipakai,27.0,True
+12,molase,948,dipakai,28.0,True
+12,molase,952,dipakai,28.0,True
+12,molase,956,dipakai,27.0,True
+12,molase,960,dipakai,28.0,True
+12,molase,964,dipakai,28.0,True
+12,molase,968,dipakai,28.0,True
+12,molase,972,dipakai,28.0,True
+12,molase,976,dipakai,28.0,True
+12,molase,980,dipakai,28.0,True
+12,molase,984,dipakai,28.0,True
+12,molase,988,dipakai,27.0,False
+12,molase,1535,dipakai,28.0,False
+13,nahco3,2,terpotong ujung data,,
+13,nahco3,6,dipakai,5.0,True
+13,nahco3,24,dipakai,5.0,True
+13,nahco3,112,dipakai,9.0,False
+13,nahco3,581,dipakai,16.0,False
+13,alga,2,terpotong ujung data,,
+13,alga,272,dipakai,18.0,False
+13,alga,344,dipakai,5.0,False
+13,alga,440,dipakai,5.0,False
+13,alga,484,dipakai,13.0,False
+13,alga,536,dipakai,14.0,False
+13,alga,581,dipakai,16.0,False
+13,molase,0,terpotong ujung data,,
+13,molase,6,dipakai,5.0,True
+13,molase,11,dipakai,5.0,True
+13,molase,15,dipakai,5.0,True
+13,molase,20,dipakai,5.0,True
+13,molase,24,dipakai,5.0,True
+13,molase,28,dipakai,5.0,False
+13,molase,581,dipakai,16.0,False
+14,nahco3,277,dipakai,14.0,True
+14,nahco3,280,dipakai,14.0,True
+14,nahco3,284,dipakai,14.0,True
+14,nahco3,288,dipakai,14.0,True
+14,nahco3,292,dipakai,14.0,True
+14,nahco3,296,dipakai,14.0,True
+14,nahco3,300,dipakai,14.0,True
+14,nahco3,304,dipakai,14.0,True
+14,nahco3,308,dipakai,14.0,True
+14,nahco3,312,dipakai,14.0,True
+14,nahco3,316,dipakai,14.0,True
+14,nahco3,320,dipakai,14.0,True
+14,nahco3,324,dipakai,10.0,True
+14,nahco3,328,dipakai,6.0,True
+14,nahco3,332,dipakai,5.0,True
+14,nahco3,336,dipakai,5.0,True
+14,nahco3,340,dipakai,5.0,True
+14,nahco3,344,dipakai,5.0,True
+14,nahco3,348,dipakai,5.0,True
+14,nahco3,352,dipakai,5.0,True
+14,nahco3,356,dipakai,5.0,True
+14,nahco3,360,dipakai,5.0,True
+14,nahco3,364,dipakai,5.0,True
+14,nahco3,368,dipakai,5.0,True
+14,nahco3,372,dipakai,5.0,True
+14,nahco3,376,dipakai,5.0,True
+14,nahco3,380,dipakai,5.0,True
+14,nahco3,384,dipakai,5.0,True
+14,nahco3,388,dipakai,4.0,True
+14,nahco3,392,dipakai,5.0,True
+14,nahco3,396,dipakai,5.0,True
+14,nahco3,400,dipakai,4.0,True
+14,nahco3,404,dipakai,5.0,True
+14,nahco3,408,dipakai,5.0,True
+14,nahco3,412,dipakai,4.0,True
+14,nahco3,416,dipakai,5.0,True
+14,nahco3,420,dipakai,1.0,True
+14,nahco3,424,tanpa plasebo cocok,,
+14,nahco3,428,tanpa plasebo cocok,,
+14,nahco3,432,tanpa plasebo cocok,,
+14,nahco3,436,tanpa plasebo cocok,,
+14,nahco3,440,tanpa plasebo cocok,,
+14,nahco3,444,tanpa plasebo cocok,,
+14,nahco3,448,tanpa plasebo cocok,,
+14,nahco3,452,tanpa plasebo cocok,,
+14,nahco3,456,tanpa plasebo cocok,,
+14,nahco3,460,tanpa plasebo cocok,,
+14,nahco3,464,tanpa plasebo cocok,,
+14,nahco3,468,tanpa plasebo cocok,,
+14,nahco3,472,tanpa plasebo cocok,,
+14,nahco3,476,tanpa plasebo cocok,,
+14,nahco3,480,tanpa plasebo cocok,,
+14,nahco3,484,tanpa plasebo cocok,,
+14,nahco3,488,tanpa plasebo cocok,,
+14,nahco3,492,tanpa plasebo cocok,,
+14,nahco3,496,tanpa plasebo cocok,,
+14,nahco3,500,tanpa plasebo cocok,,
+14,nahco3,504,tanpa plasebo cocok,,
+14,nahco3,508,tanpa plasebo cocok,,
+14,nahco3,512,tanpa plasebo cocok,,
+14,nahco3,516,tanpa plasebo cocok,,
+14,nahco3,520,tanpa plasebo cocok,,
+14,nahco3,524,tanpa plasebo cocok,,
+14,nahco3,528,tanpa plasebo cocok,,
+14,nahco3,532,tanpa plasebo cocok,,
+14,nahco3,536,tanpa plasebo cocok,,
+14,nahco3,540,tanpa plasebo cocok,,
+14,nahco3,544,tanpa plasebo cocok,,
+14,nahco3,548,tanpa plasebo cocok,,
+14,nahco3,552,tanpa plasebo cocok,,
+14,nahco3,556,tanpa plasebo cocok,,
+14,nahco3,560,tanpa plasebo cocok,,
+14,nahco3,564,tanpa plasebo cocok,,
+14,nahco3,568,tanpa plasebo cocok,,
+14,nahco3,572,tanpa plasebo cocok,,
+14,nahco3,576,tanpa plasebo cocok,,
+14,nahco3,580,tanpa plasebo cocok,,
+14,nahco3,584,tanpa plasebo cocok,,
+14,nahco3,588,tanpa plasebo cocok,,
+14,nahco3,592,tanpa plasebo cocok,,
+14,nahco3,596,tanpa plasebo cocok,,
+14,nahco3,600,tanpa plasebo cocok,,
+14,nahco3,604,tanpa plasebo cocok,,
+14,nahco3,608,tanpa plasebo cocok,,
+14,nahco3,612,tanpa plasebo cocok,,
+14,nahco3,616,tanpa plasebo cocok,,
+14,nahco3,620,tanpa plasebo cocok,,
+14,nahco3,624,tanpa plasebo cocok,,
+14,nahco3,628,tanpa plasebo cocok,,
+14,nahco3,632,tanpa plasebo cocok,,
+14,nahco3,636,tanpa plasebo cocok,,
+14,nahco3,640,tanpa plasebo cocok,,
+14,nahco3,644,tanpa plasebo cocok,,
+14,nahco3,648,tanpa plasebo cocok,,
+14,nahco3,652,tanpa plasebo cocok,,
+14,nahco3,656,tanpa plasebo cocok,,
+14,nahco3,660,tanpa plasebo cocok,,
+14,nahco3,664,tanpa plasebo cocok,,
+14,nahco3,668,tanpa plasebo cocok,,
+14,nahco3,672,tanpa plasebo cocok,,
+14,nahco3,676,tanpa plasebo cocok,,
+14,nahco3,680,tanpa plasebo cocok,,
+14,nahco3,684,tanpa plasebo cocok,,
+14,nahco3,688,tanpa plasebo cocok,,
+14,nahco3,692,tanpa plasebo cocok,,
+14,nahco3,696,tanpa plasebo cocok,,
+14,nahco3,700,tanpa plasebo cocok,,
+14,nahco3,704,tanpa plasebo cocok,,
+14,nahco3,708,tanpa plasebo cocok,,
+14,nahco3,712,tanpa plasebo cocok,,
+14,nahco3,716,tanpa plasebo cocok,,
+14,nahco3,720,tanpa plasebo cocok,,
+14,nahco3,724,tanpa plasebo cocok,,
+14,nahco3,728,tanpa plasebo cocok,,
+14,nahco3,732,tanpa plasebo cocok,,
+14,nahco3,736,tanpa plasebo cocok,,
+14,nahco3,740,tanpa plasebo cocok,,
+14,nahco3,744,tanpa plasebo cocok,,
+14,nahco3,748,tanpa plasebo cocok,,
+14,nahco3,752,tanpa plasebo cocok,,
+14,nahco3,756,tanpa plasebo cocok,,
+14,nahco3,760,tanpa plasebo cocok,,
+14,nahco3,764,tanpa plasebo cocok,,
+14,nahco3,768,tanpa plasebo cocok,,
+14,nahco3,772,tanpa plasebo cocok,,
+14,nahco3,776,tanpa plasebo cocok,,
+14,nahco3,780,tanpa plasebo cocok,,
+14,nahco3,784,tanpa plasebo cocok,,
+14,nahco3,788,tanpa plasebo cocok,,
+14,nahco3,792,tanpa plasebo cocok,,
+14,nahco3,796,tanpa plasebo cocok,,
+14,nahco3,800,tanpa plasebo cocok,,
+14,nahco3,804,tanpa plasebo cocok,,
+14,nahco3,808,tanpa plasebo cocok,,
+14,nahco3,812,tanpa plasebo cocok,,
+14,nahco3,816,tanpa plasebo cocok,,
+14,nahco3,820,tanpa plasebo cocok,,
+14,nahco3,824,tanpa plasebo cocok,,
+14,nahco3,828,tanpa plasebo cocok,,
+14,nahco3,832,tanpa plasebo cocok,,
+14,nahco3,836,tanpa plasebo cocok,,
+14,nahco3,840,tanpa plasebo cocok,,
+14,nahco3,844,tanpa plasebo cocok,,
+14,nahco3,848,tanpa plasebo cocok,,
+14,nahco3,852,tanpa plasebo cocok,,
+14,nahco3,856,tanpa plasebo cocok,,
+14,nahco3,860,tanpa plasebo cocok,,
+14,nahco3,864,tanpa plasebo cocok,,
+14,nahco3,868,tanpa plasebo cocok,,
+14,nahco3,872,tanpa plasebo cocok,,
+14,nahco3,876,tanpa plasebo cocok,,
+14,nahco3,880,tanpa plasebo cocok,,
+14,nahco3,884,tanpa plasebo cocok,,
+14,nahco3,888,tanpa plasebo cocok,,
+14,nahco3,892,tanpa plasebo cocok,,
+14,nahco3,896,tanpa plasebo cocok,,
+14,nahco3,900,tanpa plasebo cocok,,
+14,nahco3,904,tanpa plasebo cocok,,
+14,nahco3,908,tanpa plasebo cocok,,
+14,nahco3,912,tanpa plasebo cocok,,
+14,nahco3,916,tanpa plasebo cocok,,
+14,nahco3,920,tanpa plasebo cocok,,
+14,nahco3,924,tanpa plasebo cocok,,
+14,nahco3,928,tanpa plasebo cocok,,
+14,nahco3,932,tanpa plasebo cocok,,
+14,nahco3,936,tanpa plasebo cocok,,
+14,nahco3,940,tanpa plasebo cocok,,
+14,nahco3,944,tanpa plasebo cocok,,
+14,nahco3,948,tanpa plasebo cocok,,
+14,nahco3,952,tanpa plasebo cocok,,
+14,nahco3,956,tanpa plasebo cocok,,
+14,nahco3,960,tanpa plasebo cocok,,
+14,nahco3,964,tanpa plasebo cocok,,
+14,nahco3,968,tanpa plasebo cocok,,
+14,nahco3,972,tanpa plasebo cocok,,
+14,nahco3,976,tanpa plasebo cocok,,
+14,nahco3,980,tanpa plasebo cocok,,
+14,nahco3,984,tanpa plasebo cocok,,
+14,nahco3,988,tanpa plasebo cocok,,
+14,nahco3,992,tanpa plasebo cocok,,
+14,nahco3,996,tanpa plasebo cocok,,
+14,nahco3,1000,tanpa plasebo cocok,,
+14,nahco3,1004,tanpa plasebo cocok,,
+14,nahco3,1008,tanpa plasebo cocok,,
+14,nahco3,1012,tanpa plasebo cocok,,
+14,nahco3,1016,tanpa plasebo cocok,,
+14,nahco3,1020,tanpa plasebo cocok,,
+14,nahco3,1024,tanpa plasebo cocok,,
+14,nahco3,1028,tanpa plasebo cocok,,
+14,nahco3,1032,tanpa plasebo cocok,,
+14,nahco3,1036,tanpa plasebo cocok,,
+14,nahco3,1040,tanpa plasebo cocok,,
+14,nahco3,1044,tanpa plasebo cocok,,
+14,nahco3,1048,tanpa plasebo cocok,,
+14,nahco3,1052,tanpa plasebo cocok,,
+14,nahco3,1056,tanpa plasebo cocok,,
+14,nahco3,1060,tanpa plasebo cocok,,
+14,nahco3,1064,tanpa plasebo cocok,,
+14,nahco3,1068,tanpa plasebo cocok,,
+14,nahco3,1072,tanpa plasebo cocok,,
+14,nahco3,1076,tanpa plasebo cocok,,
+14,nahco3,1080,tanpa plasebo cocok,,
+14,nahco3,1084,tanpa plasebo cocok,,
+14,nahco3,1088,tanpa plasebo cocok,,
+14,nahco3,1092,tanpa plasebo cocok,,
+14,nahco3,1096,tanpa plasebo cocok,,
+14,nahco3,1100,tanpa plasebo cocok,,
+14,nahco3,1104,tanpa plasebo cocok,,
+14,nahco3,1108,tanpa plasebo cocok,,
+14,nahco3,1112,tanpa plasebo cocok,,
+14,nahco3,1116,tanpa plasebo cocok,,
+14,nahco3,1120,tanpa plasebo cocok,,
+14,nahco3,1124,tanpa plasebo cocok,,
+14,nahco3,1128,tanpa plasebo cocok,,
+14,nahco3,1132,tanpa plasebo cocok,,
+14,nahco3,1136,tanpa plasebo cocok,,
+14,nahco3,1140,tanpa plasebo cocok,,
+14,nahco3,1144,tanpa plasebo cocok,,
+14,nahco3,1148,tanpa plasebo cocok,,
+14,nahco3,1152,tanpa plasebo cocok,,
+14,nahco3,1156,tanpa plasebo cocok,,
+14,nahco3,1160,tanpa plasebo cocok,,
+14,nahco3,1164,tanpa plasebo cocok,,
+14,nahco3,1168,tanpa plasebo cocok,,
+14,nahco3,1172,tanpa plasebo cocok,,
+14,nahco3,1176,tanpa plasebo cocok,,
+14,nahco3,1180,tanpa plasebo cocok,,
+14,nahco3,1184,tanpa plasebo cocok,,
+14,nahco3,1188,tanpa plasebo cocok,,
+14,nahco3,1192,tanpa plasebo cocok,,
+14,nahco3,1196,tanpa plasebo cocok,,
+14,nahco3,1200,tanpa plasebo cocok,,
+14,nahco3,1204,tanpa plasebo cocok,,
+14,nahco3,1208,tanpa plasebo cocok,,
+14,nahco3,1212,tanpa plasebo cocok,,
+14,nahco3,1216,tanpa plasebo cocok,,
+14,nahco3,1220,tanpa plasebo cocok,,
+14,nahco3,1224,tanpa plasebo cocok,,
+14,nahco3,1228,tanpa plasebo cocok,,
+14,nahco3,1232,tanpa plasebo cocok,,
+14,nahco3,1236,tanpa plasebo cocok,,
+14,nahco3,1240,tanpa plasebo cocok,,
+14,nahco3,1244,tanpa plasebo cocok,,
+14,nahco3,1248,tanpa plasebo cocok,,
+14,nahco3,1252,tanpa plasebo cocok,,
+14,nahco3,1256,tanpa plasebo cocok,,
+14,nahco3,1260,tanpa plasebo cocok,,
+14,nahco3,1264,tanpa plasebo cocok,,
+14,nahco3,1268,tanpa plasebo cocok,,
+14,nahco3,1272,tanpa plasebo cocok,,
+14,nahco3,1276,tanpa plasebo cocok,,
+14,nahco3,1280,tanpa plasebo cocok,,
+14,nahco3,1284,tanpa plasebo cocok,,
+14,nahco3,1288,tanpa plasebo cocok,,
+14,nahco3,1292,terpotong ujung data,,
+14,alga,277,dipakai,14.0,True
+14,alga,280,dipakai,14.0,True
+14,alga,288,dipakai,14.0,True
+14,alga,296,dipakai,14.0,True
+14,alga,304,dipakai,14.0,True
+14,alga,312,dipakai,14.0,True
+14,alga,320,dipakai,14.0,True
+14,alga,328,dipakai,6.0,True
+14,alga,336,dipakai,5.0,True
+14,alga,344,dipakai,5.0,True
+14,alga,352,dipakai,5.0,True
+14,alga,360,dipakai,5.0,True
+14,alga,368,dipakai,5.0,True
+14,alga,376,dipakai,5.0,True
+14,alga,384,dipakai,5.0,True
+14,alga,392,dipakai,5.0,True
+14,alga,400,dipakai,4.0,True
+14,alga,408,dipakai,5.0,True
+14,alga,416,dipakai,5.0,True
+14,alga,424,tanpa plasebo cocok,,
+14,molase,277,dipakai,14.0,True
+14,molase,288,dipakai,14.0,True
+14,molase,304,dipakai,14.0,True
+14,molase,320,dipakai,14.0,True
+14,molase,336,dipakai,5.0,True
+14,molase,352,dipakai,5.0,True
+14,molase,368,dipakai,5.0,True
+14,molase,384,dipakai,5.0,True
+14,molase,400,dipakai,4.0,True
+14,molase,416,dipakai,5.0,True
+14,molase,432,tanpa plasebo cocok,,
+14,molase,448,tanpa plasebo cocok,,
+14,molase,464,tanpa plasebo cocok,,
+14,molase,480,tanpa plasebo cocok,,
+14,molase,496,tanpa plasebo cocok,,
+14,molase,512,tanpa plasebo cocok,,
+14,molase,528,tanpa plasebo cocok,,
+14,molase,544,tanpa plasebo cocok,,
+14,molase,560,tanpa plasebo cocok,,
+14,molase,576,tanpa plasebo cocok,,
+14,molase,592,tanpa plasebo cocok,,
+14,molase,608,tanpa plasebo cocok,,
+14,molase,624,tanpa plasebo cocok,,
+14,molase,640,tanpa plasebo cocok,,
+14,molase,656,tanpa plasebo cocok,,
+14,molase,672,tanpa plasebo cocok,,
+14,molase,688,tanpa plasebo cocok,,
+14,molase,704,tanpa plasebo cocok,,
+14,molase,720,tanpa plasebo cocok,,
+14,molase,736,tanpa plasebo cocok,,
+14,molase,752,tanpa plasebo cocok,,
+14,molase,768,tanpa plasebo cocok,,
+14,molase,784,tanpa plasebo cocok,,
+14,molase,800,tanpa plasebo cocok,,
+14,molase,816,tanpa plasebo cocok,,
+14,molase,832,tanpa plasebo cocok,,
+14,molase,848,tanpa plasebo cocok,,
+14,molase,864,tanpa plasebo cocok,,
+14,molase,880,tanpa plasebo cocok,,
+14,molase,896,tanpa plasebo cocok,,
+14,molase,912,tanpa plasebo cocok,,
+14,molase,928,tanpa plasebo cocok,,
+14,molase,944,tanpa plasebo cocok,,
+14,molase,960,tanpa plasebo cocok,,
+14,molase,976,tanpa plasebo cocok,,
+14,molase,992,tanpa plasebo cocok,,
+14,molase,1008,tanpa plasebo cocok,,
+14,molase,1024,tanpa plasebo cocok,,
+14,molase,1040,tanpa plasebo cocok,,
+14,molase,1056,tanpa plasebo cocok,,
+14,molase,1072,tanpa plasebo cocok,,
+14,molase,1088,tanpa plasebo cocok,,
+14,molase,1104,tanpa plasebo cocok,,
+14,molase,1120,tanpa plasebo cocok,,
+14,molase,1136,tanpa plasebo cocok,,
+14,molase,1152,tanpa plasebo cocok,,
+14,molase,1168,tanpa plasebo cocok,,
+14,molase,1184,tanpa plasebo cocok,,
+14,molase,1200,tanpa plasebo cocok,,
+14,molase,1216,tanpa plasebo cocok,,
+14,molase,1232,tanpa plasebo cocok,,
+14,molase,1248,tanpa plasebo cocok,,
+14,molase,1264,tanpa plasebo cocok,,
+14,molase,1280,tanpa plasebo cocok,,
+16,nahco3,8,tanpa plasebo cocok,,
+16,nahco3,16,dipakai,1.0,True
+16,nahco3,24,dipakai,5.0,True
+16,nahco3,32,dipakai,5.0,True
+16,nahco3,40,dipakai,5.0,True
+16,nahco3,48,dipakai,5.0,True
+16,nahco3,56,dipakai,5.0,True
+16,nahco3,64,dipakai,5.0,True
+16,nahco3,72,dipakai,5.0,True
+16,nahco3,80,dipakai,5.0,True
+16,nahco3,88,dipakai,5.0,True
+16,nahco3,96,dipakai,5.0,True
+16,nahco3,104,dipakai,5.0,True
+16,nahco3,112,dipakai,10.0,True
+16,nahco3,120,dipakai,14.0,True
+16,nahco3,128,dipakai,14.0,True
+16,nahco3,136,dipakai,14.0,True
+16,nahco3,144,dipakai,14.0,True
+16,nahco3,152,dipakai,14.0,True
+16,nahco3,160,dipakai,14.0,True
+16,nahco3,168,dipakai,14.0,True
+16,nahco3,176,dipakai,14.0,True
+16,nahco3,184,dipakai,14.0,True
+16,nahco3,192,dipakai,14.0,True
+16,nahco3,200,dipakai,14.0,True
+16,nahco3,203,dipakai,14.0,False
+16,alga,8,tanpa plasebo cocok,,
+16,alga,16,dipakai,1.0,True
+16,alga,24,dipakai,5.0,True
+16,alga,32,dipakai,5.0,True
+16,alga,40,dipakai,5.0,True
+16,alga,48,dipakai,5.0,True
+16,alga,56,dipakai,5.0,True
+16,alga,64,dipakai,5.0,True
+16,alga,72,dipakai,5.0,True
+16,alga,80,dipakai,5.0,True
+16,alga,88,dipakai,5.0,True
+16,alga,96,dipakai,5.0,True
+16,alga,104,dipakai,5.0,True
+16,alga,112,dipakai,10.0,True
+16,alga,120,dipakai,14.0,True
+16,alga,128,dipakai,14.0,True
+16,alga,136,dipakai,14.0,True
+16,alga,144,dipakai,14.0,True
+16,alga,152,dipakai,14.0,True
+16,alga,160,dipakai,14.0,True
+16,alga,168,dipakai,14.0,True
+16,alga,176,dipakai,14.0,True
+16,alga,184,dipakai,14.0,True
+16,alga,192,dipakai,14.0,True
+16,alga,200,dipakai,14.0,True
+16,alga,203,dipakai,14.0,False
+16,molase,8,tanpa plasebo cocok,,
+16,molase,16,dipakai,1.0,True
+16,molase,24,dipakai,5.0,True
+16,molase,32,dipakai,5.0,True
+16,molase,40,dipakai,5.0,True
+16,molase,48,dipakai,5.0,True
+16,molase,56,dipakai,5.0,True
+16,molase,64,dipakai,5.0,True
+16,molase,72,dipakai,5.0,True
+16,molase,80,dipakai,5.0,True
+16,molase,88,dipakai,5.0,True
+16,molase,96,dipakai,5.0,True
+16,molase,104,dipakai,5.0,True
+16,molase,112,dipakai,10.0,True
+16,molase,120,dipakai,14.0,True
+16,molase,128,dipakai,14.0,True
+16,molase,136,dipakai,14.0,True
+16,molase,144,dipakai,14.0,True
+16,molase,152,dipakai,14.0,True
+16,molase,160,dipakai,14.0,True
+16,molase,168,dipakai,14.0,True
+16,molase,176,dipakai,14.0,True
+16,molase,184,dipakai,14.0,True
+16,molase,192,dipakai,14.0,True
+16,molase,200,dipakai,14.0,True
+16,molase,203,dipakai,14.0,False

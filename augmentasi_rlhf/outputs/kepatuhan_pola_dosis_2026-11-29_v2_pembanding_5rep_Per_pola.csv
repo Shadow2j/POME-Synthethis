@@ -1,0 +1,81 @@
+versi,fitur,kejadian,pola_nyata,n_replikat,n_cek,n_lolos,akurasi_pct,akurasi_deteksi_pct,akurasi_arah_pct,akurasi_besar_pct,akurasi_durasi_pct,akurasi_netral_pct
+copula,cod,molase,tanpa efek,5,10,8,80.0,80.0,,,,80.0
+copula,cod,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+copula,do,sesi dosis,ada efek,5,20,7,35.0,20.0,80.0,20.0,20.0,
+copula,nh3,molase,ada efek,5,20,3,15.0,20.0,40.0,0.0,0.0,
+copula,nh3,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+copula,ph,NaHCO3,ada efek,5,20,2,10.0,0.0,20.0,20.0,0.0,
+copula,ph,sesi dosis,ada efek,5,20,2,10.0,20.0,20.0,0.0,0.0,
+copula,tds,NaHCO3,tanpa efek,5,10,8,80.0,80.0,,,,80.0
+copula,tds,sesi dosis,tanpa efek,5,10,7,70.0,60.0,,,,80.0
+copula,tss,sesi dosis,ada efek,5,20,5,25.0,20.0,60.0,0.0,20.0,
+difusi,cod,molase,tanpa efek,5,10,8,80.0,100.0,,,,60.0
+difusi,cod,sesi dosis,tanpa efek,5,10,10,100.0,100.0,,,,100.0
+difusi,do,sesi dosis,ada efek,5,20,3,15.0,0.0,20.0,20.0,20.0,
+difusi,nh3,molase,ada efek,5,20,0,0.0,0.0,0.0,0.0,0.0,
+difusi,nh3,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+difusi,ph,NaHCO3,ada efek,5,20,0,0.0,0.0,0.0,0.0,0.0,
+difusi,ph,sesi dosis,ada efek,5,20,2,10.0,0.0,20.0,20.0,0.0,
+difusi,tds,NaHCO3,tanpa efek,5,10,10,100.0,100.0,,,,100.0
+difusi,tds,sesi dosis,tanpa efek,5,10,9,90.0,80.0,,,,100.0
+difusi,tss,sesi dosis,ada efek,5,20,6,30.0,20.0,60.0,0.0,40.0,
+monodk,cod,molase,tanpa efek,5,10,8,80.0,80.0,,,,80.0
+monodk,cod,sesi dosis,tanpa efek,5,10,10,100.0,100.0,,,,100.0
+monodk,do,sesi dosis,ada efek,5,20,5,25.0,20.0,40.0,20.0,20.0,
+monodk,nh3,molase,ada efek,5,20,8,40.0,40.0,40.0,40.0,40.0,
+monodk,nh3,sesi dosis,tanpa efek,5,10,9,90.0,80.0,,,,100.0
+monodk,ph,NaHCO3,ada efek,5,20,9,45.0,20.0,100.0,20.0,40.0,
+monodk,ph,sesi dosis,ada efek,5,20,13,65.0,0.0,100.0,80.0,80.0,
+monodk,tds,NaHCO3,tanpa efek,5,10,8,80.0,100.0,,,,60.0
+monodk,tds,sesi dosis,tanpa efek,5,10,7,70.0,60.0,,,,80.0
+monodk,tss,sesi dosis,ada efek,5,20,2,10.0,0.0,20.0,0.0,20.0,
+timegan,cod,molase,tanpa efek,5,10,10,100.0,100.0,,,,100.0
+timegan,cod,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+timegan,do,sesi dosis,ada efek,5,20,9,45.0,40.0,80.0,20.0,40.0,
+timegan,nh3,molase,ada efek,5,20,7,35.0,0.0,80.0,60.0,0.0,
+timegan,nh3,sesi dosis,tanpa efek,5,10,7,70.0,60.0,,,,80.0
+timegan,ph,NaHCO3,ada efek,5,20,6,30.0,40.0,40.0,40.0,0.0,
+timegan,ph,sesi dosis,ada efek,5,20,3,15.0,20.0,20.0,20.0,0.0,
+timegan,tds,NaHCO3,tanpa efek,5,10,6,60.0,80.0,,,,40.0
+timegan,tds,sesi dosis,tanpa efek,5,10,5,50.0,60.0,,,,40.0
+timegan,tss,sesi dosis,ada efek,5,20,10,50.0,60.0,60.0,40.0,40.0,
+timevae_polos,cod,molase,tanpa efek,5,10,7,70.0,60.0,,,,80.0
+timevae_polos,cod,sesi dosis,tanpa efek,5,10,7,70.0,40.0,,,,100.0
+timevae_polos,do,sesi dosis,ada efek,5,20,16,80.0,100.0,100.0,60.0,60.0,
+timevae_polos,nh3,molase,ada efek,5,20,8,40.0,40.0,60.0,60.0,0.0,
+timevae_polos,nh3,sesi dosis,tanpa efek,5,10,8,80.0,60.0,,,,100.0
+timevae_polos,ph,NaHCO3,ada efek,5,20,0,0.0,0.0,0.0,0.0,0.0,
+timevae_polos,ph,sesi dosis,ada efek,5,20,0,0.0,0.0,0.0,0.0,0.0,
+timevae_polos,tds,NaHCO3,tanpa efek,5,10,6,60.0,100.0,,,,20.0
+timevae_polos,tds,sesi dosis,tanpa efek,5,10,5,50.0,80.0,,,,20.0
+timevae_polos,tss,sesi dosis,ada efek,5,20,7,35.0,20.0,100.0,0.0,20.0,
+v5k5,cod,molase,tanpa efek,5,10,6,60.0,80.0,,,,40.0
+v5k5,cod,sesi dosis,tanpa efek,5,10,3,30.0,40.0,,,,20.0
+v5k5,do,sesi dosis,ada efek,5,20,8,40.0,20.0,60.0,60.0,20.0,
+v5k5,nh3,molase,ada efek,5,20,5,25.0,20.0,60.0,20.0,0.0,
+v5k5,nh3,sesi dosis,tanpa efek,5,10,9,90.0,80.0,,,,100.0
+v5k5,ph,NaHCO3,ada efek,5,20,7,35.0,20.0,100.0,20.0,0.0,
+v5k5,ph,sesi dosis,ada efek,5,20,7,35.0,20.0,60.0,20.0,40.0,
+v5k5,tds,NaHCO3,tanpa efek,5,10,7,70.0,80.0,,,,60.0
+v5k5,tds,sesi dosis,tanpa efek,5,10,7,70.0,80.0,,,,60.0
+v5k5,tss,sesi dosis,ada efek,5,20,4,20.0,20.0,20.0,20.0,20.0,
+v8,cod,molase,tanpa efek,5,10,6,60.0,80.0,,,,40.0
+v8,cod,sesi dosis,tanpa efek,5,10,4,40.0,60.0,,,,20.0
+v8,do,sesi dosis,ada efek,5,20,6,30.0,20.0,40.0,40.0,20.0,
+v8,nh3,molase,ada efek,5,20,6,30.0,20.0,60.0,40.0,0.0,
+v8,nh3,sesi dosis,tanpa efek,5,10,8,80.0,60.0,,,,100.0
+v8,ph,NaHCO3,ada efek,5,20,13,65.0,60.0,100.0,80.0,20.0,
+v8,ph,sesi dosis,ada efek,5,20,10,50.0,40.0,80.0,40.0,40.0,
+v8,tds,NaHCO3,tanpa efek,5,10,6,60.0,60.0,,,,60.0
+v8,tds,sesi dosis,tanpa efek,5,10,6,60.0,60.0,,,,60.0
+v8,tss,sesi dosis,ada efek,5,20,7,35.0,20.0,60.0,40.0,20.0,
+var,cod,molase,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+var,cod,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+var,do,sesi dosis,ada efek,5,20,4,20.0,20.0,40.0,0.0,20.0,
+var,nh3,molase,ada efek,5,20,2,10.0,0.0,20.0,20.0,0.0,
+var,nh3,sesi dosis,tanpa efek,5,10,9,90.0,100.0,,,,80.0
+var,ph,NaHCO3,ada efek,5,20,3,15.0,0.0,40.0,20.0,0.0,
+var,ph,sesi dosis,ada efek,5,20,6,30.0,0.0,60.0,40.0,20.0,
+var,tds,NaHCO3,tanpa efek,5,10,2,20.0,20.0,,,,20.0
+var,tds,sesi dosis,tanpa efek,5,10,3,30.0,60.0,,,,0.0
+var,tss,sesi dosis,ada efek,5,20,3,15.0,20.0,40.0,0.0,0.0,

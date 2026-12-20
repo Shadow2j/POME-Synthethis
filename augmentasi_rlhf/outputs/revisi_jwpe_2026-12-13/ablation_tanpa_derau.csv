@@ -1,0 +1,2 @@
+generator,seed,auc_pembeda,dcr_rasio,jarak_acf,temporal_beda_bermakna,jarak_acf_monodk_cek,temporal_monodk_cek,keragaman_12_sensor
+monodknn,0,0.9992983884735392,10.305338795521337,0.3552385167732413,37,0.1772126786988822,9,0.8927625930090453

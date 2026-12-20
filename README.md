@@ -22,7 +22,8 @@ Isinya:
   - uji tanam efek dosis;
   - event study efek dosis dan baku mutu COD 350 mg/L.
 
-Repo ini berisi **kode saja**. Dataset, keluaran (`outputs/`), model terlatih, naskah docx, dan foto tidak ikut.
+Repo ini berisi kode, data sintetis sistem utama (5 seed), dan CSV sumber angka paper. Dataset kultivasi nyata, keluaran
+lain di `outputs/`, model terlatih, naskah docx, dan foto tidak ikut.
 
 ---
 
@@ -68,6 +69,28 @@ POME-Synthethis/
 
 K3 (molase berlebih) dan K15 (data tidak lengkap) selalu dikeluarkan. Untuk hasil paper, K5 diikutkan:
 set `TIMEVAE_PAKAI_K5=1`.
+
+### Data sintetis yang disertakan
+
+Data sintetis ada di `augmentasi_rlhf/outputs/`, satu berkas per seed (`synth_scale2000_m<seed>_filtered.csv`, seed 0–4):
+
+| Folder | Isi |
+|---|---|
+| `replikat_loco_campur_copula/` | **Ensemble Copula + TimeVAE Orde-1 (sistem utama)**: per seed 14 run sintetis, 7 dari Copula + 7 dari TimeVAE Orde-1 (dibangun `realisme_ensemble.py`) |
+| `replikat_loco_copula/` | komponen Gaussian copula, 14 run per seed |
+| `replikat_loco_monodk/` | komponen TimeVAE Orde-1, 14 run per seed |
+
+Satu baris = satu bin 15 menit. Kolom: `timestamp`, `run_id`, `kultur_asli` (kultivasi nyata yang menjadi acuan run itu),
+12 state (`cod`, `bod`, `toc`, `tss`, `ph`, `do`, `tds`, `nh3`, `water_temp`, `air_temp`, `humidity`, `solar_radiation`)
+dan 5 aksi (`aeration_level`, `nahco3_dose`, `algae_dose`, `molasses_dose`, `light_pwm`). Setiap run berasal dari model
+fold LOCO yang **tidak** memuat kultur uji; `_log.csv` mencatat fold sumber setiap run. Data ini dipakai untuk uji realisme
+5 seed (Tabel 5 paper).
+
+### CSV sumber angka paper
+
+CSV yang dibaca `docs/paper/buat_paper_jwpe_2026-12-13.py` ikut di `augmentasi_rlhf/outputs/` (termasuk subfolder
+`revisi_jwpe_2026-12-13/` dan `eda_pola_dosis_2026-12-09/`), sehingga angka paper bisa dicek tanpa menjalankan ulang
+pipeline. Prediksi treatment saat ini masih seed 0; versi 5 seed sedang dijalankan dan akan menggantikannya.
 
 ## 3. Instalasi
 

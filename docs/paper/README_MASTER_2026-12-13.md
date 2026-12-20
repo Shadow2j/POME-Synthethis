@@ -40,8 +40,8 @@ Kalau presentasinya berfokus ke **paper**, baca bagian **2**, **2b**, dan **9**.
 
 ## 2. Cerita paper dalam 2 menit
 
-**Judul:** *Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Copula + First-Order TimeVAE Ensemble,
-and the Limits of Dose-Response Learning in POME Microalgae Cultivation*
+**Judul:** *Copula + First-Order TimeVAE Ensemble: Synthetic Data Generation for Improving Treatment Prediction Models
+in Microalgae Cultivation Using POME-Based Media*
 
 **Target jurnal:** Journal of Water Process Engineering (JWPE, Elsevier).
 

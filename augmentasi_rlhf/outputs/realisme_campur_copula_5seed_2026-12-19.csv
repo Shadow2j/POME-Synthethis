@@ -1,0 +1,2 @@
+generator,n_seed,auc_pembeda,auc_pembeda_min,auc_pembeda_maks,dcr_rasio,dcr_rasio_min,dcr_rasio_maks,jarak_acf,jarak_acf_min,jarak_acf_maks,temporal_beda_bermakna,temporal_beda_bermakna_min,temporal_beda_bermakna_maks,keragaman_12_sensor,keragaman_12_sensor_min,keragaman_12_sensor_maks
+campur_copula,5,0.617817684499227,0.5888552865128887,0.6446329769566009,13.971694241404563,13.04029341308235,14.797519094865487,0.1920358558634057,0.1873612645705629,0.197613434931558,15.8,10,24,0.7745058220781834,0.7459007155189044,0.7939580706741731

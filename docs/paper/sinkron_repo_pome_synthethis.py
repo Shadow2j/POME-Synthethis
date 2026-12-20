@@ -24,6 +24,23 @@ POLA = [
     "generative_baseline/README.md", "generative_baseline/requirements.txt", "generative_baseline/requirements-lock.txt",
     "docs/paper/*.py", "docs/paper/README_MASTER_2026-12-13.md", "docs/paper/HASIL_EVALUASI_ML.md",
 ]
+# 20 Des 2026: data sintetis (sistem utama + kedua komponennya, 5 seed) dan CSV yang dibaca buat_paper_jwpe_2026-12-13.py.
+# Disalin apa adanya ke path yang sama, jadi skrip paper di repo langsung bisa membacanya. Data kultivasi nyata tetap
+# tidak disalin. .gitignore repo membuka path-path ini secara eksplisit.
+O = "augmentasi_rlhf/outputs/"
+POLA += [O + f"replikat_loco_{g}/*.csv" for g in ("campur_copula", "copula", "monodk")] + [
+    O + "revisi_jwpe_2026-12-13/*.csv", O + "eda_pola_dosis_2026-12-09/*.csv",
+    O + "realisme_campur_copula_5seed_2026-12-19.csv", O + "realisme_campur_copula_per_seed_2026-12-19.csv",
+    O + "ringkasan_8_generator_5seed_2026-12-09.csv",
+    O + "prediksi_treatment_b_2026-12-06_dengan_campur_copula_ringkasan.csv",
+    O + "prediksi_treatment_b_2026-12-06_dengan_campur_copula_banding.csv",
+    O + "prediksi_treatment_b_2026-12-06_bagian1_data.csv",
+    O + "ml_loco_antar_seed_gen_var.csv", O + "ml_loco_campur_2026-12-07_ringkasan.csv",
+    O + "kepatuhan_pola_dosis_2026-11-29_v2_Per_pola.csv",
+    O + "kepatuhan_pola_dosis_2026-11-29_v2_pembanding_5rep_Per_pola.csv",
+    O + "uji_tanam_realistis_2026-11-18_nyata_ringkasan.csv", O + "uji_tanam_realistis_2026-11-18_sint_gen_ringkasan.csv",
+    O + "uji_tanam_realistis_2026-11-18_sint_polos_ringkasan.csv",
+]
 
 
 def isi(p):

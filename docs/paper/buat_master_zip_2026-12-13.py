@@ -72,6 +72,10 @@ for f in ["JWPE_Manuscript_2026-12-13.docx", "JWPE_Supplementary_2026-12-13.docx
     daftar.append((g("docs/paper/" + f)[0], "06_paper/" + f))
 for p in g("docs/paper/JWPE_Figures_2026-12-13/*.png"):
     daftar.append((p, "06_paper/JWPE_Figures_2026-12-13/" + os.path.basename(p)))
+for p in g("docs/paper/jwpe_latex/*"):
+    daftar.append((p, "06_paper/jwpe_latex/" + os.path.basename(p)))
+for p in g("docs/paper/elsarticle/**/*"):
+    daftar.append((p, "06_paper/elsarticle/" + rel(p, "docs/paper/elsarticle")))
 for p in g("docs/paper/gambar/*.png"):
     daftar.append((p, "06_paper/gambar/" + os.path.basename(p)))
 for p in g("docs/paper/Raymond-20261213T142058Z-1-001/Raymond/*"):

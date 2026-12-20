@@ -287,37 +287,37 @@ BM += [["BOD₅", "≤ 100 mg/L", "not assessed", "—", "—", "Fixed fraction 
 A["COD_NEVER"] = ", ".join(f"K{k}" for k, g in per.items() if not (g.cod <= 350).any())
 
 # ------------------------------------------------------------------------------------------------ teks
-JUDUL = ("Which Physics Do Small Photobioreactor Logs Support? Physics Screening, Copula + First-Order TimeVAE Ensemble, "
-         "and the Limits of Dose-Response Learning in POME Microalgae Cultivation")
+JUDUL = ("Copula + First-Order TimeVAE Ensemble: Synthetic Data Generation for Improving Treatment Prediction Models "
+         "in Microalgae Cultivation Using POME-Based Media")
 
 HIGHLIGHTS = [
-    "Ten process laws were screened against 14 microalgae–POME photobioreactor runs",
-    "Only first-order COD removal was identifiable: median k {K_MED} d⁻¹, {EFF_MED}% removal",
-    "COD met the 350 mg/L discharge limit in {BM_COD_N} of 14 runs by a median day {BM_COD_DAY}",
-    "Copula + First-Order TimeVAE ensemble kept realism (AUC {ENS_AUC}) & damped dose error",
-    "Overlapping doses left the 6-h molasses COD response bounded below {LP_MOLCOD_HI} mg/L",
+    "50/50 Copula + First-Order TimeVAE ensemble generates 15-min POME microalgae logs",
+    "Ensemble keeps near-real realism (AUC {ENS_AUC}, diversity {ENS_DIV12}%, DCR {ENS_DCR}×)",
+    "Treatment regression improved in {ENS_R_UP}/125 LOCO comparisons (0 worse) vs real",
+    "Only first-order COD decay passed physics screening (k {K_MED} d⁻¹, {EFF_MED}% rem.)",
+    "Overlapping doses left R² < 0 and bounded 6-h molasses COD < {LP_MOLCOD_HI} mg/L",
 ]
 
 ABSTRAK = (
-    "Microalgal treatment of palm oil mill effluent (POME) is increasingly monitored with low-cost sensors, but it is "
-    "unclear which process laws such logs support and whether synthetic data can inform dosing. We analysed "
-    "14 laboratory photobioreactor runs of Chlorella vulgaris on diluted POME (22,205 15-min records, "
-    "three dose types). Ten candidate laws were screened with a common criterion. Only the decline of chemical "
-    "oxygen demand (COD) passed, and only in a first-order form: the per-run rate constant was {K_MED} d⁻¹ (median; "
-    "IQR {K_Q1}–{K_Q3}), COD removal was {EFF_MED}%, and COD fell below the Indonesian limit of "
-    "350 mg/L in {BM_COD_N} of 14 runs, at a median of day {BM_COD_DAY}. Coupled laws (dosing mass balance, "
-    "oxygen stoichiometry, aeration and nitrogen balances) were not testable because sub-daily COD, dissolved oxygen "
-    "and dissolved solids largely follow interpolated daily laboratory values and pump logs disagree with laboratory "
-    "sheets. As a prior in a conditional TimeVAE (First-Order TimeVAE), the trend yielded realistic runs (classifier "
-    "AUC {AUC_M} vs 0.88–1.00 for five standard generators), largely via resampled real residuals (AUC {NN_AUC} "
-    "without them). A 50/50 Copula + First-Order TimeVAE ensemble preserved near-real realism (AUC {ENS_AUC}, "
-    "diversity {ENS_DIV12}%) while improving {ENS_R_UP} of 125 treatment-regression comparisons (0 worse) over "
-    "real-only training; however, dose-volume R² stayed negative, reflecting regularization rather than learned "
-    "dose responses. Event study and local projections bounded the 6-h molasses COD response below {LP_MOLCOD_HI} mg/L "
-    "({PCT_LAIN}% overlapping doses), showing that dose-response learning requires designed isolated-dose experiments."
+    "Machine-learning models for predicting dosing and operating treatments in microalgal palm oil mill effluent (POME) "
+    "cultivation are limited by small, sparse datasets. We develop a 50/50 Copula + First-Order TimeVAE ensemble to "
+    "generate synthetic 15-min sensor-and-action logs for 14 laboratory Chlorella vulgaris photobioreactor runs "
+    "(22,205 records, 12 sensors, 5 treatments). Screening ten candidate process laws showed that only first-order "
+    "chemical oxygen demand (COD) decay was identifiable (median k = {K_MED} d⁻¹, {EFF_MED}% removal, {BM_COD_N}/14 "
+    "runs below 350 mg/L by median day {BM_COD_DAY}); coupled laws were not testable because several channels track "
+    "daily laboratory values and pump logs disagree with laboratory sheets. Using this first-order trend as a prior "
+    "with conditional TimeVAE and 1-day residual resampling (First-Order TimeVAE) yielded realistic trajectories "
+    "(classifier AUC {AUC_M} vs 0.88–1.00 for five standard generators), but improved only {MTV_R_UP}/125 treatment-"
+    "regression comparisons under leak-free 14-fold leave-one-cultivation-out (LOCO) validation across five ML models. "
+    "Pooling First-Order TimeVAE 50/50 with a Gaussian copula preserved near-real realism (AUC {ENS_AUC}, diversity "
+    "{ENS_DIV12}%, {ENS_D60}/60 temporal deviations vs AUC 0.88 and 31.8/60 for copula alone) while improving "
+    "{ENS_R_UP}/125 treatment-regression comparisons (0 worse) over real-only training. However, dose-volume R² "
+    "remained negative and detection stayed near chance ({ENS_K_UP}/60): {PCT_LAIN}% of doses overlapped within 6 h, "
+    "bounding the 6-h molasses COD response below {LP_MOLCOD_HI} mg/L. The ensemble effectively regularizes sparse "
+    "treatment regression, while true dose-response prediction requires isolated-dose experiments."
 )
-KATA_KUNCI = ["Palm oil mill effluent", "Microalgae", "COD removal kinetics", "Process monitoring",
-              "Physics-informed machine learning", "Data augmentation", "Dosing"]
+KATA_KUNCI = ["Synthetic data generation", "Treatment prediction", "Copula + First-Order TimeVAE ensemble",
+              "Microalgae", "Palm oil mill effluent", "First-order COD kinetics", "Data augmentation"]
 
 # (jenis, isi). jenis: H1/H2/H3 judul, P paragraf, EQ persamaan, TAB kunci tabel, FIG kunci gambar, B butir
 BAGIAN: list[tuple[str, str]] = [
@@ -359,25 +359,26 @@ BAGIAN: list[tuple[str, str]] = [
           "synthetic data [jia], and synthetic series are usually judged by training on synthetic and testing on real "
           "data (TSTR) [esteban]."),
     ("H2", "1.4. Research gap, questions and contributions"),
-    ("P", "Studies that inject physics into data-driven models assume that the chosen laws hold in the data at hand. We "
-          "found no study that first tests which process laws routine sensor logs of a wastewater-treating "
-          "photobioreactor actually support, and in what form, before using them to guide data generation or dosing "
-          "models. This matters for process engineering: a law that the logs cannot resolve will either be learned "
-          "wrongly or imposed without evidence. We therefore asked three questions. (RQ1) Which process laws are "
-          "supported by the logs of 14 POME runs, which are contradicted, and which cannot be tested with these data? "
-          "(RQ2) What COD removal kinetics and effluent quality do the runs achieve, and does an identifiable kinetic "
-          "trend make synthetic runs more realistic than six alternative generators? (RQ3) Do the logs hold a dose "
-          "signal that synthetic data or machine-learning models could learn, and if not, what experiment would provide one?"),
+    ("P", "Studies that use synthetic data or physics-guided generators for bioprocess monitoring rarely test first "
+          "which process laws routine photobioreactor logs actually support, or whether realism translates into better "
+          "downstream treatment prediction. This matters for process engineering: imposing an unidentifiable law "
+          "distorts generated trajectories, whereas an unrealistic statistical generator may improve regression scores "
+          "solely by shrinking predictions. We therefore asked three questions. (RQ1) Which candidate process laws are "
+          "supported by 14 POME photobioreactor logs and suitable as a kinetic prior for synthetic data generation? "
+          "(RQ2) Can a 50/50 Copula + First-Order TimeVAE ensemble combine near-real trajectory realism with significant "
+          "gains in downstream treatment prediction across five ML models under leak-free 14-fold LOCO, compared with "
+          "seven individual generators? (RQ3) What limits treatment prediction on the present logs (including why dose-"
+          "volume R² remains negative), and what dosing-experiment design is required to learn true causal dose responses?"),
     ("P", "The paper makes three contributions:"),
-    ("B", "(1) A reusable screening protocol that classifies ten candidate laws as supported, consistent in direction "
-          "only, not supported, or not testable, against a common criterion, and separates failures of a law from "
-          "limits of the measurements."),
-    ("B", "(2) Per-run first-order COD kinetics with uncertainty, removal efficiency and discharge compliance for "
-          "Chlorella vulgaris on POME, and a leak-checked comparison of First-Order TimeVAE and a 50/50 Copula + "
-          "First-Order TimeVAE ensemble with six alternatives, including ablations of the kinetic prior and of residual resampling."),
-    ("B", "(3) Quantitative bounds on the real dose effects (event study with isolated doses, local projections, "
-          "minimum detectable effects and a planted-effect test) and a dosing-experiment design that would make the "
-          "effects identifiable."),
+    ("B", "(1) A leak-free 50/50 Copula + First-Order TimeVAE ensemble for 15-min microalgal POME logs, benchmarked "
+          "against seven individual generators and two ablations (no kinetic prior, no residual resampling) on both "
+          "5-seed realism and 5-model treatment prediction (classification and regression)."),
+    ("B", "(2) A reusable physics-screening protocol over ten candidate process laws, plus per-run first-order COD "
+          "kinetics with uncertainty, removal efficiency and Indonesian discharge-standard compliance for Chlorella "
+          "vulgaris on POME."),
+    ("B", "(3) Quantitative bounds on the real dose effects (placebo-matched event study, isolated doses, local "
+          "projections, minimum detectable effects and a planted-effect test) that explain the gap between regression "
+          "regularization and causal dose-response learning, together with a concrete experimental design."),
     ("P", "All data come from one laboratory, and no dosing controller is trained here; limitations are discussed in "
           "Section 3.9."),
 
@@ -480,7 +481,7 @@ BAGIAN: list[tuple[str, str]] = [
           "generated per training run. Rows with negative values or pH outside 6.0–10.5 are removed, and runs in which "
           "COD rises overall are discarded; this removed no whole run for First-Order TimeVAE and {REJ_V5}% for the ablation."),
     ("P", "To combine the distributional regularization of a statistical generator with the trajectory realism of "
-          "First-Order TimeVAE, we also evaluate a 50/50 Copula + First-Order TimeVAE ensemble: both generators are "
+          "First-Order TimeVAE, we also evaluate a 50/50 Copula + First-Order TimeVAE ensemble (Fig. 0): both generators are "
           "trained and sampled independently within each LOCO fold, and equal halves of their synthetic samples are "
           "pooled so the total synthetic sample size equals that of a single generator. Six generators serve as "
           "comparisons (Table S2 gives their settings). The main ablation is the same conditional "
@@ -493,6 +494,7 @@ BAGIAN: list[tuple[str, str]] = [
           "of the 14 leave-one-cultivation-out (LOCO) folds for seeds 0–4 using only the 13 training runs, and an "
           "automatic audit confirmed that no row from the held-out run reached the synthetic data. Generating one fold "
           "of First-Order TimeVAE took about 20 min on a CPU."),
+    ("FIG", "F0"),
     ("H2", "2.7. Evaluation of synthetic data"),
     ("P", "Realism was scored in five ways. (a) Discriminability: a histogram gradient-boosting classifier separates real "
           "from synthetic 15-min rows (12 states, their 15-min changes and hour of day) under group cross-validation "
@@ -635,7 +637,7 @@ BAGIAN: list[tuple[str, str]] = [
     ("FIG", "F3"),
     ("TAB", "T5"),
     ("H2", "3.5. Effect on treatment prediction"),
-    ("P", "Dose detection from the sensors remained near chance for all generators (Tables 5, S8 and S9): across the "
+    ("P", "Dose detection from the sensors remained near chance for all generators (Table 5, Table S8 and Table S9): across the "
           "five classifiers, dosing sessions were detected with a median ROC-AUC of {DET_REAL} from real data alone, "
           "{DET_ENS} with the Copula + First-Order TimeVAE ensemble, and {DET_MTV} with First-Order TimeVAE alone; "
           "the four dose targets gave {TP_AUC_LO}–{TP_AUC_HI} (aeration or lamp off: {TP_SW_LO}–{TP_SW_HI}). Only "
@@ -644,8 +646,7 @@ BAGIAN: list[tuple[str, str]] = [
     ("P", "On continuous treatment regression (125 target–model–metric comparisons, seed 0), the Copula + First-Order "
           "TimeVAE ensemble improved {ENS_R_UP} comparisons with {ENS_R_DN} worse relative to real-only training on the "
           "same model, outperforming First-Order TimeVAE alone ({MTV_R_UP} improved; {ENS_VS_MTV_R} of 125 better in "
-          "direct paired testing) and VAR ({VAR_R_UP} improved; {ENS_VS_VAR_R} of 125 better than the 50/50 VAR + "
-          "First-Order TimeVAE mix). Gaussian copula alone improved slightly more regression cells ({COP_R_UP}/125), "
+          "direct paired testing) and VAR ({VAR_R_UP} improved). Gaussian copula alone improved slightly more regression cells ({COP_R_UP}/125), "
           "but from substantially less realistic trajectories (AUC 0.88, 31.8 temporal deviations, 62% diversity); "
           "the 50/50 ensemble retained nearly all of that regression gain while restoring realism close to First-Order "
           "TimeVAE (AUC {ENS_AUC}). Crucially, a zero or median guess remained at least as accurate as the best "
@@ -695,17 +696,21 @@ BAGIAN: list[tuple[str, str]] = [
           "15-min step are not learnable from 14 runs with overlapping doses. Synthetic data without the effect dilute "
           "it, and retraining the generator restores it only in part. This test used the ablation generator, which "
           "handles doses in the same way as First-Order TimeVAE."),
-    ("H2", "3.8. Implications for monitoring and dosing-experiment design"),
+    ("H2", "3.8. Implications for synthetic data generation, treatment prediction, and experiment design"),
     ("P", "Compared with studies in which augmentation lowered soft-sensor RMSE by 21–63% [paepae, reggan] or in which a "
-          "VAE was the best generator on 17 microalgal runs [garcia], our synthetic data could regularize sparse "
-          "treatment regression (especially with the Copula + First-Order TimeVAE ensemble) but could not make dose "
-          "prediction accurate. The difference lies in the target: soft sensors map concurrent signals that the data contain, "
-          "whereas dosing models need a causal response that these logs barely contain, because doses overlap, volumes "
-          "are uncertain and several channels follow daily laboratory points. Physics guidance has to be selective: "
-          "imposing the dosing mass balance or the DO–aeration balance on the synthetic runs would have made them look "
-          "less like this reactor, and the copula result shows that regression metrics can improve through "
-          "regularization even when trajectories are unrealistic, so synthetic data for dosing should be judged jointly "
-          "on realism, downstream treatment prediction and placebo-checked dose responses."),
+          "VAE was the best generator on 17 microalgal runs [garcia], our results show a sharp trade-off between "
+          "realism and downstream utility when the target is treatment prediction. First-Order TimeVAE alone produced "
+          "highly realistic logs (AUC {AUC_M}) but barely moved treatment regression ({MTV_R_UP}/125 improved), whereas "
+          "Gaussian copula alone yielded the largest regression gains ({COP_R_UP}/125) from unrealistic, low-diversity "
+          "trajectories (AUC 0.88, 31.8 temporal deviations, 62% diversity). The 50/50 Copula + First-Order TimeVAE "
+          "ensemble resolves this trade-off: it retains nearly all of the treatment-regression benefit ({ENS_R_UP}/125 "
+          "improved, {ENS_R_DN} worse) while restoring "
+          "realism close to First-Order TimeVAE (AUC {ENS_AUC}, {ENS_D60}/60 temporal deviations, {ENS_DIV12}% diversity). "
+          "At the same time, the negative dose-volume R² underscores why synthetic data for treatment prediction cannot "
+          "create a causal dose signal that is absent from the real logs: soft sensors map concurrent signals, whereas "
+          "accurate dosing prediction requires isolated, verified dose responses. Synthetic generators for bioprocess "
+          "control should therefore be judged jointly on trajectory realism, downstream treatment prediction and "
+          "placebo-checked dose responses."),
     ("P", "For operation, the logs support a simple monitoring rule: COD in this diluted POME follows first-order "
           "decay with k ≈ {K_MED} d⁻¹, so a run that has not fallen below 350 mg/L by about day 8 deviates from the "
           "typical trajectory and warrants inspection. For dose-response learning, the logs suggest a design: (i) one "
@@ -729,21 +734,21 @@ BAGIAN: list[tuple[str, str]] = [
           "trained, which is left for when designed dosing data are available."),
 
     ("H1", "4. Conclusions"),
-    ("P", "Screening ten process laws against 14 microalgae–POME photobioreactor runs left one usable law: COD declines "
-          "in a first-order form (median k {K_MED} d⁻¹, {EFF_MED}% removal), reaching the 350 mg/L discharge limit in "
-          "{BM_COD_N} of 14 runs by a median day {BM_COD_DAY} in the diluted medium, while TSS and pH would still need "
-          "treatment. The coupled laws could not be tested because several channels follow daily laboratory values and "
-          "dose volumes are uncertain. As a prior, the first-order trend gave synthetic runs (First-Order TimeVAE) that "
-          "were hard to tell from real ones, mostly via resampled real residuals. Combining it 50/50 with Gaussian "
-          "copula in a Copula + First-Order TimeVAE ensemble preserved near-real realism (AUC {ENS_AUC}) while "
-          "improving {ENS_R_UP} of 125 treatment-regression comparisons over real-only training; yet dose-volume R² "
-          "remained negative because the real dose effects are small, overlapping and below the minimum detectable "
-          "effects of this campaign. The "
-          "protocol used here—screen the laws, build the generator only on what survives, and bound the dose effects "
-          "with placebo-matched and regression-adjusted event studies—can be reused by other laboratories before they "
-          "invest in physics-guided or data-driven dosing models. Future work should validate the online probes "
-          "against standard laboratory methods, run randomized, isolated dosing trials sized from the MDEs reported "
-          "here, and record energy use so that dosing and aeration can be optimized for cost per kilogram of COD."),
+    ("P", "We proposed and evaluated a 50/50 Copula + First-Order TimeVAE ensemble for generating synthetic 15-min "
+          "microalgae–POME cultivation logs to augment treatment prediction models. Screening ten candidate process "
+          "laws against 14 laboratory photobioreactor runs left one identifiable kinetic prior: first-order COD decay "
+          "(median k {K_MED} d⁻¹, {EFF_MED}% removal, reaching the 350 mg/L discharge limit in {BM_COD_N}/14 runs by "
+          "median day {BM_COD_DAY}), whereas coupled laws could not be tested due to daily laboratory anchoring and "
+          "pump-log discrepancies. Under leak-free 14-fold LOCO validation, the 50/50 Copula + First-Order TimeVAE "
+          "ensemble achieved the best balance between realism and downstream utility: it preserved near-real realism "
+          "(AUC {ENS_AUC}, {ENS_D60}/60 temporal deviations, {ENS_DIV12}% diversity, DCR {ENS_DCR}×) while significantly "
+          "improving {ENS_R_UP} of 125 treatment-regression comparisons (0 worse) over real-only training across five ML "
+          "models—outperforming First-Order TimeVAE alone ({MTV_R_UP}/125) and VAR ({VAR_R_UP}/125) while avoiding the "
+          "poor realism of Gaussian copula alone (AUC 0.88). Nevertheless, dose-volume R² remained negative and dose "
+          "detection remained near chance because real dose effects are small, overlapping ({PCT_LAIN}% within 6 h) and "
+          "below the campaign's minimum detectable effects. The ensemble thus serves as an effective, realistic "
+          "regularizer for sparse treatment regression, while accurate causal dosing prediction awaits randomized, "
+          "isolated-dose trials with verified volumes and sub-daily validated probes."),
 ]
 
 DEKLARASI = [
@@ -1075,8 +1080,8 @@ def gambar_benchmark(path):
         mk = "*" if k == "campur_copula" else "o"
         sz = 420 * r.keragaman_12_sensor if k == "campur_copula" else 280 * r.keragaman_12_sensor
         a.scatter(r.jarak_acf, r.auc_pembeda, s=sz, color=col[k], marker=mk, edgecolors="k", lw=0.6, zorder=4 if k == "campur_copula" else 3)
-        dy = 0.025 if k in ("monodk", "timevae_polos") else (-0.045 if k in ("v5k5", "campur_copula") else 0.015)
-        dx = 0.008
+        dy = 0.035 if k == "monodk" else (0.025 if k == "timevae_polos" else (-0.055 if k == "v5k5" else (-0.025 if k == "campur_copula" else 0.015)))
+        dx = 0.012 if k in ("monodk", "campur_copula") else 0.008
         a.annotate(lbl[k].replace("\n", " "), (r.jarak_acf, r.auc_pembeda), xytext=(r.jarak_acf + dx, r.auc_pembeda + dy),
                    fontsize=7, ha="left")
     a.axhline(0.5, color="0.5", ls="--", lw=0.8)
@@ -1100,7 +1105,7 @@ def gambar_benchmark(path):
     b.set_yticks(y); b.set_yticklabels([lbl[k] for k in order], fontsize=8)
     b.invert_yaxis(); b.set_xlim(0, 130)
     b.set_xlabel("Treatment regression comparisons (of 125)", fontsize=9)
-    b.set_title("(b) Treatment regression (seed 0, Holm p < 0.05)", fontsize=10, loc="left")
+    b.set_title("(b) Treatment regression (Holm p < 0.05)", fontsize=9.5, loc="left")
     b.legend(fontsize=7.5, loc="lower right", frameon=False)
     b.tick_params(labelsize=8.5)
     fig.tight_layout(); fig.savefig(path, dpi=320); plt.close(fig)
@@ -1112,6 +1117,11 @@ def figures():
     p3 = os.path.join(FIG, "jwpe_fig3_generator_benchmark.png")
     gambar_benchmark(p3)
     return {
+        "F0": (os.path.join(FIG, "jwpe_fig_generator_flow.png"),
+               "Fig. 0. Overall workflow of the Copula + First-Order TimeVAE ensemble: 14-fold LOCO split of the "
+               "14 POME photobioreactor runs, independent per-fold training and 50/50 pooling of First-Order TimeVAE "
+               "and Gaussian copula with physics filtering, and 1:1 augmented evaluation on 5-model treatment prediction "
+               "and 5-seed realism."),
         "F1": (os.path.join(FIG, "fig2_cod_per_cultivation_doses.png"),
                "Fig. 1. Daily mean COD of the 14 runs with dosing-session strips above each panel (N: NaHCO₃, A: algae, "
                "M: molasses; numbers are session counts). Heavily dosed runs (e.g. K11, K14) and the almost undosed K2 "
@@ -1139,7 +1149,9 @@ def figures():
 # ------------------------------------------------------------------------------------------------ dokumen
 # JWPE menerima maksimal 10 gambar + tabel: empat dipindah ke Suplemen, sisanya dinomori ulang.
 NOMOR_BARU = {"Table 4": "Table S5", "Table 5": "Table 4", "Table 6": "Table S6",
-              "Table 8": "Table 5", "Table 9": "Table S7", "Fig. 5": "Fig. S1"}
+              "Table 8": "Table 5", "Table 9": "Table S7",
+              "Fig. 0": "Fig. 1", "Fig. 1": "Fig. 2", "Fig. 2": "Fig. 3", "Fig. 3": "Fig. 4",
+              "Fig. 4": "Fig. 5", "Fig. 5": "Fig. S1"}
 KE_SUPLEMEN = ["T4", "T6", "T9"]
 
 
@@ -1288,8 +1300,8 @@ def main():
     import shutil
     dfig = OUT.replace("_Manuscript_", "_Figures_").replace(".docx", "")
     os.makedirs(dfig, exist_ok=True)
-    for kunci in [j_t[1] for j_t in teks if j_t[0] == "FIG"]:
-        shutil.copyfile(F[kunci][0], os.path.join(dfig, f"Figure_{kunci[1:]}.png"))
+    for idx, kunci in enumerate([j_t[1] for j_t in teks if j_t[0] == "FIG"], 1):
+        shutil.copyfile(F[kunci][0], os.path.join(dfig, f"Figure_{idx}.png"))
     print(f"-> {OUT}\n   abstrak {nkata} kata, isi ~{n_kata} kata, {len(nomor)} rujukan; tidak dikutip: {sorted(tidak)}")
     print("   ablation tanpa resampling:", "terisi" if nn_ok else "BELUM (placeholder (PENDING))")
     return 0
