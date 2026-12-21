@@ -90,7 +90,9 @@ fold LOCO yang **tidak** memuat kultur uji; `_log.csv` mencatat fold sumber seti
 
 CSV yang dibaca `docs/paper/buat_paper_jwpe_2026-12-13.py` ikut di `augmentasi_rlhf/outputs/` (termasuk subfolder
 `revisi_jwpe_2026-12-13/` dan `eda_pola_dosis_2026-12-09/`), sehingga angka paper bisa dicek tanpa menjalankan ulang
-pipeline. Prediksi treatment saat ini masih seed 0; versi 5 seed sedang dijalankan dan akan menggantikannya.
+pipeline. Prediksi treatment di paper memakai seed 0–4 (rata-rata per fold, 8 generator Tabel 5):
+`prediksi_treatment_b_2026-12-06_5seed_8gen_{ringkasan,banding}.csv`. Tabel hasil di bawah dan
+`docs/paper/HASIL_EVALUASI_ML.md` masih versi seed 0 (termasuk Ensemble VAR + TimeVAE Orde-1, yang hanya diuji seed 0).
 
 ## 3. Instalasi
 

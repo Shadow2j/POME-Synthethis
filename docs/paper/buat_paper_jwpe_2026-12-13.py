@@ -137,8 +137,8 @@ A["ENS_ACF"] = f"{rc_ens.jarak_acf:.2f}"
 A["ENS_D60"] = f"{rc_ens.temporal_beda_bermakna:.1f}"
 A["ENS_DIV12"] = f"{100 * rc_ens.keragaman_12_sensor:.0f}"
 
-# prediksi treatment (5 model ML, LOCO 14 fold, seed 0) — semua generator + ensemble
-TP_ALL = csv(O, "prediksi_treatment_b_2026-12-06_dengan_campur_copula_ringkasan.csv")
+# prediksi treatment (5 model ML, LOCO 14 fold, seed 0-4 dirata-rata per fold; 20 Des) — 8 generator Tabel 5
+TP_ALL = csv(O, "prediksi_treatment_b_2026-12-06_5seed_8gen_ringkasan.csv")
 TP_ALL = TP_ALL[TP_ALL.varian == "lengkap"]
 TP = TP_ALL[TP_ALL.generator.isin(["nyata", "campur_copula", "monodk", "copula"])]
 _d = TP[(TP.target == "sesi") & (TP.tugas == "klasifikasi")].groupby("generator").median_auc
@@ -154,7 +154,7 @@ _r = TP[(TP.tugas == "regresi") & (TP.generator == "nyata")].set_index(["target"
 _ml = _r.drop("tebakan_patokan", level="model").groupby(level="target").min()
 A["TP_BASE_WIN"] = str(int((_r.xs("tebakan_patokan", level="model") <= _ml).sum()))
 
-TB_ALL = csv(O, "prediksi_treatment_b_2026-12-06_dengan_campur_copula_banding.csv")
+TB_ALL = csv(O, "prediksi_treatment_b_2026-12-06_5seed_8gen_banding.csv")
 TB_ALL = TB_ALL[(TB_ALL.varian == "lengkap") & (TB_ALL.model != "tebakan_patokan")]
 _LKB = {"rmse", "mse", "mae", "mape"}
 def _tp_counts(banding_name):
@@ -178,12 +178,14 @@ _mtv_k, _mtv_r = _tp_counts("monodk vs nyata")
 _var_k, _var_r = _tp_counts("var vs nyata")
 _ev_k, _ev_r = _tp_counts("campur_copula vs campur")
 _em_k, _em_r = _tp_counts("campur_copula vs monodk")
+_ec_k, _ec_r = _tp_counts("campur_copula vs copula")
 A["ENS_K_UP"], A["ENS_K_DN"], A["ENS_K_EQ"] = map(str, _ens_k)
 A["ENS_R_UP"], A["ENS_R_DN"], A["ENS_R_EQ"] = map(str, _ens_r)
 A["COP_K_UP"], A["COP_R_UP"] = str(_cop_k[0]), str(_cop_r[0])
 A["MTV_K_UP"], A["MTV_K_DN"], A["MTV_R_UP"] = str(_mtv_k[0]), str(_mtv_k[1]), str(_mtv_r[0])
 A["VAR_R_UP"] = str(_var_r[0])
 A["ENS_VS_MTV_R"] = str(_em_r[0])
+A["ENS_VS_COP_R"], A["COP_VS_ENS_R"] = str(_ec_r[0]), str(_ec_r[1])
 A["ENS_VS_VAR_R"] = str(_ev_r[0])
 assert (TP[(TP.tugas == "regresi") & (TP.model != "tebakan_patokan") & TP.target.isin(["nahco3", "alga", "molase"])].median_r2 < 0).all(), "teks 'R² below zero' tidak berlaku"
 data_t = csv(O, "prediksi_treatment_b_2026-12-06_bagian1_data.csv")
@@ -514,8 +516,8 @@ BAGIAN: list[tuple[str, str]] = [
           "XGBoost and LightGBM classification) predicted whether NaHCO₃, algae, molasses or any dose was given and "
           "whether aeration or the lamp was off (ROC-AUC, PR-AUC; 60 comparisons), and the dose volume, aeration rate "
           "and lamp PWM (RMSE, MSE, MAE, R², and MAPE on non-zero bins; 125 comparisons). Models were trained under "
-          "14-fold LOCO on real data alone or on real plus synthetic data (1:1 ratio, seed 0 for all generators and "
-          "the ensemble). Folds were compared on the same model with paired Wilcoxon tests and Holm correction (p < 0.05)."),
+          "14-fold LOCO on real data alone or on real plus synthetic data (1:1 ratio, seeds 0–4 for all generators and "
+          "the ensemble; per fold, results were averaged over the five seeds before testing). Folds were compared on the same model with paired Wilcoxon tests and Holm correction (p < 0.05)."),
     ("P", "Planted-effect test. To ask whether a known dose effect can be recovered at all, dose effects modelled on dose "
           "chemistry were added to the real runs: molasses raises COD (and BOD, TOC) and lowers DO, NaHCO₃ raises pH "
           "(saturating) and TDS, algae raise TSS, and every dose dilutes the reactor. Three magnitudes (molasses "
@@ -643,12 +645,13 @@ BAGIAN: list[tuple[str, str]] = [
           "the four dose targets gave {TP_AUC_LO}–{TP_AUC_HI} (aeration or lamp off: {TP_SW_LO}–{TP_SW_HI}). Only "
           "{ENS_K_UP} of 60 classification comparisons improved significantly for the ensemble ({ENS_K_DN} worse), "
           "{COP_K_UP} for copula alone, and {MTV_K_UP} for First-Order TimeVAE alone ({MTV_K_DN} worse)."),
-    ("P", "On continuous treatment regression (125 target–model–metric comparisons, seed 0), the Copula + First-Order "
+    ("P", "On continuous treatment regression (125 target–model–metric comparisons, seeds 0–4), the Copula + First-Order "
           "TimeVAE ensemble improved {ENS_R_UP} comparisons with {ENS_R_DN} worse relative to real-only training on the "
           "same model, outperforming First-Order TimeVAE alone ({MTV_R_UP} improved; {ENS_VS_MTV_R} of 125 better in "
-          "direct paired testing) and VAR ({VAR_R_UP} improved). Gaussian copula alone improved slightly more regression cells ({COP_R_UP}/125), "
+          "direct paired testing) and VAR ({VAR_R_UP} improved). Gaussian copula alone improved a similar number of regression cells ({COP_R_UP}/125) and was better "
+          "than the ensemble in {COP_VS_ENS_R} of 125 direct paired comparisons ({ENS_VS_COP_R} the other way), "
           "but from substantially less realistic trajectories (AUC 0.88, 31.8 temporal deviations, 62% diversity); "
-          "the 50/50 ensemble retained nearly all of that regression gain while restoring realism close to First-Order "
+          "the 50/50 ensemble kept a comparable regression gain while restoring realism close to First-Order "
           "TimeVAE (AUC {ENS_AUC}). Crucially, a zero or median guess remained at least as accurate as the best "
           "regression model for {TP_BASE_WIN} of 5 continuous targets, and dose-volume R² stayed negative for every "
           "model and generator (Table S9). The regression improvements therefore reflect regularization—damping "
@@ -701,9 +704,9 @@ BAGIAN: list[tuple[str, str]] = [
           "VAE was the best generator on 17 microalgal runs [garcia], our results show a sharp trade-off between "
           "realism and downstream utility when the target is treatment prediction. First-Order TimeVAE alone produced "
           "highly realistic logs (AUC {AUC_M}) but barely moved treatment regression ({MTV_R_UP}/125 improved), whereas "
-          "Gaussian copula alone yielded the largest regression gains ({COP_R_UP}/125) from unrealistic, low-diversity "
+          "Gaussian copula alone gave comparable regression gains ({COP_R_UP}/125) from unrealistic, low-diversity "
           "trajectories (AUC 0.88, 31.8 temporal deviations, 62% diversity). The 50/50 Copula + First-Order TimeVAE "
-          "ensemble resolves this trade-off: it retains nearly all of the treatment-regression benefit ({ENS_R_UP}/125 "
+          "ensemble offers a compromise: it keeps a comparable treatment-regression benefit ({ENS_R_UP}/125 "
           "improved, {ENS_R_DN} worse) while restoring "
           "realism close to First-Order TimeVAE (AUC {ENS_AUC}, {ENS_D60}/60 temporal deviations, {ENS_DIV12}% diversity). "
           "At the same time, the negative dose-volume R² underscores why synthetic data for treatment prediction cannot "
@@ -980,7 +983,7 @@ def tabel() -> dict[str, tuple[str, list[str], list[list[str]], str]]:
                "SD, median over channels (12 channels / 10 independent channels without BOD, TOC). AUC: real-vs-synthetic "
                "classifier. DCR: synthetic-to-real over real-to-real nearest distance. Temporal deviations: Holm-"
                "significant differences in autocorrelation (lags 1, 6, 12, 24 h) and Ljung–Box Q(24), out of 60. "
-               "Treatment clf. and reg.: comparisons (seed 0, 5 ML models) better/worse/unchanged than real-only training "
+               "Treatment clf. and reg.: comparisons (seeds 0–4 averaged per fold, 5 ML models) better/worse/unchanged than real-only training "
                "on the same model (paired Wilcoxon, Holm p < 0.05); dose-volume R² stayed negative for all generators.")
     abt = csv(R, "ablation_berpasangan.csv").set_index("metrik")
     lab = {"auc_pembeda": "AUC (↓)", "jarak_acf": "ACF distance (↓)", "temporal_beda_bermakna": "Temporal deviations /60 (↓)",
@@ -1066,7 +1069,7 @@ def gambar_kinetika(path):
 
 
 def gambar_benchmark(path):
-    """Fig. 3: (a) 5-seed realism (AUC vs ACF, size=diversity); (b) treatment regression outcomes (125 cells, seed 0)."""
+    """Fig. 3: (a) 5-seed realism (AUC vs ACF, size=diversity); (b) treatment regression outcomes (125 cells, seeds 0–4)."""
     real_all = pd.concat([rc_ens.to_frame().T, g8], sort=False)
     order = ["campur_copula", "monodk", "v5k5", "copula", "var", "timevae_polos", "timegan", "difusi"]
     lbl = {"campur_copula": "Copula + FO-TimeVAE\n(50/50 ensemble)", "monodk": "First-Order TimeVAE",
@@ -1132,7 +1135,7 @@ def figures():
         "F3": (p3,
                "Fig. 3. LOCO comparison of the Copula + First-Order TimeVAE ensemble and seven individual generators: "
                "(a) 5-seed discriminator ROC-AUC against temporal ACF distance (marker area proportional to 12-channel "
-               "diversity); (b) treatment-regression comparisons (125 target–model–metric cells, seed 0) better, "
+               "diversity); (b) treatment-regression comparisons (125 target–model–metric cells, seeds 0–4) better, "
                "unchanged or worse than real-only training on the same model (Holm p < 0.05)."),
         "F4": (os.path.join(FIG, "fig3_event_study_heatmap.png"),
                "Fig. 4. Placebo-matched standardized dose effects for 12 sensors at four horizons. Bold boxes mark the "
@@ -1396,12 +1399,12 @@ def supplementary():
          "matching that the event study does not confirm, and the 100% agreement of First-Order TimeVAE on 'COD after any dose "
          "(none)' holds by construction, because its COD trend has no dose term.")] + \
             [tuple(nomor_ulang(x) if isinstance(x, str) else x for x in tabel()[k]) for k in KE_SUPLEMEN] + [
-        ("Table S8. Treatment prediction from the sensors: median ROC-AUC over LOCO folds (seed 0), real data alone / "
+        ("Table S8. Treatment prediction from the sensors: median ROC-AUC over LOCO folds (seeds 0–4), real data alone / "
          "Copula + First-Order TimeVAE ensemble / First-Order TimeVAE.", ["Target", "Positive bins (%)"] + [nm_m[m] for m in urut_m], rows8,
          "Input: 12 states 1 h before to 6 h after the 15-min bin, without action columns. Five standard models with "
          "default settings; the first name is the regressor, the second the classifier counterpart. All augmented runs "
-         "use seed 0 (1:1 ratio). 0.5 = chance. Summary across all eight generators is in Table 4 (main text). PR-AUC is in the result files."),
-        ("Table S9. Treatment prediction, continuous targets: median over LOCO folds (seed 0), real data alone / "
+         "use seeds 0–4, averaged per fold (1:1 ratio). 0.5 = chance. Summary across all eight generators is in Table 4 (main text). PR-AUC is in the result files."),
+        ("Table S9. Treatment prediction, continuous targets: median over LOCO folds (seeds 0–4), real data alone / "
          "Copula + First-Order TimeVAE ensemble / First-Order TimeVAE.", ["Target", "Model", "RMSE", "MAE", "R²", "MAPE (%)"], rows9,
          "MSE = RMSE² and is in the result files. MAPE only on bins with a non-zero true value. The zero or median "
          "guess predicts no dose for volumes and the training median for aeration and lamp. Dose volumes come from the "
