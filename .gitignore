@@ -33,5 +33,6 @@ venv/
 !augmentasi_rlhf/outputs/replikat_loco_copula/
 !augmentasi_rlhf/outputs/replikat_loco_monodk/
 !augmentasi_rlhf/outputs/revisi_jwpe_2026-12-13/
+!augmentasi_rlhf/outputs/revisi_jwpe_2026-12-22/
 !augmentasi_rlhf/outputs/eda_pola_dosis_2026-12-09/
 !augmentasi_rlhf/outputs/*/*.csv

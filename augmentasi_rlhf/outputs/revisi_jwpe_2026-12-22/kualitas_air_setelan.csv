@@ -1,0 +1,351 @@
+fold_uji,target,model,dasar,kw,cv_rmse
+1,cod,linear,ridge,{'alpha': np.float64(1000.0)},308.30394020296603
+1,cod,ridge,ridge,{'alpha': np.float64(1000.0)},308.30394020296603
+1,cod,bayes,bayes,{},
+1,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",321.22240964392387
+1,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",327.11284782347155
+1,do,linear,ridge,{'alpha': np.float64(10.0)},1.885882388895771
+1,do,ridge,ridge,{'alpha': np.float64(10.0)},1.885882388895771
+1,do,bayes,bayes,{},
+1,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.6403812186105815
+1,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",1.654183207649203
+1,ph,linear,ridge,{'alpha': np.float64(1.0)},0.34220658191627734
+1,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.34220658191627734
+1,ph,bayes,bayes,{},
+1,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.27831881293208555
+1,ph,lightgbm,lightgbm,"{'num_leaves': 31, 'reg_lambda': 0}",0.2707760920159286
+1,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.853395741041274
+1,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.853395741041274
+1,nh3,bayes,bayes,{},
+1,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.681130110204613
+1,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.303820555037015
+1,tss,linear,ridge,{'alpha': np.float64(100.0)},284.03060134954393
+1,tss,ridge,ridge,{'alpha': np.float64(100.0)},284.03060134954393
+1,tss,bayes,bayes,{},
+1,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",303.8508799245945
+1,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",293.40822646311705
+2,cod,linear,ridge,{'alpha': np.float64(1000.0)},331.65761428673085
+2,cod,ridge,ridge,{'alpha': np.float64(1000.0)},331.65761428673085
+2,cod,bayes,bayes,{},
+2,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",362.7959000036622
+2,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",345.7936595511185
+2,do,linear,ridge,{'alpha': np.float64(0.001)},1.5016512637110209
+2,do,ridge,ridge,{'alpha': np.float64(0.001)},1.5016512637110209
+2,do,bayes,bayes,{},
+2,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.6253006004065718
+2,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",1.586523779502076
+2,ph,linear,ridge,{'alpha': np.float64(1.0)},0.33921552308161645
+2,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.33921552308161645
+2,ph,bayes,bayes,{},
+2,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",0.26565197739946217
+2,ph,lightgbm,lightgbm,"{'num_leaves': 15, 'reg_lambda': 100}",0.2710027619000972
+2,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.507370666839876
+2,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.507370666839876
+2,nh3,bayes,bayes,{},
+2,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",10.948430339532099
+2,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",9.793156054656485
+2,tss,linear,ridge,{'alpha': np.float64(0.1)},314.22172846988656
+2,tss,ridge,ridge,{'alpha': np.float64(0.1)},314.22172846988656
+2,tss,bayes,bayes,{},
+2,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",301.6812542668624
+2,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",282.4692424197398
+4,cod,linear,ridge,{'alpha': np.float64(1000.0)},285.51659586746297
+4,cod,ridge,ridge,{'alpha': np.float64(1000.0)},285.51659586746297
+4,cod,bayes,bayes,{},
+4,cod,xgboost,xgboost,"{'max_depth': 4, 'reg_lambda': 1}",343.1092234660738
+4,cod,lightgbm,lightgbm,"{'num_leaves': 15, 'reg_lambda': 0}",328.0702356853101
+4,do,linear,ridge,{'alpha': np.float64(10.0)},1.4610152694940268
+4,do,ridge,ridge,{'alpha': np.float64(10.0)},1.4610152694940268
+4,do,bayes,bayes,{},
+4,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.682011441580727
+4,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",1.6518347329180616
+4,ph,linear,ridge,{'alpha': np.float64(10.0)},0.32497675409254495
+4,ph,ridge,ridge,{'alpha': np.float64(10.0)},0.32497675409254495
+4,ph,bayes,bayes,{},
+4,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",0.3065591229154411
+4,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",0.3006247509022575
+4,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.271616946926539
+4,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.271616946926539
+4,nh3,bayes,bayes,{},
+4,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",9.303769701402183
+4,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",9.38283513263614
+4,tss,linear,ridge,{'alpha': np.float64(10.0)},343.81138467747
+4,tss,ridge,ridge,{'alpha': np.float64(10.0)},343.81138467747
+4,tss,bayes,bayes,{},
+4,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",346.36025669523247
+4,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",344.1790024516911
+5,cod,linear,ridge,{'alpha': np.float64(1000.0)},261.85100882740704
+5,cod,ridge,ridge,{'alpha': np.float64(1000.0)},261.85100882740704
+5,cod,bayes,bayes,{},
+5,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",293.98715807527145
+5,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",293.7686252175831
+5,do,linear,ridge,{'alpha': np.float64(10.0)},1.5837562095082087
+5,do,ridge,ridge,{'alpha': np.float64(10.0)},1.5837562095082087
+5,do,bayes,bayes,{},
+5,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",1.6946163464436865
+5,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.6255489618731471
+5,ph,linear,ridge,{'alpha': np.float64(0.1)},0.3385775819646784
+5,ph,ridge,ridge,{'alpha': np.float64(0.1)},0.3385775819646784
+5,ph,bayes,bayes,{},
+5,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.28440272470084454
+5,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",0.2897124436275498
+5,nh3,linear,ridge,{'alpha': np.float64(1.0)},10.189758292235428
+5,nh3,ridge,ridge,{'alpha': np.float64(1.0)},10.189758292235428
+5,nh3,bayes,bayes,{},
+5,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",11.733565796847023
+5,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.435700312191903
+5,tss,linear,ridge,{'alpha': np.float64(10.0)},313.99278564537343
+5,tss,ridge,ridge,{'alpha': np.float64(10.0)},313.99278564537343
+5,tss,bayes,bayes,{},
+5,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",357.3961011854849
+5,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",338.06987083494613
+6,cod,linear,ridge,{'alpha': np.float64(100.0)},315.4845511214965
+6,cod,ridge,ridge,{'alpha': np.float64(100.0)},315.4845511214965
+6,cod,bayes,bayes,{},
+6,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",316.83504728966807
+6,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",323.18206177630424
+6,do,linear,ridge,{'alpha': np.float64(100.0)},1.6520106635138199
+6,do,ridge,ridge,{'alpha': np.float64(100.0)},1.6520106635138199
+6,do,bayes,bayes,{},
+6,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.6568982091848679
+6,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.6115462375093232
+6,ph,linear,ridge,{'alpha': np.float64(0.1)},0.3331002711782377
+6,ph,ridge,ridge,{'alpha': np.float64(0.1)},0.3331002711782377
+6,ph,bayes,bayes,{},
+6,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.2733358517375797
+6,ph,lightgbm,lightgbm,"{'num_leaves': 15, 'reg_lambda': 10}",0.26592628564845194
+6,nh3,linear,ridge,{'alpha': np.float64(1.0)},10.087406700078139
+6,nh3,ridge,ridge,{'alpha': np.float64(1.0)},10.087406700078139
+6,nh3,bayes,bayes,{},
+6,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",13.02951320142799
+6,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",13.926159787524155
+6,tss,linear,ridge,{'alpha': np.float64(1.0)},357.30320990387975
+6,tss,ridge,ridge,{'alpha': np.float64(1.0)},357.30320990387975
+6,tss,bayes,bayes,{},
+6,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",380.3288710966118
+6,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",355.0081023179217
+7,cod,linear,ridge,{'alpha': np.float64(1000.0)},293.27072709323056
+7,cod,ridge,ridge,{'alpha': np.float64(1000.0)},293.27072709323056
+7,cod,bayes,bayes,{},
+7,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",321.24256634651545
+7,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",321.2414309091492
+7,do,linear,ridge,{'alpha': np.float64(100.0)},1.5021390806015484
+7,do,ridge,ridge,{'alpha': np.float64(100.0)},1.5021390806015484
+7,do,bayes,bayes,{},
+7,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",1.629448121128692
+7,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",1.6612404049747527
+7,ph,linear,ridge,{'alpha': np.float64(10.0)},0.29330084434736375
+7,ph,ridge,ridge,{'alpha': np.float64(10.0)},0.29330084434736375
+7,ph,bayes,bayes,{},
+7,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",0.2718382483180244
+7,ph,lightgbm,lightgbm,"{'num_leaves': 15, 'reg_lambda': 10}",0.27567648170500403
+7,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.23576667027663
+7,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.23576667027663
+7,nh3,bayes,bayes,{},
+7,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.780609037914838
+7,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.365476431128323
+7,tss,linear,ridge,{'alpha': np.float64(100.0)},320.596981384871
+7,tss,ridge,ridge,{'alpha': np.float64(100.0)},320.596981384871
+7,tss,bayes,bayes,{},
+7,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",332.3945258808057
+7,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",325.06654776371556
+8,cod,linear,ridge,{'alpha': np.float64(1000.0)},306.4928443390217
+8,cod,ridge,ridge,{'alpha': np.float64(1000.0)},306.4928443390217
+8,cod,bayes,bayes,{},
+8,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",325.12516187569145
+8,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",327.3555718147949
+8,do,linear,ridge,{'alpha': np.float64(1.0)},1.6318301848625913
+8,do,ridge,ridge,{'alpha': np.float64(1.0)},1.6318301848625913
+8,do,bayes,bayes,{},
+8,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.7095075884338764
+8,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.634234998869093
+8,ph,linear,ridge,{'alpha': np.float64(1.0)},0.29522673102963026
+8,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.29522673102963026
+8,ph,bayes,bayes,{},
+8,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",0.26568616646822446
+8,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",0.25707612367649474
+8,nh3,linear,ridge,{'alpha': np.float64(1.0)},8.287716061602007
+8,nh3,ridge,ridge,{'alpha': np.float64(1.0)},8.287716061602007
+8,nh3,bayes,bayes,{},
+8,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",10.846534430838114
+8,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",10.973796281444622
+8,tss,linear,ridge,{'alpha': np.float64(1.0)},308.32509692894314
+8,tss,ridge,ridge,{'alpha': np.float64(1.0)},308.32509692894314
+8,tss,bayes,bayes,{},
+8,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",348.88647829332865
+8,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",336.67338976393694
+9,cod,linear,ridge,{'alpha': np.float64(1000.0)},303.98066903680564
+9,cod,ridge,ridge,{'alpha': np.float64(1000.0)},303.98066903680564
+9,cod,bayes,bayes,{},
+9,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",338.5959834089928
+9,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",328.2770017281871
+9,do,linear,ridge,{'alpha': np.float64(100.0)},1.4919798604192165
+9,do,ridge,ridge,{'alpha': np.float64(100.0)},1.4919798604192165
+9,do,bayes,bayes,{},
+9,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.6090205451497757
+9,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.5538997301761033
+9,ph,linear,ridge,{'alpha': np.float64(1.0)},0.2806822048769313
+9,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.2806822048769313
+9,ph,bayes,bayes,{},
+9,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.27368029928050147
+9,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",0.2595582596947117
+9,nh3,linear,ridge,{'alpha': np.float64(1.0)},5.8819578641137635
+9,nh3,ridge,ridge,{'alpha': np.float64(1.0)},5.8819578641137635
+9,nh3,bayes,bayes,{},
+9,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.156724121604885
+9,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.90613159748985
+9,tss,linear,ridge,{'alpha': np.float64(10.0)},331.02739051717396
+9,tss,ridge,ridge,{'alpha': np.float64(10.0)},331.02739051717396
+9,tss,bayes,bayes,{},
+9,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",350.8419576021418
+9,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",337.69615385659716
+10,cod,linear,ridge,{'alpha': np.float64(100.0)},283.3369374862349
+10,cod,ridge,ridge,{'alpha': np.float64(100.0)},283.3369374862349
+10,cod,bayes,bayes,{},
+10,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",318.1810120453859
+10,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",317.6808826767883
+10,do,linear,ridge,{'alpha': np.float64(0.1)},1.4820664542927016
+10,do,ridge,ridge,{'alpha': np.float64(0.1)},1.4820664542927016
+10,do,bayes,bayes,{},
+10,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.4758289123580721
+10,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",1.454610071035153
+10,ph,linear,ridge,{'alpha': np.float64(1.0)},0.2691309447412953
+10,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.2691309447412953
+10,ph,bayes,bayes,{},
+10,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.25978349708640824
+10,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",0.24997080131013333
+10,nh3,linear,ridge,{'alpha': np.float64(1.0)},8.221442630421935
+10,nh3,ridge,ridge,{'alpha': np.float64(1.0)},8.221442630421935
+10,nh3,bayes,bayes,{},
+10,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.522333276054269
+10,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.037976736869249
+10,tss,linear,ridge,{'alpha': np.float64(10.0)},321.08141972743493
+10,tss,ridge,ridge,{'alpha': np.float64(10.0)},321.08141972743493
+10,tss,bayes,bayes,{},
+10,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",348.5748446479489
+10,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",330.91420874023424
+11,cod,linear,ridge,{'alpha': np.float64(1000.0)},307.42062692189575
+11,cod,ridge,ridge,{'alpha': np.float64(1000.0)},307.42062692189575
+11,cod,bayes,bayes,{},
+11,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",317.8411990912311
+11,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",317.0911001944262
+11,do,linear,ridge,{'alpha': np.float64(100.0)},1.5001054660792281
+11,do,ridge,ridge,{'alpha': np.float64(100.0)},1.5001054660792281
+11,do,bayes,bayes,{},
+11,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.6058595682458858
+11,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",1.6009772554410953
+11,ph,linear,ridge,{'alpha': np.float64(1.0)},0.2705386495096621
+11,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.2705386495096621
+11,ph,bayes,bayes,{},
+11,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",0.2593819574537999
+11,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",0.24327324066290287
+11,nh3,linear,ridge,{'alpha': np.float64(0.001)},9.81591994881396
+11,nh3,ridge,ridge,{'alpha': np.float64(0.001)},9.81591994881396
+11,nh3,bayes,bayes,{},
+11,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.45788306907265
+11,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",10.194008298754214
+11,tss,linear,ridge,{'alpha': np.float64(10.0)},312.7356301419792
+11,tss,ridge,ridge,{'alpha': np.float64(10.0)},312.7356301419792
+11,tss,bayes,bayes,{},
+11,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",348.1017915740762
+11,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",325.2867033060273
+12,cod,linear,ridge,{'alpha': np.float64(1000.0)},321.83876397032316
+12,cod,ridge,ridge,{'alpha': np.float64(1000.0)},321.83876397032316
+12,cod,bayes,bayes,{},
+12,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",365.6049794110052
+12,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",352.99694313783743
+12,do,linear,ridge,{'alpha': np.float64(0.001)},1.77310792218265
+12,do,ridge,ridge,{'alpha': np.float64(0.001)},1.77310792218265
+12,do,bayes,bayes,{},
+12,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",1.9184769793556842
+12,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",1.9477730633306019
+12,ph,linear,ridge,{'alpha': np.float64(10.0)},0.2818719365133678
+12,ph,ridge,ridge,{'alpha': np.float64(10.0)},0.2818719365133678
+12,ph,bayes,bayes,{},
+12,ph,xgboost,xgboost,"{'max_depth': 4, 'reg_lambda': 1}",0.2390745434914995
+12,ph,lightgbm,lightgbm,"{'num_leaves': 31, 'reg_lambda': 0}",0.23995142549655174
+12,nh3,linear,ridge,{'alpha': np.float64(1.0)},9.527960410418537
+12,nh3,ridge,ridge,{'alpha': np.float64(1.0)},9.527960410418537
+12,nh3,bayes,bayes,{},
+12,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",11.13141698281125
+12,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",9.74195655954357
+12,tss,linear,ridge,{'alpha': np.float64(1.0)},362.5401881693929
+12,tss,ridge,ridge,{'alpha': np.float64(1.0)},362.5401881693929
+12,tss,bayes,bayes,{},
+12,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",364.8531505490212
+12,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",355.2011354571667
+13,cod,linear,ridge,{'alpha': np.float64(1000.0)},296.26926668859977
+13,cod,ridge,ridge,{'alpha': np.float64(1000.0)},296.26926668859977
+13,cod,bayes,bayes,{},
+13,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",341.0477363292652
+13,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",330.7586835500871
+13,do,linear,ridge,{'alpha': np.float64(1.0)},1.4002543578976585
+13,do,ridge,ridge,{'alpha': np.float64(1.0)},1.4002543578976585
+13,do,bayes,bayes,{},
+13,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",1.4400804025659037
+13,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.3928560316938348
+13,ph,linear,ridge,{'alpha': np.float64(10.0)},0.2996326530746209
+13,ph,ridge,ridge,{'alpha': np.float64(10.0)},0.2996326530746209
+13,ph,bayes,bayes,{},
+13,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",0.297820882818813
+13,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",0.27552023898049754
+13,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.250696820931154
+13,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.250696820931154
+13,nh3,bayes,bayes,{},
+13,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",9.795316188027652
+13,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",9.894514226231555
+13,tss,linear,ridge,{'alpha': np.float64(100.0)},335.8969003189532
+13,tss,ridge,ridge,{'alpha': np.float64(100.0)},335.8969003189532
+13,tss,bayes,bayes,{},
+13,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",332.9028148621832
+13,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",336.1534465261055
+14,cod,linear,ridge,{'alpha': np.float64(100.0)},303.5004614287484
+14,cod,ridge,ridge,{'alpha': np.float64(100.0)},303.5004614287484
+14,cod,bayes,bayes,{},
+14,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 1}",326.06563218587803
+14,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",328.7065879703093
+14,do,linear,ridge,{'alpha': np.float64(10.0)},1.5981807670121284
+14,do,ridge,ridge,{'alpha': np.float64(10.0)},1.5981807670121284
+14,do,bayes,bayes,{},
+14,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",1.6295745590996296
+14,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 10}",1.5968023181825406
+14,ph,linear,ridge,{'alpha': np.float64(1.0)},0.2613126400470832
+14,ph,ridge,ridge,{'alpha': np.float64(1.0)},0.2613126400470832
+14,ph,bayes,bayes,{},
+14,ph,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",0.2519981694509323
+14,ph,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",0.240406178057422
+14,nh3,linear,ridge,{'alpha': np.float64(1.0)},9.904290646377035
+14,nh3,ridge,ridge,{'alpha': np.float64(1.0)},9.904290646377035
+14,nh3,bayes,bayes,{},
+14,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.30247869595388
+14,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",9.94569760471768
+14,tss,linear,ridge,{'alpha': np.float64(10.0)},315.33008486294517
+14,tss,ridge,ridge,{'alpha': np.float64(10.0)},315.33008486294517
+14,tss,bayes,bayes,{},
+14,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",336.6589515945391
+14,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",328.56299367832673
+16,cod,linear,ridge,{'alpha': np.float64(1000.0)},287.1777007001912
+16,cod,ridge,ridge,{'alpha': np.float64(1000.0)},287.1777007001912
+16,cod,bayes,bayes,{},
+16,cod,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",317.6264153101328
+16,cod,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",312.57287638272174
+16,do,linear,ridge,{'alpha': np.float64(10.0)},1.5682264740984313
+16,do,ridge,ridge,{'alpha': np.float64(10.0)},1.5682264740984313
+16,do,bayes,bayes,{},
+16,do,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 10}",1.6812083516014025
+16,do,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 0}",1.6948377100113345
+16,ph,linear,ridge,{'alpha': np.float64(10.0)},0.3429377964194075
+16,ph,ridge,ridge,{'alpha': np.float64(10.0)},0.3429377964194075
+16,ph,bayes,bayes,{},
+16,ph,xgboost,xgboost,"{'max_depth': 6, 'reg_lambda': 1}",0.3267117545862886
+16,ph,lightgbm,lightgbm,"{'num_leaves': 31, 'reg_lambda': 10}",0.317389396103524
+16,nh3,linear,ridge,{'alpha': np.float64(10.0)},9.142688000661387
+16,nh3,ridge,ridge,{'alpha': np.float64(10.0)},9.142688000661387
+16,nh3,bayes,bayes,{},
+16,nh3,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",10.244418882801591
+16,nh3,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",10.183072401402443
+16,tss,linear,ridge,{'alpha': np.float64(100.0)},329.5560836381096
+16,tss,ridge,ridge,{'alpha': np.float64(100.0)},329.5560836381096
+16,tss,bayes,bayes,{},
+16,tss,xgboost,xgboost,"{'max_depth': 2, 'reg_lambda': 100}",340.62241523261974
+16,tss,lightgbm,lightgbm,"{'num_leaves': 4, 'reg_lambda': 100}",328.55854590231587

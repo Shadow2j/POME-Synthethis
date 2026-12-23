@@ -29,7 +29,7 @@ POLA = [
 # tidak disalin. .gitignore repo membuka path-path ini secara eksplisit.
 O = "augmentasi_rlhf/outputs/"
 POLA += [O + f"replikat_loco_{g}/*.csv" for g in ("campur_copula", "copula", "monodk")] + [
-    O + "revisi_jwpe_2026-12-13/*.csv", O + "eda_pola_dosis_2026-12-09/*.csv",
+    O + "revisi_jwpe_2026-12-13/*.csv", O + "revisi_jwpe_2026-12-22/*.csv", O + "eda_pola_dosis_2026-12-09/*.csv",
     O + "realisme_campur_copula_5seed_2026-12-19.csv", O + "realisme_campur_copula_per_seed_2026-12-19.csv",
     O + "ringkasan_8_generator_5seed_2026-12-09.csv",
     O + "prediksi_treatment_b_2026-12-06_5seed_8gen_ringkasan.csv",
